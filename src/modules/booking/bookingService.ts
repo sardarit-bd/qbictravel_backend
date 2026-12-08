@@ -2427,6 +2427,8 @@ export const amendStaffBooking = async (
     Boolean(input.pickupZoneId) ||
     Boolean(existing.pickupZoneId) ||
     Boolean((input as any).transferMode) ||
+    Boolean(existingBookingMeta.transferSnapshot) ||
+    Boolean(existingServiceMeta.editorType && existingServiceMeta.editorType !== "TOUR_PACKAGE") ||
     isTourPackageConfigured;
 
   let newBasePrice = 0;
@@ -2470,10 +2472,25 @@ export const amendStaffBooking = async (
         ? (input as { durationOptionId?: string }).durationOptionId
         : ((existing.metadata as Record<string, any> | null)?.atvPricingSnapshot?.durationOptionId as string | undefined);
 
+    const existingBuggySnap = existingBookingMeta.buggyPricingSnapshot as
+      | { riderQuantity?: number; adultPassengerQuantity?: number }
+      | undefined;
+    const existingAtvSnap = existingBookingMeta.atvPricingSnapshot as
+      | { durationOptionId?: string; pickupArea?: string; riderQuantity?: number; passengerQuantity?: number }
+      | undefined;
+    const existingSireySnap = existingBookingMeta.sireyElephantsSnapshot as
+      | { photographySelected?: boolean }
+      | undefined;
+
     const evalPricing = await evaluateBookingPricing(existing.serviceId, {
       packageId: targetPackageId,
       packageQuantity: targetPackageQuantity,
-      packageItems: input.packageItems,
+      packageItems:
+        input.packageItems !== undefined
+          ? input.packageItems
+          : Array.isArray(existingBookingMeta.packageItems)
+            ? existingBookingMeta.packageItems
+            : undefined,
       timeSlotId: targetTimeSlotId,
       pickupZoneId: targetPickupZoneId,
       departureTime:
@@ -2490,17 +2507,34 @@ export const amendStaffBooking = async (
       adults: effectiveAdults,
       children: effectiveChildren,
       infants: effectiveInfants,
-      riders: (input as any).riders,
-      passengers: (input as any).passengers,
-      includePhotography: (input as any).includePhotography,
+      riders:
+        (input as any).riders !== undefined
+          ? (input as any).riders
+          : existingBuggySnap?.riderQuantity,
+      passengers:
+        (input as any).passengers !== undefined
+          ? (input as any).passengers
+          : existingBuggySnap?.adultPassengerQuantity,
+      includePhotography:
+        (input as any).includePhotography !== undefined
+          ? (input as any).includePhotography
+          : existingSireySnap?.photographySelected,
       ...(targetDurationOptionId ? { durationOptionId: targetDurationOptionId } : {}),
       ...((input as any).pickupArea !== undefined
         ? { pickupArea: (input as any).pickupArea }
-        : ((existing.metadata as Record<string, any> | null)?.atvPricingSnapshot?.pickupArea
-            ? { pickupArea: (existing.metadata as Record<string, any>).atvPricingSnapshot.pickupArea }
-            : {})),
-      ...((input as any).riderQuantity !== undefined ? { riderQuantity: (input as any).riderQuantity } : {}),
-      ...((input as any).passengerQuantity !== undefined ? { passengerQuantity: (input as any).passengerQuantity } : {}),
+        : existingAtvSnap?.pickupArea
+          ? { pickupArea: existingAtvSnap.pickupArea }
+          : {}),
+      ...((input as any).riderQuantity !== undefined
+        ? { riderQuantity: (input as any).riderQuantity }
+        : existingAtvSnap?.riderQuantity !== undefined
+          ? { riderQuantity: existingAtvSnap.riderQuantity }
+          : {}),
+      ...((input as any).passengerQuantity !== undefined
+        ? { passengerQuantity: (input as any).passengerQuantity }
+        : existingAtvSnap?.passengerQuantity !== undefined
+          ? { passengerQuantity: existingAtvSnap.passengerQuantity }
+          : {}),
     } as any);
 
     newBasePrice = evalPricing.basePrice;
@@ -2587,10 +2621,16 @@ export const amendStaffBooking = async (
   if (effectiveInfants > 0) guestParts.push(`${effectiveInfants} Infant${effectiveInfants > 1 ? "s" : ""}`);
   noteParts.push(`Guests: ${guestParts.join(", ")}`);
 
-  if (effectivePickup && effectivePickup.trim()) {
+  const isNoTransferAfterAmend =
+    evalPackageDetails?.transferSnapshot?.transferMode === "NO_TRANSFER" ||
+    (input as any).transferMode === "NO_TRANSFER";
+
+  if (!isNoTransferAfterAmend && effectivePickup && effectivePickup.trim()) {
     noteParts.push(`Pickup: ${effectivePickup.trim()}`);
   }
-  const resolvedDepartureTime = evalPackageDetails?.departureTime || input.departureTime || existing.departureTime;
+  const resolvedDepartureTime = isNoTransferAfterAmend
+    ? null
+    : evalPackageDetails?.departureTime || input.departureTime || existing.departureTime;
   if (resolvedDepartureTime && resolvedDepartureTime.trim()) {
     noteParts.push(`Departure: ${resolvedDepartureTime.trim()}`);
   }
@@ -2723,7 +2763,7 @@ export const amendStaffBooking = async (
       packageQuantity: evalPackageDetails?.packageQuantity !== undefined ? evalPackageDetails.packageQuantity : undefined,
       timeSlotId: evalPackageDetails?.timeSlotId !== undefined ? evalPackageDetails.timeSlotId : undefined,
       pickupZoneId: evalPackageDetails?.pickupZoneId !== undefined ? evalPackageDetails.pickupZoneId : undefined,
-      departureTime: resolvedDepartureTime || undefined,
+      departureTime: isNoTransferAfterAmend ? null : (resolvedDepartureTime || undefined),
       pickupLocation: finalPickupLocationForAmend,
       pickupSurcharge: evalPackageDetails?.pickupSurcharge !== undefined ? evalPackageDetails.pickupSurcharge : undefined,
       taxAmount: evalPackageDetails?.taxAmount !== undefined ? evalPackageDetails.taxAmount : undefined,

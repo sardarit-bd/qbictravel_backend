@@ -274,23 +274,36 @@ export const amendStaffBookingSchema = yup.object({
   customerEmail: yup.string().trim().email("Invalid email address").optional(),
   customerPhone: yup.string().trim().max(30, "Phone must be 30 characters or less").nullable().optional(),
   travelDate: yup.string().trim().optional(),
-  packageId: yup.string().uuid("Invalid package ID").optional(),
+  packageId: yup.string().trim().max(120, "Invalid package ID").nullable().optional(),
+  packageItems: yup
+    .array()
+    .of(
+      yup.object({
+        packageId: yup.string().trim().required("Package ID is required"),
+        quantity: yup.number().integer().min(1).max(20).required(),
+        riders: yup.number().integer().min(1).max(40).required(),
+      })
+    )
+    .optional(),
   durationOptionId: yup.string().trim().optional().nullable(),
   pickupArea: yup.string().trim().max(120).optional().nullable(),
   riderQuantity: yup.number().integer().min(1).max(20).optional(),
   passengerQuantity: yup.number().integer().min(0).max(40).optional(),
+  riders: yup.number().integer().min(0).max(40).optional(),
+  passengers: yup.number().integer().min(0).max(40).optional(),
+  includePhotography: yup.boolean().optional(),
   packageQuantity: yup.number().integer("Package quantity must be an integer").min(1, "At least 1 unit is required").max(20, "Maximum 20 units per booking").optional(),
-  timeSlotId: yup.string().uuid("Invalid time slot ID").optional(),
+  timeSlotId: yup.string().uuid("Invalid time slot ID").nullable().optional(),
   pickupZoneId: yup.string().uuid("Invalid pickup zone ID").nullable().optional(),
   isPrivateTransfer: yup.boolean().optional(),
   transferMode: yup.string().oneOf(["STANDARD_PICKUP", "PRIVATE_TRANSFER", "NO_TRANSFER"]).nullable().optional(),
   includeLanguageGuide: yup.boolean().optional(),
-  adults: yup.number().integer("Adults must be an integer").min(1, "At least 1 adult is required").max(50).optional(),
+  adults: yup.number().integer("Adults must be an integer").min(0, "Adults cannot be negative").max(50).optional(),
   children: yup.number().integer("Children must be an integer").min(0).max(50).optional(),
   infants: yup.number().integer("Infants must be an integer").min(0).max(50).optional(),
-  pickupLocation: yup.string().trim().max(500, "Pickup location must be at most 500 characters").optional(),
-  departureTime: yup.string().trim().max(50).optional(),
-  notes: yup.string().trim().max(1000, "Notes must be at most 1000 characters").optional(),
+  pickupLocation: yup.string().trim().max(500, "Pickup location must be at most 500 characters").nullable().optional(),
+  departureTime: yup.string().trim().max(50).nullable().optional(),
+  notes: yup.string().trim().max(1000, "Notes must be at most 1000 characters").nullable().optional(),
   discount: yup
     .object({
       discountType: yup.string().oneOf(["PERCENTAGE", "FIXED_AMOUNT"]).required("Discount type is required"),
