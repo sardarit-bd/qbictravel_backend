@@ -23,7 +23,7 @@ export const staffOperationalSelect = {
   metadata: true,
   createdAt: true,
   updatedAt: true,
-  service: { select: { id: true, name: true, type: true } },
+  service: { select: { id: true, name: true, type: true, metadata: true } },
   availability: { select: { id: true, date: true } },
   customer: { select: { id: true, name: true, phone: true } },
   assignedStaff: { select: { id: true, name: true } },
