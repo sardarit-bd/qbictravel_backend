@@ -6,6 +6,7 @@ import requireRole from "../../shared/middleware/requireRole.js";
 
 import * as serviceController from "./serviceController.js";
 import * as serviceRevisionService from "./serviceRevisionService.js";
+import * as tourCategoryService from "./tourCategoryService.js";
 import {
   createServiceSchema,
   updateServiceSchema,
@@ -185,6 +186,96 @@ router.get("/pickup-zones", serviceController.getPickupZones);
  *       403:
  *         description: Forbidden
  */
+// ==========================================
+// Centralized Tour Categories Routes (Admin & Authorized Staff)
+// ==========================================
+router.get(
+  "/admin/tour-categories",
+  authMiddleware,
+  requirePermission("tours.view"),
+  async (_req, res, next) => {
+    try {
+      const items = await tourCategoryService.listTourCategories();
+      res.status(200).json({
+        success: true,
+        message: "Tour categories retrieved successfully",
+        data: items,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.post(
+  "/admin/tour-categories",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const { name } = req.body || {};
+      const result = await tourCategoryService.createTourCategory(
+        typeof name === "string" ? name : "",
+        req.user?.id
+      );
+      res.status(result.created ? 201 : 200).json({
+        success: true,
+        message: result.created
+          ? "Tour category created successfully"
+          : "Tour category already exists",
+        data: result.category,
+        created: result.created,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.patch(
+  "/admin/tour-categories/:categoryId",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const { name } = req.body || {};
+      const updated = await tourCategoryService.renameTourCategory(
+        String(req.params.categoryId || ""),
+        typeof name === "string" ? name : "",
+        req.user?.id
+      );
+      res.status(200).json({
+        success: true,
+        message: "Tour category updated successfully",
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.delete(
+  "/admin/tour-categories/:categoryId",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const result = await tourCategoryService.deleteTourCategory(
+        String(req.params.categoryId || ""),
+        req.user?.id
+      );
+      res.status(200).json({
+        success: true,
+        message: "Tour category deleted successfully",
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
 router.get("/admin/services", authMiddleware, requirePermission("tours.view"), validate(getAdminServicesQuerySchema, "query"), serviceController.getAdminServices);
 
 /**

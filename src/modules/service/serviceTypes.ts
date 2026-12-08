@@ -36,6 +36,7 @@ export interface ServiceRecord {
   updatedAt: Date;
   pricingSummary?: ServicePricingSummary | null;
   availabilitySummary?: ServiceAvailabilitySummary | null;
+  packages?: ServicePackageRecord[];
   pickupZones?: PickupZoneRecord[];
   relevanceScore?: number;
 }
@@ -359,6 +360,7 @@ export interface GetServicesQuery {
   search?: string;
   q?: string;
   category?: string;
+  categories?: string | string[];
   destination?: string | string[];
   destinations?: string | string[];
   minPrice?: number;
@@ -370,6 +372,7 @@ export interface GetServicesQuery {
 export interface PublishedServicesResult extends PaginatedResult<ServiceRecord> {
   totalPublishedCount: number;
   destinations?: DestinationFacet[];
+  categories?: DestinationFacet[];
   priceRange?: ServicePriceRange;
 }
 
