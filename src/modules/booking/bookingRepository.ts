@@ -504,6 +504,13 @@ export const listStaffCreatedBookings = async (
   return { items, total };
 };
 
+export const findBookingDetailsById = async (bookingId: string) => {
+  return prisma.booking.findUnique({
+    where: { id: bookingId },
+    select: adminReservationSelect,
+  });
+};
+
 export const confirmPendingBooking = async (params: {
   bookingId: string;
   adminId: string;

@@ -454,6 +454,15 @@ router.get(
   bookingController.getAdminBookingHistory
 );
 
+router.get(
+  "/admin/bookings/:bookingId",
+  authMiddleware,
+  requireRole("admin"),
+  requirePermission("bookings.view"),
+  validate(bookingIdParamSchema, "params"),
+  bookingController.getAdminBookingById
+);
+
 /**
  * @openapi
  * /api/v1/staff/operations/bookings/{bookingId}/history:
@@ -584,6 +593,15 @@ router.get(
  *       - bearerAuth: []
  *       - cookieAuth: []
  */
+router.get(
+  "/staff/bookings/:bookingId",
+  authMiddleware,
+  requireRole("staff", "admin"),
+  requirePermission("bookings.view"),
+  validate(bookingIdParamSchema, "params"),
+  bookingController.getStaffBookingById
+);
+
 router.patch(
   "/staff/bookings/:bookingId",
   authMiddleware,

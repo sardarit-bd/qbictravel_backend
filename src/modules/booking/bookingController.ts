@@ -281,5 +281,23 @@ export const getAdminActivityHistory = async (req: Request, res: Response, next:
   }
 };
 
+export const getAdminBookingById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const booking = await bookingService.getAdminBookingById(req.params.bookingId as string);
+    sendResponse(res, 200, true, "Booking details retrieved successfully", booking);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getStaffBookingById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const booking = await bookingService.getStaffBookingById(req.params.bookingId as string);
+    sendResponse(res, 200, true, "Booking details retrieved successfully", booking);
+  } catch (error) {
+    next(error);
+  }
+};
+
 
 

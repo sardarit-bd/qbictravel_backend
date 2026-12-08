@@ -2164,6 +2164,22 @@ export const getAdminPendingReservation = async (bookingId: string) => {
   return booking;
 };
 
+export const getAdminBookingById = async (bookingId: string) => {
+  const booking = await bookingRepository.findBookingDetailsById(bookingId);
+  if (!booking) {
+    throw new AppError("Booking not found", 404);
+  }
+  return booking;
+};
+
+export const getStaffBookingById = async (bookingId: string) => {
+  const booking = await bookingRepository.findBookingDetailsById(bookingId);
+  if (!booking) {
+    throw new AppError("Booking not found", 404);
+  }
+  return booking;
+};
+
 export const reviewPendingReservation = async (
   bookingId: string,
   input: ReviewPendingBookingInput,
