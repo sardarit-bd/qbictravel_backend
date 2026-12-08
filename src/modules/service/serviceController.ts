@@ -18,11 +18,17 @@ export const getServices = async (req: Request, res: Response, next: NextFunctio
       ? rawDestinations.split(",").map((s) => s.trim())
       : rawDestinations;
 
+    const rawCategories = req.query.categories || req.query.category;
+    const categories = typeof rawCategories === "string" && rawCategories.includes(",")
+      ? rawCategories.split(",").map((s) => s.trim())
+      : rawCategories;
+
     const query: GetServicesQuery = {
       page: req.query.page ? Number(req.query.page) : undefined,
       limit: req.query.limit ? Number(req.query.limit) : undefined,
       type: req.query.type as any,
       search: (req.query.search || req.query.q) as string | undefined,
+      categories: categories as any,
       destinations: destinations as any,
       minPrice: req.query.minPrice !== undefined ? Number(req.query.minPrice) : undefined,
       maxPrice: req.query.maxPrice !== undefined ? Number(req.query.maxPrice) : undefined,

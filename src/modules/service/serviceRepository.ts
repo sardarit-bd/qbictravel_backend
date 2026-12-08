@@ -1,4 +1,11 @@
 import { db } from "../../config/database/index.js";
+import {
+  listTourCategories,
+  toCategorySlug,
+  formatCategoryDisplayLabel,
+  extractServiceCategorySlugs,
+  type TourCategoryRecord,
+} from "./tourCategoryService.js";
 import AppError from "../../shared/utils/AppError.js";
 import {
   extractPickupAssignmentExtras,
@@ -66,6 +73,31 @@ export const findPublishedServices = async (
     ];
   }
 
+  // Load centralized Tour Categories registry for authoritative label & ID resolution
+  const categoryRegistry = await listTourCategories();
+  const registryById = new Map<string, TourCategoryRecord>();
+  const registryBySlug = new Map<string, TourCategoryRecord>();
+  for (const cat of categoryRegistry) {
+    registryById.set(cat.id, cat);
+    registryBySlug.set(cat.slug, cat);
+  }
+
+  // Category filtering: accepts single string or array of category slugs / IDs / labels
+  const rawCategories = query.categories || query.category;
+  let requestedCategorySlugs: string[] = [];
+  if (rawCategories) {
+    const catArray = Array.isArray(rawCategories) ? rawCategories : [rawCategories];
+    requestedCategorySlugs = Array.from(
+      new Set(
+        catArray
+          .map((c) => String(c).trim())
+          .filter((c) => Boolean(c) && c.toLowerCase() !== "all")
+          .map((c) => registryById.get(c)?.slug || toCategorySlug(c))
+          .filter(Boolean)
+      )
+    );
+  }
+
   // Destination filtering: accepts single string or array of destinations / destinationCategories
   const rawDests = query.destinations || query.destination;
   if (rawDests) {
@@ -127,14 +159,16 @@ export const findPublishedServices = async (
   }
 
   // Concurrently fetch items, filtered count, total overall published count, and all published services for facets
-  const [items, totalFiltered, totalPublishedCount, allPublishedForFacets] = await Promise.all([
+  const needsInMemoryCategoryFilter = requestedCategorySlugs.length > 0;
+
+  const [rawItems, rawTotalFiltered, totalPublishedCount, allPublishedForFacets] = await Promise.all([
     db.service.findMany({
       where,
-      skip,
-      take: limit,
+      ...(needsInMemoryCategoryFilter ? {} : { skip, take: limit }),
       orderBy,
       include: {
         pricing: { orderBy: { validFrom: "desc" } },
+        packages: { orderBy: { sortOrder: "asc" } },
         pickupZones: { orderBy: { sortOrder: "asc" } },
         pickupAssignments: { include: { pickupZone: true }, orderBy: { sortOrder: "asc" } },
       },
@@ -150,8 +184,20 @@ export const findPublishedServices = async (
     }),
   ]);
 
-  // Compute dynamic destination facets and price range across all published tours
+  let items = rawItems;
+  let totalFiltered = rawTotalFiltered;
+  if (needsInMemoryCategoryFilter) {
+    const matchingAll = rawItems.filter((item: any) => {
+      const slugs = extractServiceCategorySlugs(item.metadata, registryById);
+      return slugs.some((s) => requestedCategorySlugs.includes(s));
+    });
+    totalFiltered = matchingAll.length;
+    items = matchingAll.slice(skip, skip + limit);
+  }
+
+  // Compute dynamic destination facets, category facets, and price range across all published tours
   const destCounts: Record<string, { count: number; label: string }> = {};
+  const catCounts: Record<string, { count: number; label: string }> = {};
   let overallMinPrice = 0;
   let overallMaxPrice = 500;
   const prices: number[] = [];
@@ -166,6 +212,18 @@ export const findPublishedServices = async (
         destCounts[key] = { count: 0, label: String(destLabel) };
       }
       destCounts[key].count += 1;
+    }
+
+    const assignedSlugs = extractServiceCategorySlugs(meta, registryById);
+    for (const slug of assignedSlugs) {
+      if (!catCounts[slug]) {
+        const reg = registryBySlug.get(slug);
+        catCounts[slug] = {
+          count: 0,
+          label: reg ? reg.name : formatCategoryDisplayLabel(slug),
+        };
+      }
+      catCounts[slug].count += 1;
     }
 
     if (s.pricing && s.pricing.length > 0) {
@@ -190,21 +248,37 @@ export const findPublishedServices = async (
       count: info.count,
     }));
 
-  // Populate pricingSummary and unified pickupZones from the same authoritative helper used in findServiceById.
-  const records: ServiceRecord[] = items.map((item: any) => ({
-    id: item.id,
-    name: item.name,
-    description: item.description,
-    type: item.type,
-    status: item.status,
-    providerName: item.providerName,
-    providerId: item.providerId,
-    metadata: item.metadata,
-    createdAt: item.createdAt,
-    updatedAt: item.updatedAt,
-    pricingSummary: computePricingSummary(item.pricing),
-    pickupZones: resolveMergedPickupZones(item, false),
-  }));
+  const categoryFacets = Object.entries(catCounts)
+    .filter(([, info]) => info.count > 0)
+    .sort((a, b) => b[1].count - a[1].count || a[1].label.localeCompare(b[1].label))
+    .map(([id, info]) => ({
+      id,
+      label: info.label,
+      count: info.count,
+    }));
+
+  // Populate pricingSummary, packages, and unified pickupZones from the same authoritative helpers used in findServiceById.
+  const records: ServiceRecord[] = items.map((item: any) => {
+    const modelWeights = extractModelWeightsMap(item.metadata);
+    return {
+      id: item.id,
+      name: item.name,
+      description: item.description,
+      type: item.type,
+      status: item.status,
+      pricingType: item.pricingType,
+      providerName: item.providerName,
+      providerId: item.providerId,
+      metadata: item.metadata,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
+      pricingSummary: computePricingSummary(item.pricing),
+      packages: Array.isArray(item.packages)
+        ? item.packages.map((pkg: any) => mapPackageRecord(pkg, false, modelWeights))
+        : [],
+      pickupZones: resolveMergedPickupZones(item, false),
+    };
+  });
 
   // In-memory sorting for price-asc and price-desc if requested
   if (query.sortBy === "price-asc") {
@@ -225,6 +299,7 @@ export const findPublishedServices = async (
     items: records,
     totalPublishedCount,
     destinations: destinationFacets,
+    categories: categoryFacets,
     priceRange: {
       min: overallMinPrice,
       max: overallMaxPrice,
