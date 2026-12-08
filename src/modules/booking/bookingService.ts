@@ -656,17 +656,20 @@ export const evaluateBookingPricing = async (
       children: input.children,
       infants: input.infants,
       includeLanguageGuide: Boolean(input.includeLanguageGuide),
-      isPrivateTransfer: Boolean(input.isPrivateTransfer),
-      pickupLocation: resolvedPickupLocation,
-      pickupTime: resolvedDepartureTime,
+      isPrivateTransfer: isNoTransferRequested ? false : Boolean(input.isPrivateTransfer),
+      pickupLocation: isNoTransferRequested ? null : resolvedPickupLocation,
+      pickupTime: isNoTransferRequested ? null : resolvedDepartureTime,
       pickupConfig,
       packageName: service.name,
       taxRate,
       currency: service.pricing[0]?.currency || "THB",
     });
 
-    const effectivePickupSurcharge =
-      pickupSurcharge > 0 ? pickupSurcharge : (tourSnapshot.privateTransferPrice ?? 0);
+    const effectivePickupSurcharge = isNoTransferRequested
+      ? 0
+      : pickupSurcharge > 0
+        ? pickupSurcharge
+        : (tourSnapshot.privateTransferPrice ?? 0);
     const subtotalWithPickup =
       Math.round((tourSnapshot.subtotal + effectivePickupSurcharge) * 100) / 100;
     const taxAmount =
@@ -675,11 +678,34 @@ export const evaluateBookingPricing = async (
 
     const enrichedSnapshot: TourPackagePricingSnapshot = {
       ...tourSnapshot,
+      isPrivateTransfer: isNoTransferRequested ? false : tourSnapshot.isPrivateTransfer,
       privateTransferPrice: effectivePickupSurcharge,
+      pickupLocation: isNoTransferRequested ? null : tourSnapshot.pickupLocation,
+      pickupTime: isNoTransferRequested ? null : tourSnapshot.pickupTime,
       taxRate,
       taxAmount,
       finalTotal: finalPrice,
     };
+
+    const resolvedTourTransferSnapshot: BookingTransferSnapshot =
+      transferSnapshot || {
+        transferMode: isNoTransferRequested
+          ? "NO_TRANSFER"
+          : enrichedSnapshot.isPrivateTransfer
+            ? "PRIVATE_TRANSFER"
+            : "STANDARD_PICKUP",
+        pickupZoneId: isNoTransferRequested ? null : resolvedPickupZoneId,
+        pickupZoneName: isNoTransferRequested
+          ? null
+          : enrichedSnapshot.pickupLocation || resolvedPickupLocation,
+        pickupTime: isNoTransferRequested
+          ? null
+          : enrichedSnapshot.pickupTime || resolvedDepartureTime,
+        departureSession: null,
+        appliedTransferPrice: effectivePickupSurcharge,
+        currency: enrichedSnapshot.currency,
+        meetingPoint: null,
+      };
 
     return {
       currency: enrichedSnapshot.currency,
@@ -690,13 +716,18 @@ export const evaluateBookingPricing = async (
       pickupSurcharge: effectivePickupSurcharge,
       payableOnDayTransferCharge,
       taxAmount,
-      departureTime: enrichedSnapshot.pickupTime || resolvedDepartureTime,
-      pickupLocation: enrichedSnapshot.pickupLocation || resolvedPickupLocation,
+      departureTime: isNoTransferRequested
+        ? null
+        : enrichedSnapshot.pickupTime || resolvedDepartureTime,
+      pickupLocation: isNoTransferRequested
+        ? null
+        : enrichedSnapshot.pickupLocation || resolvedPickupLocation,
       packageId: input.packageId ?? null,
       packageQuantity: 1,
       timeSlotId: resolvedTimeSlotId,
-      pickupZoneId: resolvedPickupZoneId,
+      pickupZoneId: isNoTransferRequested ? null : resolvedPickupZoneId,
       tourPackageSnapshot: enrichedSnapshot,
+      transferSnapshot: resolvedTourTransferSnapshot,
     };
   }
 
@@ -2429,8 +2460,14 @@ export const amendStaffBooking = async (
       packageItems: input.packageItems,
       timeSlotId: targetTimeSlotId,
       pickupZoneId: targetPickupZoneId,
-      departureTime: input.departureTime || existing.departureTime || existingTourSnapshot?.pickupTime || undefined,
-      pickupLocation: effectivePickup || existingTourSnapshot?.pickupLocation || undefined,
+      departureTime:
+        effectiveTransferMode === "NO_TRANSFER"
+          ? undefined
+          : input.departureTime || existing.departureTime || existingTourSnapshot?.pickupTime || undefined,
+      pickupLocation:
+        effectiveTransferMode === "NO_TRANSFER"
+          ? undefined
+          : effectivePickup || existingTourSnapshot?.pickupLocation || undefined,
       isPrivateTransfer: effectiveIsPrivateTransfer,
       transferMode: effectiveTransferMode,
       includeLanguageGuide: effectiveIncludeLanguageGuide,
