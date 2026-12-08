@@ -4,11 +4,15 @@ export const NO_TRANSFER_SUPPORTED_PACKAGE_TYPES = new Set([
   "ATV",
   "BUGGY",
   "SIREY_ELEPHANTS",
+  "TOUR_PACKAGE",
 ]);
 
 export const isNoTransferSupportedEditorType = (editorType: unknown): boolean => {
+  if (editorType === undefined || editorType === null) return true;
   if (typeof editorType !== "string") return false;
-  return NO_TRANSFER_SUPPORTED_PACKAGE_TYPES.has(editorType.trim().toUpperCase());
+  const normalized = editorType.trim().toUpperCase();
+  if (!normalized) return true;
+  return NO_TRANSFER_SUPPORTED_PACKAGE_TYPES.has(normalized);
 };
 
 export type PickupTransferType = "FREE" | "PAID" | "PRIVATE";
@@ -143,16 +147,6 @@ export const validatePickupAndTransferConfig = (
   const meta = (draftData.metadata && typeof draftData.metadata === "object"
     ? draftData.metadata
     : {}) as Record<string, unknown>;
-
-  const editorType = String(meta.editorType || "").trim().toUpperCase();
-  const rawTransferSettings = meta.transferSettings as Record<string, unknown> | undefined;
-  if (
-    rawTransferSettings &&
-    Boolean(rawTransferSettings.allowNoTransferNeeded) &&
-    editorType === "TOUR_PACKAGE"
-  ) {
-    errors.push("No Transfer Needed is not supported for General Tour packages");
-  }
 
   // 1. Validate custom package-specific pickupZones
   if (Array.isArray(draftData.pickupZones)) {

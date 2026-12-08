@@ -656,17 +656,20 @@ export const evaluateBookingPricing = async (
       children: input.children,
       infants: input.infants,
       includeLanguageGuide: Boolean(input.includeLanguageGuide),
-      isPrivateTransfer: Boolean(input.isPrivateTransfer),
-      pickupLocation: resolvedPickupLocation,
-      pickupTime: resolvedDepartureTime,
+      isPrivateTransfer: isNoTransferRequested ? false : Boolean(input.isPrivateTransfer),
+      pickupLocation: isNoTransferRequested ? null : resolvedPickupLocation,
+      pickupTime: isNoTransferRequested ? null : resolvedDepartureTime,
       pickupConfig,
       packageName: service.name,
       taxRate,
       currency: service.pricing[0]?.currency || "THB",
     });
 
-    const effectivePickupSurcharge =
-      pickupSurcharge > 0 ? pickupSurcharge : (tourSnapshot.privateTransferPrice ?? 0);
+    const effectivePickupSurcharge = isNoTransferRequested
+      ? 0
+      : pickupSurcharge > 0
+        ? pickupSurcharge
+        : (tourSnapshot.privateTransferPrice ?? 0);
     const subtotalWithPickup =
       Math.round((tourSnapshot.subtotal + effectivePickupSurcharge) * 100) / 100;
     const taxAmount =
@@ -675,11 +678,34 @@ export const evaluateBookingPricing = async (
 
     const enrichedSnapshot: TourPackagePricingSnapshot = {
       ...tourSnapshot,
+      isPrivateTransfer: isNoTransferRequested ? false : tourSnapshot.isPrivateTransfer,
       privateTransferPrice: effectivePickupSurcharge,
+      pickupLocation: isNoTransferRequested ? null : tourSnapshot.pickupLocation,
+      pickupTime: isNoTransferRequested ? null : tourSnapshot.pickupTime,
       taxRate,
       taxAmount,
       finalTotal: finalPrice,
     };
+
+    const resolvedTourTransferSnapshot: BookingTransferSnapshot =
+      transferSnapshot || {
+        transferMode: isNoTransferRequested
+          ? "NO_TRANSFER"
+          : enrichedSnapshot.isPrivateTransfer
+            ? "PRIVATE_TRANSFER"
+            : "STANDARD_PICKUP",
+        pickupZoneId: isNoTransferRequested ? null : resolvedPickupZoneId,
+        pickupZoneName: isNoTransferRequested
+          ? null
+          : enrichedSnapshot.pickupLocation || resolvedPickupLocation,
+        pickupTime: isNoTransferRequested
+          ? null
+          : enrichedSnapshot.pickupTime || resolvedDepartureTime,
+        departureSession: null,
+        appliedTransferPrice: effectivePickupSurcharge,
+        currency: enrichedSnapshot.currency,
+        meetingPoint: null,
+      };
 
     return {
       currency: enrichedSnapshot.currency,
@@ -690,13 +716,18 @@ export const evaluateBookingPricing = async (
       pickupSurcharge: effectivePickupSurcharge,
       payableOnDayTransferCharge,
       taxAmount,
-      departureTime: enrichedSnapshot.pickupTime || resolvedDepartureTime,
-      pickupLocation: enrichedSnapshot.pickupLocation || resolvedPickupLocation,
+      departureTime: isNoTransferRequested
+        ? null
+        : enrichedSnapshot.pickupTime || resolvedDepartureTime,
+      pickupLocation: isNoTransferRequested
+        ? null
+        : enrichedSnapshot.pickupLocation || resolvedPickupLocation,
       packageId: input.packageId ?? null,
       packageQuantity: 1,
       timeSlotId: resolvedTimeSlotId,
-      pickupZoneId: resolvedPickupZoneId,
+      pickupZoneId: isNoTransferRequested ? null : resolvedPickupZoneId,
       tourPackageSnapshot: enrichedSnapshot,
+      transferSnapshot: resolvedTourTransferSnapshot,
     };
   }
 
@@ -2133,6 +2164,22 @@ export const getAdminPendingReservation = async (bookingId: string) => {
   return booking;
 };
 
+export const getAdminBookingById = async (bookingId: string) => {
+  const booking = await bookingRepository.findBookingDetailsById(bookingId);
+  if (!booking) {
+    throw new AppError("Booking not found", 404);
+  }
+  return booking;
+};
+
+export const getStaffBookingById = async (bookingId: string) => {
+  const booking = await bookingRepository.findBookingDetailsById(bookingId);
+  if (!booking) {
+    throw new AppError("Booking not found", 404);
+  }
+  return booking;
+};
+
 export const reviewPendingReservation = async (
   bookingId: string,
   input: ReviewPendingBookingInput,
@@ -2380,6 +2427,8 @@ export const amendStaffBooking = async (
     Boolean(input.pickupZoneId) ||
     Boolean(existing.pickupZoneId) ||
     Boolean((input as any).transferMode) ||
+    Boolean(existingBookingMeta.transferSnapshot) ||
+    Boolean(existingServiceMeta.editorType && existingServiceMeta.editorType !== "TOUR_PACKAGE") ||
     isTourPackageConfigured;
 
   let newBasePrice = 0;
@@ -2423,31 +2472,69 @@ export const amendStaffBooking = async (
         ? (input as { durationOptionId?: string }).durationOptionId
         : ((existing.metadata as Record<string, any> | null)?.atvPricingSnapshot?.durationOptionId as string | undefined);
 
+    const existingBuggySnap = existingBookingMeta.buggyPricingSnapshot as
+      | { riderQuantity?: number; adultPassengerQuantity?: number }
+      | undefined;
+    const existingAtvSnap = existingBookingMeta.atvPricingSnapshot as
+      | { durationOptionId?: string; pickupArea?: string; riderQuantity?: number; passengerQuantity?: number }
+      | undefined;
+    const existingSireySnap = existingBookingMeta.sireyElephantsSnapshot as
+      | { photographySelected?: boolean }
+      | undefined;
+
     const evalPricing = await evaluateBookingPricing(existing.serviceId, {
       packageId: targetPackageId,
       packageQuantity: targetPackageQuantity,
-      packageItems: input.packageItems,
+      packageItems:
+        input.packageItems !== undefined
+          ? input.packageItems
+          : Array.isArray(existingBookingMeta.packageItems)
+            ? existingBookingMeta.packageItems
+            : undefined,
       timeSlotId: targetTimeSlotId,
       pickupZoneId: targetPickupZoneId,
-      departureTime: input.departureTime || existing.departureTime || existingTourSnapshot?.pickupTime || undefined,
-      pickupLocation: effectivePickup || existingTourSnapshot?.pickupLocation || undefined,
+      departureTime:
+        effectiveTransferMode === "NO_TRANSFER"
+          ? undefined
+          : input.departureTime || existing.departureTime || existingTourSnapshot?.pickupTime || undefined,
+      pickupLocation:
+        effectiveTransferMode === "NO_TRANSFER"
+          ? undefined
+          : effectivePickup || existingTourSnapshot?.pickupLocation || undefined,
       isPrivateTransfer: effectiveIsPrivateTransfer,
       transferMode: effectiveTransferMode,
       includeLanguageGuide: effectiveIncludeLanguageGuide,
       adults: effectiveAdults,
       children: effectiveChildren,
       infants: effectiveInfants,
-      riders: (input as any).riders,
-      passengers: (input as any).passengers,
-      includePhotography: (input as any).includePhotography,
+      riders:
+        (input as any).riders !== undefined
+          ? (input as any).riders
+          : existingBuggySnap?.riderQuantity,
+      passengers:
+        (input as any).passengers !== undefined
+          ? (input as any).passengers
+          : existingBuggySnap?.adultPassengerQuantity,
+      includePhotography:
+        (input as any).includePhotography !== undefined
+          ? (input as any).includePhotography
+          : existingSireySnap?.photographySelected,
       ...(targetDurationOptionId ? { durationOptionId: targetDurationOptionId } : {}),
       ...((input as any).pickupArea !== undefined
         ? { pickupArea: (input as any).pickupArea }
-        : ((existing.metadata as Record<string, any> | null)?.atvPricingSnapshot?.pickupArea
-            ? { pickupArea: (existing.metadata as Record<string, any>).atvPricingSnapshot.pickupArea }
-            : {})),
-      ...((input as any).riderQuantity !== undefined ? { riderQuantity: (input as any).riderQuantity } : {}),
-      ...((input as any).passengerQuantity !== undefined ? { passengerQuantity: (input as any).passengerQuantity } : {}),
+        : existingAtvSnap?.pickupArea
+          ? { pickupArea: existingAtvSnap.pickupArea }
+          : {}),
+      ...((input as any).riderQuantity !== undefined
+        ? { riderQuantity: (input as any).riderQuantity }
+        : existingAtvSnap?.riderQuantity !== undefined
+          ? { riderQuantity: existingAtvSnap.riderQuantity }
+          : {}),
+      ...((input as any).passengerQuantity !== undefined
+        ? { passengerQuantity: (input as any).passengerQuantity }
+        : existingAtvSnap?.passengerQuantity !== undefined
+          ? { passengerQuantity: existingAtvSnap.passengerQuantity }
+          : {}),
     } as any);
 
     newBasePrice = evalPricing.basePrice;
@@ -2534,10 +2621,16 @@ export const amendStaffBooking = async (
   if (effectiveInfants > 0) guestParts.push(`${effectiveInfants} Infant${effectiveInfants > 1 ? "s" : ""}`);
   noteParts.push(`Guests: ${guestParts.join(", ")}`);
 
-  if (effectivePickup && effectivePickup.trim()) {
+  const isNoTransferAfterAmend =
+    evalPackageDetails?.transferSnapshot?.transferMode === "NO_TRANSFER" ||
+    (input as any).transferMode === "NO_TRANSFER";
+
+  if (!isNoTransferAfterAmend && effectivePickup && effectivePickup.trim()) {
     noteParts.push(`Pickup: ${effectivePickup.trim()}`);
   }
-  const resolvedDepartureTime = evalPackageDetails?.departureTime || input.departureTime || existing.departureTime;
+  const resolvedDepartureTime = isNoTransferAfterAmend
+    ? null
+    : evalPackageDetails?.departureTime || input.departureTime || existing.departureTime;
   if (resolvedDepartureTime && resolvedDepartureTime.trim()) {
     noteParts.push(`Departure: ${resolvedDepartureTime.trim()}`);
   }
@@ -2670,7 +2763,7 @@ export const amendStaffBooking = async (
       packageQuantity: evalPackageDetails?.packageQuantity !== undefined ? evalPackageDetails.packageQuantity : undefined,
       timeSlotId: evalPackageDetails?.timeSlotId !== undefined ? evalPackageDetails.timeSlotId : undefined,
       pickupZoneId: evalPackageDetails?.pickupZoneId !== undefined ? evalPackageDetails.pickupZoneId : undefined,
-      departureTime: resolvedDepartureTime || undefined,
+      departureTime: isNoTransferAfterAmend ? null : (resolvedDepartureTime || undefined),
       pickupLocation: finalPickupLocationForAmend,
       pickupSurcharge: evalPackageDetails?.pickupSurcharge !== undefined ? evalPackageDetails.pickupSurcharge : undefined,
       taxAmount: evalPackageDetails?.taxAmount !== undefined ? evalPackageDetails.taxAmount : undefined,

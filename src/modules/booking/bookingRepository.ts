@@ -314,6 +314,7 @@ const adminReservationSelect = {
       id: true,
       name: true,
       type: true,
+      metadata: true,
     },
   },
   availability: {
@@ -501,6 +502,13 @@ export const listStaffCreatedBookings = async (
   ]);
 
   return { items, total };
+};
+
+export const findBookingDetailsById = async (bookingId: string) => {
+  return prisma.booking.findUnique({
+    where: { id: bookingId },
+    select: adminReservationSelect,
+  });
 };
 
 export const confirmPendingBooking = async (params: {
@@ -1166,7 +1174,7 @@ export const amendBookingRecord = async (params: {
       },
       include: {
         customer: { select: { id: true, name: true, email: true, phone: true } },
-        service: { select: { id: true, name: true, type: true } },
+        service: { select: { id: true, name: true, type: true, metadata: true } },
         availability: { select: { id: true, date: true } },
         assignedStaff: { select: { id: true, name: true, email: true } },
         createdBy: { select: { id: true, name: true, role: true } },
@@ -1299,7 +1307,7 @@ export const cancelBookingRecord = async (params: {
       },
       include: {
         customer: { select: { id: true, name: true, email: true, phone: true } },
-        service: { select: { id: true, name: true, type: true } },
+        service: { select: { id: true, name: true, type: true, metadata: true } },
         availability: { select: { id: true, date: true } },
       },
     });
