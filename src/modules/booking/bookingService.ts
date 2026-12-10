@@ -496,7 +496,48 @@ export const evaluateBookingPricing = async (
         throw new AppError("Selected Buggy option has an invalid selling price", 400);
       }
 
-      const buggyQuantity = Math.max(1, Math.floor(Number(input.packageQuantity ?? 1)));
+      // Enforce Admin-configured minVehicles / maxVehicles limits from serviceMeta.packagePricingConfigs
+      const buggyPkgConfigs: Array<{
+        packageId?: string;
+        name?: string;
+        minVehicles?: number;
+        maxVehicles?: number;
+      }> = Array.isArray(serviceMeta.packagePricingConfigs)
+        ? serviceMeta.packagePricingConfigs
+        : [];
+      const matchedBuggyPkgConfig = buggyPkgConfigs.find(
+        (pc) =>
+          (pc.packageId && pc.packageId === selectedPkg.id) ||
+          (pc.name &&
+            pc.name.toLowerCase().trim() === (selectedPkg.name || "").toLowerCase().trim())
+      );
+      const minBuggyVehicles =
+        typeof matchedBuggyPkgConfig?.minVehicles === "number" &&
+        matchedBuggyPkgConfig.minVehicles >= 1
+          ? Math.floor(matchedBuggyPkgConfig.minVehicles)
+          : 1;
+      const maxBuggyVehicles =
+        typeof matchedBuggyPkgConfig?.maxVehicles === "number" &&
+        matchedBuggyPkgConfig.maxVehicles >= minBuggyVehicles
+          ? Math.min(20, Math.floor(matchedBuggyPkgConfig.maxVehicles))
+          : 20;
+      const rawBuggyQty = Math.floor(Number(input.packageQuantity ?? 1));
+      if (
+        input.packageQuantity !== undefined &&
+        (!Number.isFinite(rawBuggyQty) ||
+          rawBuggyQty < minBuggyVehicles ||
+          rawBuggyQty > maxBuggyVehicles)
+      ) {
+        throw new AppError(
+          `Selected package requires between ${minBuggyVehicles} and ${maxBuggyVehicles} vehicles (${rawBuggyQty} requested)`,
+          400
+        );
+      }
+
+      const buggyQuantity = Math.max(
+        minBuggyVehicles,
+        Math.min(maxBuggyVehicles, Number.isFinite(rawBuggyQty) && rawBuggyQty >= 1 ? rawBuggyQty : 1)
+      );
       const maxCapacityPerBuggy = Math.max(1, Math.floor(Number(selectedPkg.maxCapacity ?? 2)));
       const riderQuantity = Math.max(0, Math.floor(Number(input.riders ?? 0)));
       const adultPassengerQuantity = Math.max(
