@@ -1,0 +1,41 @@
+{
+  "package": "standard-tour-packages-133-full",
+  "exportedAt": "2026-12-15T11:37:45.918791+00:00",
+  "sourceDatabase": "127.0.0.1:5432/tour_db",
+  "targetProductionDatabase": "qbictravel",
+  "targetVpsDirectory": "/var/www/qbictravel_backend/migration/standard-tour-packages-full",
+  "recordCount": 133,
+  "relatedCounts": {
+    "services": 133,
+    "pricing": 133,
+    "packages": 0,
+    "timeSlots": 0,
+    "pickupZones": 0,
+    "pickupAssignments": 0,
+    "availability": 0,
+    "media": 0,
+    "appliedRevisions": 133
+  },
+  "files": {
+    "standard-tour-packages-133-full.json": {
+      "sizeBytes": 1540569,
+      "sha256": "f4937b375204132e75f6410718ddf44d65138caaa8a0bad880571b9e1e3fe902"
+    },
+    "dry-run.mjs": {
+      "sizeBytes": 3414,
+      "sha256": "ca811d07d23021a804826185d469001aa7e1005642b9a9d9e47fc2baaa100d17"
+    },
+    "import-packages.mjs": {
+      "sizeBytes": 4415,
+      "sha256": "af9ef425a2e0d23071d48117e0e061951f1d58c618a5c1236b30e16218b69340"
+    },
+    "verify-import.mjs": {
+      "sizeBytes": 3316,
+      "sha256": "afd3ffd3cf275570b6f22dadb58ff5c30775916860cd17ef7064582301b0db88"
+    },
+    "README.md": {
+      "sizeBytes": 3051,
+      "sha256": "dc7091e7de3fc3a6dd394b8fe37a39c878776348977801b63a326ff7491b6b0e"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "package": "standard-tour-overviews-133",
+  "exportedAt": "2026-12-15T10:59:17.888110+00:00",
+  "sourceDatabase": "127.0.0.1:5432/tour_db",
+  "targetVpsDirectory": "/var/www/qbictravel_backend/migration/standard-tour-overviews",
+  "recordCount": 133,
+  "fieldsUpdated": [
+    "Service.description (via ServiceDraftRevision publish workflow)"
+  ],
+  "files": {
+    "standard-tour-overviews-133.json": {
+      "sizeBytes": 169023,
+      "sha256": "7871549da0dd24dd9c0f6e874d5993a7a7865d9da37b5da5424fbe863349367f"
+    },
+    "migrate-overviews.mjs": {
+      "sizeBytes": 4943,
+      "sha256": "7b0185271e4ba6c95c9eb217ccfeeff286da408ac429df6c876ba9b6a1ed7eed"
+    },
+    "verify-migration.mjs": {
+      "sizeBytes": 2962,
+      "sha256": "ad20d49985b2cc0c3e42a78eef13c3e58cf7bd7ba544b4d231156e8d57bfd2d5"
+    },
+    "README.md": {
+      "sizeBytes": 3333,
+      "sha256": "28a24d7d2b9de4739d192ef095699e701f3e8f199388198a9113645353e8b68b"
+    }
+  }
+}
