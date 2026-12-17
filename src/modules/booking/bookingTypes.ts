@@ -28,6 +28,10 @@ export interface CreateBookingInput {
   passengers?: number;
   includePhotography?: boolean;
   includeLanguageGuide?: boolean;
+  destinationId?: string | null;
+  departureSchedule?: string | null;
+  foodMenuOptionIds?: string[];
+  optionalServiceSelections?: Array<{ id: string; quantity?: number }>;
   packageItems?: BookingPackageItemInput[];
   timeSlotId?: string | null;
   pickupZoneId?: string | null;
@@ -58,6 +62,10 @@ export interface CreateStaffBookingInput {
   passengers?: number;
   includePhotography?: boolean;
   includeLanguageGuide?: boolean;
+  destinationId?: string | null;
+  departureSchedule?: string | null;
+  foodMenuOptionIds?: string[];
+  optionalServiceSelections?: Array<{ id: string; quantity?: number }>;
   packageItems?: BookingPackageItemInput[];
   timeSlotId?: string | null;
   pickupZoneId?: string | null;
@@ -91,6 +99,10 @@ export interface CreateGuestBookingInput {
   passengers?: number;
   includePhotography?: boolean;
   includeLanguageGuide?: boolean;
+  destinationId?: string | null;
+  departureSchedule?: string | null;
+  foodMenuOptionIds?: string[];
+  optionalServiceSelections?: Array<{ id: string; quantity?: number }>;
   packageItems?: BookingPackageItemInput[];
   timeSlotId?: string | null;
   pickupZoneId?: string | null;
@@ -161,6 +173,10 @@ export interface BookingResponse {
   passengers?: number;
   includePhotography?: boolean;
   includeLanguageGuide?: boolean;
+  destinationId?: string | null;
+  departureSchedule?: string | null;
+  foodMenuOptionIds?: string[];
+  optionalServiceSelections?: Array<{ id: string; quantity?: number }>;
   packageItems?: BookingPackageItemInput[];
   timeSlotId?: string | null;
   pickupZoneId?: string | null;

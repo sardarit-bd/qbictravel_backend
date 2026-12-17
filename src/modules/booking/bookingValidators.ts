@@ -27,6 +27,18 @@ export const createBookingSchema = yup.object({
   isPrivateTransfer: yup.boolean().optional(),
   transferMode: yup.string().oneOf(["STANDARD_PICKUP", "PRIVATE_TRANSFER", "NO_TRANSFER"]).nullable().optional(),
   includeLanguageGuide: yup.boolean().optional(),
+  destinationId: yup.string().trim().max(120).nullable().optional(),
+  departureSchedule: yup.string().trim().max(120).nullable().optional(),
+  foodMenuOptionIds: yup.array().of(yup.string().trim().max(120).required()).optional(),
+  optionalServiceSelections: yup
+    .array()
+    .of(
+      yup.object({
+        id: yup.string().trim().max(120).required(),
+        quantity: yup.number().integer().min(1).max(100).optional(),
+      })
+    )
+    .optional(),
   proposedPrice: yup.number().min(0, "Proposed price must be at least 0").optional(),
   travelDate: yup.string().trim().optional(),
   adults: yup.number().integer("Adults must be an integer").min(1, "At least 1 adult is required").max(50, "Maximum 50 adults per booking").optional(),
@@ -73,6 +85,18 @@ export const createStaffBookingSchema = yup
     isPrivateTransfer: yup.boolean().optional(),
     transferMode: yup.string().oneOf(["STANDARD_PICKUP", "PRIVATE_TRANSFER", "NO_TRANSFER"]).nullable().optional(),
   includeLanguageGuide: yup.boolean().optional(),
+  destinationId: yup.string().trim().max(120).nullable().optional(),
+  departureSchedule: yup.string().trim().max(120).nullable().optional(),
+  foodMenuOptionIds: yup.array().of(yup.string().trim().max(120).required()).optional(),
+  optionalServiceSelections: yup
+    .array()
+    .of(
+      yup.object({
+        id: yup.string().trim().max(120).required(),
+        quantity: yup.number().integer().min(1).max(100).optional(),
+      })
+    )
+    .optional(),
     travelDate: yup.string().trim().optional(),
     adults: yup
       .number()
@@ -237,6 +261,18 @@ export const createGuestBookingSchema = yup.object({
   isPrivateTransfer: yup.boolean().optional(),
   transferMode: yup.string().oneOf(["STANDARD_PICKUP", "PRIVATE_TRANSFER", "NO_TRANSFER"]).nullable().optional(),
   includeLanguageGuide: yup.boolean().optional(),
+  destinationId: yup.string().trim().max(120).nullable().optional(),
+  departureSchedule: yup.string().trim().max(120).nullable().optional(),
+  foodMenuOptionIds: yup.array().of(yup.string().trim().max(120).required()).optional(),
+  optionalServiceSelections: yup
+    .array()
+    .of(
+      yup.object({
+        id: yup.string().trim().max(120).required(),
+        quantity: yup.number().integer().min(1).max(100).optional(),
+      })
+    )
+    .optional(),
   travelDate: yup.string().trim().optional(),
   adults: yup
     .number()
@@ -304,6 +340,18 @@ export const amendStaffBookingSchema = yup.object({
   isPrivateTransfer: yup.boolean().optional(),
   transferMode: yup.string().oneOf(["STANDARD_PICKUP", "PRIVATE_TRANSFER", "NO_TRANSFER"]).nullable().optional(),
   includeLanguageGuide: yup.boolean().optional(),
+  destinationId: yup.string().trim().max(120).nullable().optional(),
+  departureSchedule: yup.string().trim().max(120).nullable().optional(),
+  foodMenuOptionIds: yup.array().of(yup.string().trim().max(120).required()).optional(),
+  optionalServiceSelections: yup
+    .array()
+    .of(
+      yup.object({
+        id: yup.string().trim().max(120).required(),
+        quantity: yup.number().integer().min(1).max(100).optional(),
+      })
+    )
+    .optional(),
   adults: yup.number().integer("Adults must be an integer").min(0, "Adults cannot be negative").max(50).optional(),
   children: yup.number().integer("Children must be an integer").min(0).max(50).optional(),
   infants: yup.number().integer("Infants must be an integer").min(0).max(50).optional(),
