@@ -5,6 +5,7 @@ export const NO_TRANSFER_SUPPORTED_PACKAGE_TYPES = new Set([
   "BUGGY",
   "SIREY_ELEPHANTS",
   "TOUR_PACKAGE",
+  "CATAMARAN",
 ]);
 
 export const isNoTransferSupportedEditorType = (editorType: unknown): boolean => {

@@ -38,6 +38,11 @@ import {
   isTourPackagePickupConfig,
   type TourPackagePricingSnapshot,
 } from "../pricing/tourPackagePricing.js";
+import {
+  calculateCatamaranPricing,
+  isCatamaranConfig,
+  type CatamaranPricingSnapshot,
+} from "../pricing/catamaranPricing.js";
 import * as notificationService from "../notification/notificationService.js";
 import { parsePagination } from "../../shared/utils/pagination.js";
 import { generateSecureToken, hashToken } from "../payment/tokenUtils.js";
@@ -114,6 +119,7 @@ export interface PricingEvaluationResult {
   sireyElephantsSnapshot?: SireyElephantsPricingSnapshot | null;
   aquaThrillSnapshot?: AquaThrillPricingSnapshot | null;
   tourPackageSnapshot?: TourPackagePricingSnapshot | null;
+  catamaranPricingSnapshot?: CatamaranPricingSnapshot | null;
   transferSnapshot?: BookingTransferSnapshot | null;
 }
 
@@ -124,6 +130,7 @@ function buildPricingMetadata(
     sireyElephantsSnapshot?: SireyElephantsPricingSnapshot | null;
     aquaThrillSnapshot?: AquaThrillPricingSnapshot | null;
     tourPackageSnapshot?: TourPackagePricingSnapshot | null;
+    catamaranPricingSnapshot?: CatamaranPricingSnapshot | null;
     transferSnapshot?: BookingTransferSnapshot | null;
     packageItems?: PricingEvaluationResult["packageItems"];
   } | null | undefined,
@@ -145,6 +152,9 @@ function buildPricingMetadata(
   }
   if (evalPricing.tourPackageSnapshot) {
     patch.tourPackageSnapshot = evalPricing.tourPackageSnapshot;
+  }
+  if (evalPricing.catamaranPricingSnapshot) {
+    patch.catamaranPricingSnapshot = evalPricing.catamaranPricingSnapshot;
   }
   if (evalPricing.transferSnapshot) {
     patch.transferSnapshot = evalPricing.transferSnapshot;
@@ -187,6 +197,11 @@ export const evaluateBookingPricing = async (
     passengers?: number;
     includePhotography?: boolean;
     includeLanguageGuide?: boolean;
+    travelDate?: string | null;
+    destinationId?: string | null;
+    departureSchedule?: string | null;
+    foodMenuOptionIds?: string[];
+    optionalServiceSelections?: Array<{ id: string; quantity?: number }>;
   }
 ): Promise<PricingEvaluationResult> => {
   const service = await prisma.service.findUnique({
@@ -805,6 +820,63 @@ export const evaluateBookingPricing = async (
     };
   }
 
+  // 2e-cat. Catamaran Charter & Tour Pricing (Programs, Destinations, Seasonal Pricing, Capacity, Food & Onboard Services)
+  if (
+    serviceMeta.editorType === "CATAMARAN" &&
+    isCatamaranConfig(serviceMeta.catamaranConfig)
+  ) {
+    const { snapshot: catamaranSnapshot, internalNetPrice } = calculateCatamaranPricing(
+      serviceMeta.catamaranConfig,
+      {
+        programId: input.packageId,
+        destinationId: input.destinationId ?? null,
+        departureSchedule: input.departureSchedule ?? resolvedDepartureTime,
+        travelDate: input.travelDate ?? null,
+        adults: input.adults,
+        children: input.children,
+        infants: input.infants,
+        foodMenuOptionIds: input.foodMenuOptionIds,
+        optionalServiceSelections: input.optionalServiceSelections,
+        currency: serviceCurrency,
+      }
+    );
+
+    const now = new Date();
+    const activePricing = service.pricing.find(
+      (p) => (!p.validFrom || p.validFrom <= now) && (!p.validTo || p.validTo >= now)
+    );
+    const taxRate = activePricing ? Number(activePricing.taxRate ?? 0) : 0;
+    const subtotalWithTransfer =
+      Math.round((catamaranSnapshot.subtotal + pickupSurcharge) * 100) / 100;
+    const taxAmount =
+      catamaranSnapshot.vatApplicable && taxRate > 0
+        ? Math.round(((subtotalWithTransfer * taxRate) / 100) * 100) / 100
+        : 0;
+    const finalPrice = Math.round((subtotalWithTransfer + taxAmount) * 100) / 100;
+
+    return {
+      currency: catamaranSnapshot.currency,
+      basePrice: subtotalWithTransfer,
+      finalPrice,
+      packagePriceSnapshot: catamaranSnapshot.appliedBasePrice,
+      netPriceSnapshot: internalNetPrice,
+      pickupSurcharge,
+      payableOnDayTransferCharge,
+      taxAmount,
+      departureTime: catamaranSnapshot.departureSchedule ?? resolvedDepartureTime,
+      pickupLocation: isNoTransferRequested ? null : resolvedPickupLocation,
+      packageId:
+        service.packages.find((p) => p.id === catamaranSnapshot.programId || p.id === input.packageId)?.id ??
+        input.packageId ??
+        null,
+      packageQuantity: 1,
+      timeSlotId: resolvedTimeSlotId,
+      pickupZoneId: resolvedPickupZoneId,
+      catamaranPricingSnapshot: catamaranSnapshot,
+      transferSnapshot,
+    };
+  }
+
   // 2f. Standard Tour Package Unified Builder Pricing (Adult / Child / Infant + Optional Language Guide + Private Transfer + Single VAT)
   if (
     (!serviceMeta.editorType || serviceMeta.editorType === "TOUR_PACKAGE") &&
@@ -1281,6 +1353,11 @@ export const createBooking = async (
     passengers: input.passengers,
     includePhotography: input.includePhotography,
     includeLanguageGuide: input.includeLanguageGuide,
+    travelDate: input.travelDate,
+    destinationId: input.destinationId,
+    departureSchedule: input.departureSchedule,
+    foodMenuOptionIds: input.foodMenuOptionIds,
+    optionalServiceSelections: input.optionalServiceSelections,
     durationOptionId: (input as { durationOptionId?: string | null }).durationOptionId,
     pickupArea: (input as { pickupArea?: string | null }).pickupArea,
     riderQuantity: (input as { riderQuantity?: number }).riderQuantity,
@@ -1481,6 +1558,11 @@ export const createStaffBooking = async (
     passengers: input.passengers,
     includePhotography: input.includePhotography,
     includeLanguageGuide: input.includeLanguageGuide,
+    travelDate: input.travelDate,
+    destinationId: input.destinationId,
+    departureSchedule: input.departureSchedule,
+    foodMenuOptionIds: input.foodMenuOptionIds,
+    optionalServiceSelections: input.optionalServiceSelections,
     durationOptionId: (input as { durationOptionId?: string | null }).durationOptionId,
     pickupArea: (input as { pickupArea?: string | null }).pickupArea,
     riderQuantity: (input as { riderQuantity?: number }).riderQuantity,
@@ -1781,6 +1863,11 @@ export const createGuestBooking = async (
     passengers: input.passengers,
     includePhotography: input.includePhotography,
     includeLanguageGuide: input.includeLanguageGuide,
+    travelDate: input.travelDate,
+    destinationId: input.destinationId,
+    departureSchedule: input.departureSchedule,
+    foodMenuOptionIds: input.foodMenuOptionIds,
+    optionalServiceSelections: input.optionalServiceSelections,
     durationOptionId: (input as { durationOptionId?: string | null }).durationOptionId,
     pickupArea: (input as { pickupArea?: string | null }).pickupArea,
     riderQuantity: (input as { riderQuantity?: number }).riderQuantity,
@@ -2652,6 +2739,15 @@ export const amendStaffBooking = async (
     const existingSireySnap = existingBookingMeta.sireyElephantsSnapshot as
       | { photographySelected?: boolean }
       | undefined;
+    const existingCatamaranSnap = existingBookingMeta.catamaranPricingSnapshot as
+      | {
+          destinationId?: string | null;
+          departureSchedule?: string | null;
+          travelDate?: string | null;
+          selectedFoodOptions?: Array<{ id: string }>;
+          selectedOptionalServices?: Array<{ id: string; quantity?: number }>;
+        }
+      | undefined;
 
     const evalPricing = await evaluateBookingPricing(existing.serviceId, {
       packageId: targetPackageId,
@@ -2675,6 +2771,29 @@ export const amendStaffBooking = async (
       isPrivateTransfer: effectiveIsPrivateTransfer,
       transferMode: effectiveTransferMode,
       includeLanguageGuide: effectiveIncludeLanguageGuide,
+      travelDate:
+        input.travelDate !== undefined
+          ? input.travelDate
+          : existingCatamaranSnap?.travelDate ?? undefined,
+      destinationId:
+        (input as any).destinationId !== undefined
+          ? (input as any).destinationId
+          : existingCatamaranSnap?.destinationId,
+      departureSchedule:
+        (input as any).departureSchedule !== undefined
+          ? (input as any).departureSchedule
+          : existingCatamaranSnap?.departureSchedule,
+      foodMenuOptionIds:
+        (input as any).foodMenuOptionIds !== undefined
+          ? (input as any).foodMenuOptionIds
+          : existingCatamaranSnap?.selectedFoodOptions?.map((f) => f.id),
+      optionalServiceSelections:
+        (input as any).optionalServiceSelections !== undefined
+          ? (input as any).optionalServiceSelections
+          : existingCatamaranSnap?.selectedOptionalServices?.map((s) => ({
+              id: s.id,
+              quantity: s.quantity,
+            })),
       adults: effectiveAdults,
       children: effectiveChildren,
       infants: effectiveInfants,
