@@ -43,6 +43,11 @@ import {
   isCatamaranConfig,
   type CatamaranPricingSnapshot,
 } from "../pricing/catamaranPricing.js";
+import {
+  calculateJetskiInsurance,
+  extractJetskiInsuranceConfig,
+  type JetskiInsuranceSnapshot,
+} from "../pricing/jetskiInsurance.js";
 import * as notificationService from "../notification/notificationService.js";
 import { parsePagination } from "../../shared/utils/pagination.js";
 import { generateSecureToken, hashToken } from "../payment/tokenUtils.js";
@@ -120,6 +125,7 @@ export interface PricingEvaluationResult {
   aquaThrillSnapshot?: AquaThrillPricingSnapshot | null;
   tourPackageSnapshot?: TourPackagePricingSnapshot | null;
   catamaranPricingSnapshot?: CatamaranPricingSnapshot | null;
+  jetskiInsuranceSnapshot?: JetskiInsuranceSnapshot | null;
   transferSnapshot?: BookingTransferSnapshot | null;
 }
 
@@ -131,6 +137,7 @@ function buildPricingMetadata(
     aquaThrillSnapshot?: AquaThrillPricingSnapshot | null;
     tourPackageSnapshot?: TourPackagePricingSnapshot | null;
     catamaranPricingSnapshot?: CatamaranPricingSnapshot | null;
+    jetskiInsuranceSnapshot?: JetskiInsuranceSnapshot | null;
     transferSnapshot?: BookingTransferSnapshot | null;
     packageItems?: PricingEvaluationResult["packageItems"];
   } | null | undefined,
@@ -155,6 +162,9 @@ function buildPricingMetadata(
   }
   if (evalPricing.catamaranPricingSnapshot) {
     patch.catamaranPricingSnapshot = evalPricing.catamaranPricingSnapshot;
+  }
+  if (evalPricing.jetskiInsuranceSnapshot) {
+    patch.jetskiInsuranceSnapshot = evalPricing.jetskiInsuranceSnapshot;
   }
   if (evalPricing.transferSnapshot) {
     patch.transferSnapshot = evalPricing.transferSnapshot;
@@ -197,6 +207,9 @@ export const evaluateBookingPricing = async (
     passengers?: number;
     includePhotography?: boolean;
     includeLanguageGuide?: boolean;
+    includeJetskiInsurance?: boolean;
+    jetskiInsurancePriceOverride?: number | null;
+    allowDisabledJetskiInsuranceForAmendment?: boolean;
     travelDate?: string | null;
     destinationId?: string | null;
     departureSchedule?: string | null;
@@ -250,6 +263,10 @@ export const evaluateBookingPricing = async (
   let resolvedPickupZoneId: string | null = null;
   let transferSnapshot: BookingTransferSnapshot | null = null;
   const serviceMeta = ((service as any).metadata || {}) as Record<string, any>;
+  if (input.includeJetskiInsurance && String(serviceMeta.editorType || "").trim().toUpperCase() !== "JETSKI") {
+    throw new AppError("Jet Ski Damage Insurance is only available for JETSKI packages", 400);
+  }
+  const jetskiInsuranceConfig = extractJetskiInsuranceConfig(serviceMeta);
   const transferSettings = extractTransferSettings(serviceMeta);
   const assignmentExtras = extractPickupAssignmentExtras(serviceMeta);
   const serviceCurrency = service.packages?.[0]?.currency || service.pricing?.[0]?.currency || "THB";
@@ -1047,7 +1064,17 @@ export const evaluateBookingPricing = async (
       taxRate = Number(activePricing.taxRate ?? 0);
     }
 
-    const subtotal = Math.round((totalBasePrice + pickupSurcharge) * 100) / 100;
+    const jetskiInsuranceSnapshot = calculateJetskiInsurance({
+      editorType: serviceMeta.editorType,
+      config: jetskiInsuranceConfig,
+      selected: Boolean(input.includeJetskiInsurance),
+      jetskiUnits: totalQuantity,
+      currency,
+      allowWhenDisabledForAmendment: Boolean(input.allowDisabledJetskiInsuranceForAmendment),
+      overrideUnitPrice: input.jetskiInsurancePriceOverride,
+    });
+    const insuranceFee = jetskiInsuranceSnapshot?.insuranceTotal ?? 0;
+    const subtotal = Math.round((totalBasePrice + pickupSurcharge + insuranceFee) * 100) / 100;
     const taxAmount = taxRate > 0 ? Math.round(((subtotal * taxRate) / 100) * 100) / 100 : 0;
     const finalPrice = Math.round((subtotal + taxAmount) * 100) / 100;
 
@@ -1067,6 +1094,7 @@ export const evaluateBookingPricing = async (
       packageItems: snapshots,
       timeSlotId: resolvedTimeSlotId,
       pickupZoneId: resolvedPickupZoneId,
+      jetskiInsuranceSnapshot,
       transferSnapshot,
     };
   }
@@ -1216,7 +1244,17 @@ export const evaluateBookingPricing = async (
       taxRate = Number(activePricing.taxRate ?? 0);
     }
 
-    const subtotal = Math.round((computedBasePrice + pickupSurcharge) * 100) / 100;
+    const jetskiInsuranceSnapshot = calculateJetskiInsurance({
+      editorType: serviceMeta.editorType,
+      config: jetskiInsuranceConfig,
+      selected: Boolean(input.includeJetskiInsurance),
+      jetskiUnits: packageQuantity,
+      currency,
+      allowWhenDisabledForAmendment: Boolean(input.allowDisabledJetskiInsuranceForAmendment),
+      overrideUnitPrice: input.jetskiInsurancePriceOverride,
+    });
+    const insuranceFee = jetskiInsuranceSnapshot?.insuranceTotal ?? 0;
+    const subtotal = Math.round((computedBasePrice + pickupSurcharge + insuranceFee) * 100) / 100;
     const taxAmount = taxRate > 0 ? Math.round(((subtotal * taxRate) / 100) * 100) / 100 : 0;
     const finalPrice = Math.round((subtotal + taxAmount) * 100) / 100;
 
@@ -1225,6 +1263,7 @@ export const evaluateBookingPricing = async (
       basePrice: subtotal,
       finalPrice,
       packagePriceSnapshot: packagePrice,
+      jetskiInsuranceSnapshot,
       netPriceSnapshot: service.pricingType === "PER_PERSON" ? netPrice : computedNetPrice,
       pickupSurcharge,
       payableOnDayTransferCharge,
@@ -1353,6 +1392,8 @@ export const createBooking = async (
     passengers: input.passengers,
     includePhotography: input.includePhotography,
     includeLanguageGuide: input.includeLanguageGuide,
+    includeJetskiInsurance: (input as any).includeJetskiInsurance,
+    jetskiInsurancePriceOverride: (input as any).jetskiInsurancePriceOverride,
     travelDate: input.travelDate,
     destinationId: input.destinationId,
     departureSchedule: input.departureSchedule,
@@ -1558,6 +1599,8 @@ export const createStaffBooking = async (
     passengers: input.passengers,
     includePhotography: input.includePhotography,
     includeLanguageGuide: input.includeLanguageGuide,
+    includeJetskiInsurance: (input as any).includeJetskiInsurance,
+    jetskiInsurancePriceOverride: (input as any).jetskiInsurancePriceOverride,
     travelDate: input.travelDate,
     destinationId: input.destinationId,
     departureSchedule: input.departureSchedule,
@@ -1863,6 +1906,8 @@ export const createGuestBooking = async (
     passengers: input.passengers,
     includePhotography: input.includePhotography,
     includeLanguageGuide: input.includeLanguageGuide,
+    includeJetskiInsurance: (input as any).includeJetskiInsurance,
+    jetskiInsurancePriceOverride: (input as any).jetskiInsurancePriceOverride,
     travelDate: input.travelDate,
     destinationId: input.destinationId,
     departureSchedule: input.departureSchedule,
@@ -2748,6 +2793,9 @@ export const amendStaffBooking = async (
           selectedOptionalServices?: Array<{ id: string; quantity?: number }>;
         }
       | undefined;
+    const existingJetskiInsuranceSnap = existingBookingMeta.jetskiInsuranceSnapshot as
+      | { selected?: boolean; unitPrice?: number; insuranceTotal?: number }
+      | undefined;
 
     const evalPricing = await evaluateBookingPricing(existing.serviceId, {
       packageId: targetPackageId,
@@ -2771,6 +2819,15 @@ export const amendStaffBooking = async (
       isPrivateTransfer: effectiveIsPrivateTransfer,
       transferMode: effectiveTransferMode,
       includeLanguageGuide: effectiveIncludeLanguageGuide,
+      includeJetskiInsurance:
+        (input as any).includeJetskiInsurance !== undefined
+          ? Boolean((input as any).includeJetskiInsurance)
+          : Boolean(existingJetskiInsuranceSnap?.selected),
+      jetskiInsurancePriceOverride:
+        (input as any).jetskiInsurancePriceOverride !== undefined
+          ? (input as any).jetskiInsurancePriceOverride
+          : undefined,
+      allowDisabledJetskiInsuranceForAmendment: true,
       travelDate:
         input.travelDate !== undefined
           ? input.travelDate
