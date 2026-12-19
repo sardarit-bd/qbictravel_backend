@@ -63,7 +63,19 @@ export const getOrCreateActiveRevision = async (serviceId: string, actorId?: str
   });
 
   if (existingActive) {
-    return existingActive;
+    if (existingActive.baseServiceVersion === service.version) {
+      return existingActive;
+    }
+    // Live service advanced past this stale draft's baseServiceVersion;
+    // mark the stale draft DISCARDED so reloading/opening initializes from the live version
+    // without breaking optimistic concurrency checks on in-flight editors.
+    await prisma.serviceDraftRevision.update({
+      where: { id: existingActive.id },
+      data: {
+        status: "DISCARDED",
+        updatedById: actorId ?? null,
+      },
+    });
   }
 
   const initialSnapshot = {

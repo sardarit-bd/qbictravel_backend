@@ -28,6 +28,8 @@ export interface CreateBookingInput {
   passengers?: number;
   includePhotography?: boolean;
   includeLanguageGuide?: boolean;
+  includeJetskiInsurance?: boolean;
+  jetskiInsurancePriceOverride?: number | null;
   destinationId?: string | null;
   departureSchedule?: string | null;
   foodMenuOptionIds?: string[];
@@ -62,6 +64,8 @@ export interface CreateStaffBookingInput {
   passengers?: number;
   includePhotography?: boolean;
   includeLanguageGuide?: boolean;
+  includeJetskiInsurance?: boolean;
+  jetskiInsurancePriceOverride?: number | null;
   destinationId?: string | null;
   departureSchedule?: string | null;
   foodMenuOptionIds?: string[];
@@ -99,6 +103,8 @@ export interface CreateGuestBookingInput {
   passengers?: number;
   includePhotography?: boolean;
   includeLanguageGuide?: boolean;
+  includeJetskiInsurance?: boolean;
+  jetskiInsurancePriceOverride?: number | null;
   destinationId?: string | null;
   departureSchedule?: string | null;
   foodMenuOptionIds?: string[];
@@ -173,6 +179,8 @@ export interface BookingResponse {
   passengers?: number;
   includePhotography?: boolean;
   includeLanguageGuide?: boolean;
+  includeJetskiInsurance?: boolean;
+  jetskiInsurancePriceOverride?: number | null;
   destinationId?: string | null;
   departureSchedule?: string | null;
   foodMenuOptionIds?: string[];
