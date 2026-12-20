@@ -44,6 +44,95 @@ const mapPricingRecord = (record: any): ServicePricingRecord => ({
   validTo: record.validTo,
 });
 
+export interface PublicFacetProjectionRow {
+  destination: string | null;
+  destinationCategory: string | null;
+  categories: unknown;
+  categoryIds: unknown;
+  tourType: string | null;
+  category: string | null;
+}
+
+export interface PublicPriceAggregate {
+  _min?: { basePrice?: unknown };
+  _max?: { basePrice?: unknown };
+}
+
+/**
+ * Pure facet aggregator operating on lightweight JSONB-projected rows and
+ * DB-aggregated min/max prices instead of full Service.metadata JSONB blobs.
+ */
+export function computePublicServiceFacets(
+  rows: PublicFacetProjectionRow[],
+  priceAgg: PublicPriceAggregate | null | undefined,
+  registryById: Map<string, TourCategoryRecord>,
+  registryBySlug: Map<string, TourCategoryRecord>
+) {
+  const destCounts: Record<string, { count: number; label: string }> = {};
+  const catCounts: Record<string, { count: number; label: string }> = {};
+
+  for (const row of rows) {
+    const destCategory = row.destinationCategory || row.destination;
+    const destLabel = row.destination || row.destinationCategory;
+    if (destCategory && destLabel) {
+      const key = String(destCategory).toLowerCase().replace(/\s+/g, "-");
+      if (!destCounts[key]) {
+        destCounts[key] = { count: 0, label: String(destLabel) };
+      }
+      destCounts[key].count += 1;
+    }
+
+    const assignedSlugs = extractServiceCategorySlugs(row, registryById);
+    for (const slug of assignedSlugs) {
+      if (!catCounts[slug]) {
+        const reg = registryBySlug.get(slug);
+        catCounts[slug] = {
+          count: 0,
+          label: reg ? reg.name : formatCategoryDisplayLabel(slug),
+        };
+      }
+      catCounts[slug].count += 1;
+    }
+  }
+
+  const minRaw = priceAgg?._min?.basePrice;
+  const maxRaw = priceAgg?._max?.basePrice;
+  const hasPriceRange =
+    minRaw !== null &&
+    minRaw !== undefined &&
+    maxRaw !== null &&
+    maxRaw !== undefined &&
+    Number.isFinite(Number(minRaw)) &&
+    Number.isFinite(Number(maxRaw));
+
+  const overallMinPrice = hasPriceRange ? Number(minRaw) : 0;
+  const overallMaxPrice = hasPriceRange ? Number(maxRaw) : 500;
+
+  const destinationFacets = Object.entries(destCounts)
+    .sort((a, b) => b[1].count - a[1].count)
+    .map(([id, info]) => ({
+      id,
+      label: info.label,
+      count: info.count,
+    }));
+
+  const categoryFacets = Object.entries(catCounts)
+    .filter(([, info]) => info.count > 0)
+    .sort((a, b) => b[1].count - a[1].count || a[1].label.localeCompare(b[1].label))
+    .map(([id, info]) => ({
+      id,
+      label: info.label,
+      count: info.count,
+    }));
+
+  return {
+    destinationFacets,
+    categoryFacets,
+    overallMinPrice,
+    overallMaxPrice,
+  };
+}
+
 export const findPublishedServices = async (
   query: GetServicesQuery
 ): Promise<any> => {
@@ -161,7 +250,11 @@ export const findPublishedServices = async (
   // Concurrently fetch items, filtered count, total overall published count, and all published services for facets
   const needsInMemoryCategoryFilter = requestedCategorySlugs.length > 0;
 
-  const [rawItems, rawTotalFiltered, totalPublishedCount, allPublishedForFacets] = await Promise.all([
+  const facetTypeFilter = query.type
+    ? Prisma.sql`AND s.type = ${query.type}::"ServiceType"`
+    : Prisma.empty;
+
+  const [rawItems, rawTotalFiltered, totalPublishedCount, facetProjectionRows, priceAggregate] = await Promise.all([
     db.service.findMany({
       where,
       ...(needsInMemoryCategoryFilter ? {} : { skip, take: limit }),
@@ -175,12 +268,26 @@ export const findPublishedServices = async (
     }),
     db.service.count({ where }),
     db.service.count({ where: basePublishedWhere }),
-    db.service.findMany({
-      where: basePublishedWhere,
-      select: {
-        metadata: true,
-        pricing: { select: { basePrice: true, currency: true } },
+    db.$queryRaw<PublicFacetProjectionRow[]>(Prisma.sql`
+      SELECT
+        s.metadata->>'destination' AS "destination",
+        s.metadata->>'destinationCategory' AS "destinationCategory",
+        s.metadata->'categories' AS "categories",
+        s.metadata->'categoryIds' AS "categoryIds",
+        s.metadata->>'tourType' AS "tourType",
+        s.metadata->>'category' AS "category"
+      FROM "Service" s
+      WHERE s.status = 'PUBLISHED'::"ServiceStatus"
+        AND s."archivedAt" IS NULL
+        ${facetTypeFilter}
+    `),
+    db.servicePricing.aggregate({
+      where: {
+        basePrice: { gt: 0 },
+        service: basePublishedWhere,
       },
+      _min: { basePrice: true },
+      _max: { basePrice: true },
     }),
   ]);
 
@@ -195,67 +302,18 @@ export const findPublishedServices = async (
     items = matchingAll.slice(skip, skip + limit);
   }
 
-  // Compute dynamic destination facets, category facets, and price range across all published tours
-  const destCounts: Record<string, { count: number; label: string }> = {};
-  const catCounts: Record<string, { count: number; label: string }> = {};
-  let overallMinPrice = 0;
-  let overallMaxPrice = 500;
-  const prices: number[] = [];
-
-  for (const s of allPublishedForFacets) {
-    const meta = (s.metadata || {}) as Record<string, any>;
-    const destCategory = meta.destinationCategory || meta.destination;
-    const destLabel = meta.destination || meta.destinationCategory;
-    if (destCategory && destLabel) {
-      const key = String(destCategory).toLowerCase().replace(/\s+/g, "-");
-      if (!destCounts[key]) {
-        destCounts[key] = { count: 0, label: String(destLabel) };
-      }
-      destCounts[key].count += 1;
-    }
-
-    const assignedSlugs = extractServiceCategorySlugs(meta, registryById);
-    for (const slug of assignedSlugs) {
-      if (!catCounts[slug]) {
-        const reg = registryBySlug.get(slug);
-        catCounts[slug] = {
-          count: 0,
-          label: reg ? reg.name : formatCategoryDisplayLabel(slug),
-        };
-      }
-      catCounts[slug].count += 1;
-    }
-
-    if (s.pricing && s.pricing.length > 0) {
-      for (const p of s.pricing) {
-        if (p.basePrice) {
-          prices.push(Number(p.basePrice));
-        }
-      }
-    }
-  }
-
-  if (prices.length > 0) {
-    overallMinPrice = Math.min(...prices);
-    overallMaxPrice = Math.max(...prices);
-  }
-
-  const destinationFacets = Object.entries(destCounts)
-    .sort((a, b) => b[1].count - a[1].count)
-    .map(([id, info]) => ({
-      id,
-      label: info.label,
-      count: info.count,
-    }));
-
-  const categoryFacets = Object.entries(catCounts)
-    .filter(([, info]) => info.count > 0)
-    .sort((a, b) => b[1].count - a[1].count || a[1].label.localeCompare(b[1].label))
-    .map(([id, info]) => ({
-      id,
-      label: info.label,
-      count: info.count,
-    }));
+  // Compute dynamic destination facets, category facets, and price range from lightweight projection
+  const {
+    destinationFacets,
+    categoryFacets,
+    overallMinPrice,
+    overallMaxPrice,
+  } = computePublicServiceFacets(
+    facetProjectionRows,
+    priceAggregate,
+    registryById,
+    registryBySlug
+  );
 
   // Populate pricingSummary, packages, and unified pickupZones from the same authoritative helpers used in findServiceById.
   const records: ServiceRecord[] = items.map((item: any) => {
@@ -738,8 +796,24 @@ export const findAdminServices = async (
       take: limit,
       orderBy,
       include: {
-        pricing: { orderBy: { validFrom: "desc" } },
-        availability: true,
+        pricing: {
+          orderBy: { validFrom: "desc" },
+          select: {
+            currency: true,
+            basePrice: true,
+            discountedPrice: true,
+            taxRate: true,
+            validFrom: true,
+            validTo: true,
+          },
+        },
+        availability: {
+          select: {
+            isAvailable: true,
+            capacity: true,
+            bookedCount: true,
+          },
+        },
       },
     }),
     db.service.count({ where }),
