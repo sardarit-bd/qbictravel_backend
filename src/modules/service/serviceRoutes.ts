@@ -7,6 +7,7 @@ import requireRole from "../../shared/middleware/requireRole.js";
 import * as serviceController from "./serviceController.js";
 import * as serviceRevisionService from "./serviceRevisionService.js";
 import * as tourCategoryService from "./tourCategoryService.js";
+import * as tourDestinationService from "./tourDestinationService.js";
 import {
   createServiceSchema,
   updateServiceSchema,
@@ -61,6 +62,38 @@ const router = Router();
  *         description: List of published services
  */
 router.get("/services", serviceController.getServices);
+
+// ==========================================
+// Public SEO Tour Destination Routes
+// ==========================================
+router.get("/tour-destinations", async (_req, res, next) => {
+  try {
+    const items = await tourDestinationService.listPublicTourDestinations();
+    res.status(200).json({
+      success: true,
+      message: "Tour destinations retrieved successfully",
+      data: items,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get("/tour-destinations/:slug", async (req, res, next) => {
+  try {
+    const destination =
+      await tourDestinationService.getPublicTourDestinationBySlug(
+        String(req.params.slug || "")
+      );
+    res.status(200).json({
+      success: true,
+      message: "Tour destination retrieved successfully",
+      data: destination,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
 
 /**
  * @openapi
@@ -268,6 +301,91 @@ router.delete(
       res.status(200).json({
         success: true,
         message: "Tour category deleted successfully",
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// ==========================================
+// Centralized SEO Tour Destinations Routes (Admin & Authorized Staff)
+// ==========================================
+router.get(
+  "/admin/tour-destinations",
+  authMiddleware,
+  requirePermission("tours.view"),
+  async (_req, res, next) => {
+    try {
+      const items = await tourDestinationService.listAdminTourDestinations();
+      res.status(200).json({
+        success: true,
+        message: "Tour destinations retrieved successfully",
+        data: items,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.post(
+  "/admin/tour-destinations",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const created = await tourDestinationService.createTourDestination(
+        req.body || {},
+        req.user?.id
+      );
+      res.status(201).json({
+        success: true,
+        message: "Tour destination created successfully",
+        data: created,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.patch(
+  "/admin/tour-destinations/:destinationId",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const updated = await tourDestinationService.updateTourDestination(
+        String(req.params.destinationId || ""),
+        req.body || {},
+        req.user?.id
+      );
+      res.status(200).json({
+        success: true,
+        message: "Tour destination updated successfully",
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.delete(
+  "/admin/tour-destinations/:destinationId",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const result = await tourDestinationService.deleteTourDestination(
+        String(req.params.destinationId || ""),
+        req.user?.id
+      );
+      res.status(200).json({
+        success: true,
+        message: "Tour destination deleted successfully",
         data: result,
       });
     } catch (error) {
