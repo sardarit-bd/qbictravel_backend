@@ -8,6 +8,7 @@ const { mockPrisma } = vi.hoisted(() => ({
     },
     service: {
       findMany: vi.fn(),
+      count: vi.fn(),
     },
   },
 }));
@@ -23,6 +24,7 @@ import {
   listAdminTourDestinations,
   listPublicTourDestinations,
   getPublicTourDestinationBySlug,
+  listMinimalTours,
 } from "../tourDestinationService.js";
 
 describe("tourDestinationService", () => {
@@ -166,5 +168,43 @@ describe("tourDestinationService", () => {
     expect(detail.slug).toBe("jet-ski-phuket");
     expect(detail.tours).toHaveLength(1);
     expect((detail.tours[0] as any).id).toBe("tour-1");
+  });
+
+  it("supports true DB cursor pagination over 1,000+ tours with minimal select", async () => {
+    // 21 rows returned for limit=20 -> hasMore=true, nextCursor=tour-40
+    const batch2WithLookahead = Array.from({ length: 21 }, (_, i) => ({
+      id: `tour-${i + 21}`,
+      name: `Jet Ski Island Tour #${i + 21}`,
+      status: "PUBLISHED",
+    }));
+    mockPrisma.service.findMany.mockResolvedValueOnce(batch2WithLookahead);
+    mockPrisma.service.count.mockResolvedValueOnce(1000);
+
+    const result = await listMinimalTours({
+      limit: 20,
+      cursor: "tour-20",
+      search: "Jet Ski",
+      status: "PUBLISHED",
+    });
+
+    expect(mockPrisma.service.findMany).toHaveBeenCalledWith({
+      where: {
+        type: "TOUR",
+        archivedAt: null,
+        status: "PUBLISHED",
+        name: { contains: "Jet Ski", mode: "insensitive" },
+      },
+      select: { id: true, name: true, status: true },
+      orderBy: [{ name: "asc" }, { id: "asc" }],
+      cursor: { id: "tour-20" },
+      skip: 1,
+      take: 21,
+    });
+    expect(result.items).toHaveLength(20);
+    expect(result.pagination.nextCursor).toBe("tour-40");
+    expect(result.pagination.hasMore).toBe(true);
+    expect(result.pagination.total).toBe(1000);
+    // Minimal 20-item cursor batch payload stays well under 3 KB
+    expect(JSON.stringify(result).length).toBeLessThan(3072);
   });
 });

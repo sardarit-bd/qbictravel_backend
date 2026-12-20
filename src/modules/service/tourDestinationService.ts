@@ -276,6 +276,106 @@ async function attachTourCounts(
   });
 }
 
+export interface MinimalTourItem {
+  id: string;
+  name: string;
+  status: string;
+}
+
+export interface MinimalToursPaginatedResult {
+  items: MinimalTourItem[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    nextCursor: string | null;
+    hasMore: boolean;
+  };
+}
+
+/**
+ * Lightweight, DB-paginated (cursor or page), server-side searchable tour listing
+ * for Share Public Links (infinite scroll) and Destination Tour multi-select.
+ * Selects ONLY { id, name, status } with zero relations or metadata.
+ */
+export async function listMinimalTours(params: {
+  page?: number;
+  limit?: number;
+  cursor?: string;
+  search?: string;
+  status?: "PUBLISHED" | "DRAFT" | "UNPUBLISHED" | "ALL";
+  ids?: string[];
+}): Promise<MinimalToursPaginatedResult> {
+  const page = Math.max(1, Number.isFinite(params.page) ? Number(params.page) : 1);
+  const rawLimit = Number.isFinite(params.limit) ? Number(params.limit) : 20;
+  const limit = Math.min(50, Math.max(1, rawLimit));
+  const cursor = typeof params.cursor === "string" ? params.cursor.trim() : "";
+  const search = typeof params.search === "string" ? params.search.trim() : "";
+  const status = params.status || "PUBLISHED";
+
+  const where: Record<string, unknown> = {
+    type: "TOUR",
+    archivedAt: null,
+  };
+
+  if (status !== "ALL") {
+    where.status = status;
+  }
+
+  if (Array.isArray(params.ids) && params.ids.length > 0) {
+    where.id = { in: params.ids };
+  }
+
+  if (search) {
+    where.name = { contains: search, mode: "insensitive" };
+  }
+
+  // Deterministic composite ordering so cursor pagination never skips or duplicates rows
+  const orderBy = [{ name: "asc" as const }, { id: "asc" as const }];
+
+  const findManyArgs: Record<string, unknown> = {
+    where: where as any,
+    select: {
+      id: true,
+      name: true,
+      status: true,
+    },
+    orderBy,
+    take: limit + 1,
+  };
+
+  if (cursor) {
+    findManyArgs.cursor = { id: cursor };
+    findManyArgs.skip = 1;
+  } else if (page > 1) {
+    findManyArgs.skip = (page - 1) * limit;
+  }
+
+  const [rows, total] = await Promise.all([
+    prisma.service.findMany(findManyArgs as any) as unknown as Promise<MinimalTourItem[]>,
+    prisma.service.count({ where: where as any }),
+  ]);
+
+  const hasMore = rows.length > limit;
+  const items = hasMore ? rows.slice(0, limit) : rows;
+  const nextCursor =
+    hasMore && items.length > 0 ? items[items.length - 1].id : null;
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+
+  return {
+    items,
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages,
+      nextCursor,
+      hasMore,
+    },
+  };
+}
+
 export async function listAdminTourDestinations(): Promise<
   TourDestinationWithCounts[]
 > {
