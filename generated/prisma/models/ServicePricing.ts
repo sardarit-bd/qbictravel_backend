@@ -29,12 +29,14 @@ export type AggregateServicePricing = {
 export type ServicePricingAvgAggregateOutputType = {
   basePrice: runtime.Decimal | null
   discountedPrice: runtime.Decimal | null
+  netPrice: runtime.Decimal | null
   taxRate: runtime.Decimal | null
 }
 
 export type ServicePricingSumAggregateOutputType = {
   basePrice: runtime.Decimal | null
   discountedPrice: runtime.Decimal | null
+  netPrice: runtime.Decimal | null
   taxRate: runtime.Decimal | null
 }
 
@@ -44,6 +46,7 @@ export type ServicePricingMinAggregateOutputType = {
   currency: string | null
   basePrice: runtime.Decimal | null
   discountedPrice: runtime.Decimal | null
+  netPrice: runtime.Decimal | null
   taxRate: runtime.Decimal | null
   validFrom: Date | null
   validTo: Date | null
@@ -55,6 +58,7 @@ export type ServicePricingMaxAggregateOutputType = {
   currency: string | null
   basePrice: runtime.Decimal | null
   discountedPrice: runtime.Decimal | null
+  netPrice: runtime.Decimal | null
   taxRate: runtime.Decimal | null
   validFrom: Date | null
   validTo: Date | null
@@ -66,6 +70,7 @@ export type ServicePricingCountAggregateOutputType = {
   currency: number
   basePrice: number
   discountedPrice: number
+  netPrice: number
   taxRate: number
   validFrom: number
   validTo: number
@@ -76,12 +81,14 @@ export type ServicePricingCountAggregateOutputType = {
 export type ServicePricingAvgAggregateInputType = {
   basePrice?: true
   discountedPrice?: true
+  netPrice?: true
   taxRate?: true
 }
 
 export type ServicePricingSumAggregateInputType = {
   basePrice?: true
   discountedPrice?: true
+  netPrice?: true
   taxRate?: true
 }
 
@@ -91,6 +98,7 @@ export type ServicePricingMinAggregateInputType = {
   currency?: true
   basePrice?: true
   discountedPrice?: true
+  netPrice?: true
   taxRate?: true
   validFrom?: true
   validTo?: true
@@ -102,6 +110,7 @@ export type ServicePricingMaxAggregateInputType = {
   currency?: true
   basePrice?: true
   discountedPrice?: true
+  netPrice?: true
   taxRate?: true
   validFrom?: true
   validTo?: true
@@ -113,6 +122,7 @@ export type ServicePricingCountAggregateInputType = {
   currency?: true
   basePrice?: true
   discountedPrice?: true
+  netPrice?: true
   taxRate?: true
   validFrom?: true
   validTo?: true
@@ -211,6 +221,7 @@ export type ServicePricingGroupByOutputType = {
   currency: string
   basePrice: runtime.Decimal
   discountedPrice: runtime.Decimal | null
+  netPrice: runtime.Decimal | null
   taxRate: runtime.Decimal
   validFrom: Date | null
   validTo: Date | null
@@ -245,6 +256,7 @@ export type ServicePricingWhereInput = {
   currency?: Prisma.StringFilter<"ServicePricing"> | string
   basePrice?: Prisma.DecimalFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalNullableFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.DecimalNullableFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.DateTimeNullableFilter<"ServicePricing"> | Date | string | null
   validTo?: Prisma.DateTimeNullableFilter<"ServicePricing"> | Date | string | null
@@ -257,6 +269,7 @@ export type ServicePricingOrderByWithRelationInput = {
   currency?: Prisma.SortOrder
   basePrice?: Prisma.SortOrder
   discountedPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  netPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   taxRate?: Prisma.SortOrder
   validFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   validTo?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -272,6 +285,7 @@ export type ServicePricingWhereUniqueInput = Prisma.AtLeast<{
   currency?: Prisma.StringFilter<"ServicePricing"> | string
   basePrice?: Prisma.DecimalFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalNullableFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.DecimalNullableFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.DateTimeNullableFilter<"ServicePricing"> | Date | string | null
   validTo?: Prisma.DateTimeNullableFilter<"ServicePricing"> | Date | string | null
@@ -284,6 +298,7 @@ export type ServicePricingOrderByWithAggregationInput = {
   currency?: Prisma.SortOrder
   basePrice?: Prisma.SortOrder
   discountedPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  netPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   taxRate?: Prisma.SortOrder
   validFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   validTo?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -303,6 +318,7 @@ export type ServicePricingScalarWhereWithAggregatesInput = {
   currency?: Prisma.StringWithAggregatesFilter<"ServicePricing"> | string
   basePrice?: Prisma.DecimalWithAggregatesFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalNullableWithAggregatesFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.DecimalNullableWithAggregatesFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalWithAggregatesFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.DateTimeNullableWithAggregatesFilter<"ServicePricing"> | Date | string | null
   validTo?: Prisma.DateTimeNullableWithAggregatesFilter<"ServicePricing"> | Date | string | null
@@ -313,6 +329,7 @@ export type ServicePricingCreateInput = {
   currency?: string
   basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Date | string | null
   validTo?: Date | string | null
@@ -325,6 +342,7 @@ export type ServicePricingUncheckedCreateInput = {
   currency?: string
   basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Date | string | null
   validTo?: Date | string | null
@@ -335,6 +353,7 @@ export type ServicePricingUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -347,6 +366,7 @@ export type ServicePricingUncheckedUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -358,6 +378,7 @@ export type ServicePricingCreateManyInput = {
   currency?: string
   basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Date | string | null
   validTo?: Date | string | null
@@ -368,6 +389,7 @@ export type ServicePricingUpdateManyMutationInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -379,6 +401,7 @@ export type ServicePricingUncheckedUpdateManyInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -400,6 +423,7 @@ export type ServicePricingCountOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   basePrice?: Prisma.SortOrder
   discountedPrice?: Prisma.SortOrder
+  netPrice?: Prisma.SortOrder
   taxRate?: Prisma.SortOrder
   validFrom?: Prisma.SortOrder
   validTo?: Prisma.SortOrder
@@ -408,6 +432,7 @@ export type ServicePricingCountOrderByAggregateInput = {
 export type ServicePricingAvgOrderByAggregateInput = {
   basePrice?: Prisma.SortOrder
   discountedPrice?: Prisma.SortOrder
+  netPrice?: Prisma.SortOrder
   taxRate?: Prisma.SortOrder
 }
 
@@ -417,6 +442,7 @@ export type ServicePricingMaxOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   basePrice?: Prisma.SortOrder
   discountedPrice?: Prisma.SortOrder
+  netPrice?: Prisma.SortOrder
   taxRate?: Prisma.SortOrder
   validFrom?: Prisma.SortOrder
   validTo?: Prisma.SortOrder
@@ -428,6 +454,7 @@ export type ServicePricingMinOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   basePrice?: Prisma.SortOrder
   discountedPrice?: Prisma.SortOrder
+  netPrice?: Prisma.SortOrder
   taxRate?: Prisma.SortOrder
   validFrom?: Prisma.SortOrder
   validTo?: Prisma.SortOrder
@@ -436,6 +463,7 @@ export type ServicePricingMinOrderByAggregateInput = {
 export type ServicePricingSumOrderByAggregateInput = {
   basePrice?: Prisma.SortOrder
   discountedPrice?: Prisma.SortOrder
+  netPrice?: Prisma.SortOrder
   taxRate?: Prisma.SortOrder
 }
 
@@ -486,6 +514,7 @@ export type ServicePricingCreateWithoutServiceInput = {
   currency?: string
   basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Date | string | null
   validTo?: Date | string | null
@@ -496,6 +525,7 @@ export type ServicePricingUncheckedCreateWithoutServiceInput = {
   currency?: string
   basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Date | string | null
   validTo?: Date | string | null
@@ -536,6 +566,7 @@ export type ServicePricingScalarWhereInput = {
   currency?: Prisma.StringFilter<"ServicePricing"> | string
   basePrice?: Prisma.DecimalFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalNullableFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.DecimalNullableFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFilter<"ServicePricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.DateTimeNullableFilter<"ServicePricing"> | Date | string | null
   validTo?: Prisma.DateTimeNullableFilter<"ServicePricing"> | Date | string | null
@@ -546,6 +577,7 @@ export type ServicePricingCreateManyServiceInput = {
   currency?: string
   basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Date | string | null
   validTo?: Date | string | null
@@ -556,6 +588,7 @@ export type ServicePricingUpdateWithoutServiceInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -566,6 +599,7 @@ export type ServicePricingUncheckedUpdateWithoutServiceInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -576,6 +610,7 @@ export type ServicePricingUncheckedUpdateManyWithoutServiceInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -589,6 +624,7 @@ export type ServicePricingSelect<ExtArgs extends runtime.Types.Extensions.Intern
   currency?: boolean
   basePrice?: boolean
   discountedPrice?: boolean
+  netPrice?: boolean
   taxRate?: boolean
   validFrom?: boolean
   validTo?: boolean
@@ -601,6 +637,7 @@ export type ServicePricingSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   currency?: boolean
   basePrice?: boolean
   discountedPrice?: boolean
+  netPrice?: boolean
   taxRate?: boolean
   validFrom?: boolean
   validTo?: boolean
@@ -613,6 +650,7 @@ export type ServicePricingSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   currency?: boolean
   basePrice?: boolean
   discountedPrice?: boolean
+  netPrice?: boolean
   taxRate?: boolean
   validFrom?: boolean
   validTo?: boolean
@@ -625,12 +663,13 @@ export type ServicePricingSelectScalar = {
   currency?: boolean
   basePrice?: boolean
   discountedPrice?: boolean
+  netPrice?: boolean
   taxRate?: boolean
   validFrom?: boolean
   validTo?: boolean
 }
 
-export type ServicePricingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serviceId" | "currency" | "basePrice" | "discountedPrice" | "taxRate" | "validFrom" | "validTo", ExtArgs["result"]["servicePricing"]>
+export type ServicePricingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serviceId" | "currency" | "basePrice" | "discountedPrice" | "netPrice" | "taxRate" | "validFrom" | "validTo", ExtArgs["result"]["servicePricing"]>
 export type ServicePricingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
 }
@@ -652,6 +691,7 @@ export type $ServicePricingPayload<ExtArgs extends runtime.Types.Extensions.Inte
     currency: string
     basePrice: runtime.Decimal
     discountedPrice: runtime.Decimal | null
+    netPrice: runtime.Decimal | null
     taxRate: runtime.Decimal
     validFrom: Date | null
     validTo: Date | null
@@ -1084,6 +1124,7 @@ export interface ServicePricingFieldRefs {
   readonly currency: Prisma.FieldRef<"ServicePricing", 'String'>
   readonly basePrice: Prisma.FieldRef<"ServicePricing", 'Decimal'>
   readonly discountedPrice: Prisma.FieldRef<"ServicePricing", 'Decimal'>
+  readonly netPrice: Prisma.FieldRef<"ServicePricing", 'Decimal'>
   readonly taxRate: Prisma.FieldRef<"ServicePricing", 'Decimal'>
   readonly validFrom: Prisma.FieldRef<"ServicePricing", 'DateTime'>
   readonly validTo: Prisma.FieldRef<"ServicePricing", 'DateTime'>

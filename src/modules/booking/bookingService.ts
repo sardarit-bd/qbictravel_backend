@@ -751,12 +751,42 @@ export const evaluateBookingPricing = async (
       taxRate > 0 ? Math.round(((subtotalWithPickup * taxRate) / 100) * 100) / 100 : 0;
     const finalPrice = Math.round((subtotalWithPickup + taxAmount) * 100) / 100;
 
+    const sireyPrograms = Array.isArray(serviceMeta.sireyElephantsConfig?.programs)
+      ? (serviceMeta.sireyElephantsConfig.programs as Array<{
+          id?: string;
+          name?: string;
+          netPriceAdult?: number | null;
+          netPriceChild?: number | null;
+        }>)
+      : [];
+    const matchedSireyProgram =
+      sireyPrograms.find((p) => p.id === input.packageId || p.name === sireySnapshot.programName) ??
+      sireyPrograms[0];
+    const hasProgramNetCost =
+      matchedSireyProgram != null &&
+      (matchedSireyProgram.netPriceAdult != null || matchedSireyProgram.netPriceChild != null);
+    const sireyAdults = Math.max(0, Number(input.adults ?? 0));
+    const sireyChildren = Math.max(0, Number(input.children ?? 0));
+    const sireyNetPriceSnapshot = hasProgramNetCost
+      ? Math.round(
+          (Number(matchedSireyProgram?.netPriceAdult ?? 0) * sireyAdults +
+            Number(matchedSireyProgram?.netPriceChild ?? 0) * sireyChildren) *
+            100
+        ) / 100
+      : activePricing && (activePricing as { netPrice?: unknown }).netPrice != null
+        ? Math.round(
+            Number((activePricing as { netPrice?: unknown }).netPrice) *
+              Math.max(1, sireyAdults + sireyChildren) *
+              100
+          ) / 100
+        : null;
+
     return {
       currency: sireySnapshot.currency,
       basePrice: subtotalWithPickup,
       finalPrice,
       packagePriceSnapshot: sireySnapshot.adultPrice,
-      netPriceSnapshot: null,
+      netPriceSnapshot: sireyNetPriceSnapshot,
       pickupSurcharge,
       payableOnDayTransferCharge,
       taxAmount,
@@ -964,12 +994,25 @@ export const evaluateBookingPricing = async (
         meetingPoint: null,
       };
 
+    const tourPkgGuests = Math.max(
+      1,
+      Number(input.adults ?? 0) + Number(input.children ?? 0)
+    );
+    const tourPkgNetPriceSnapshot =
+      activePricing && (activePricing as { netPrice?: unknown }).netPrice != null
+        ? Math.round(
+            Number((activePricing as { netPrice?: unknown }).netPrice) *
+              tourPkgGuests *
+              100
+          ) / 100
+        : null;
+
     return {
       currency: enrichedSnapshot.currency,
       basePrice: subtotalWithPickup,
       finalPrice,
       packagePriceSnapshot: enrichedSnapshot.adultPrice,
-      netPriceSnapshot: null,
+      netPriceSnapshot: tourPkgNetPriceSnapshot,
       pickupSurcharge: effectivePickupSurcharge,
       payableOnDayTransferCharge,
       taxAmount,

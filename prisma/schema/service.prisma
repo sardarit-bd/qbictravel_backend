@@ -1,3 +1,17 @@
+model Operator {
+  id           String   @id @default(uuid())
+  name         String   @unique
+  contactEmail String?
+  contactPhone String?
+  notes        String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isActive])
+  @@index([name])
+}
+
 model Service {
   id                String                        @id @default(uuid())
   name              String
@@ -53,6 +67,7 @@ model ServicePricing {
   currency        String    @default("USD")
   basePrice       Decimal   @db.Decimal(10, 2)
   discountedPrice Decimal?  @db.Decimal(10, 2)
+  netPrice        Decimal?  @db.Decimal(10, 2)
   taxRate         Decimal   @default(0) @db.Decimal(5, 2)
   validFrom       DateTime?
   validTo         DateTime?

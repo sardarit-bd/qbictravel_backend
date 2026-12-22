@@ -82,6 +82,9 @@ const revenueReport = async (filters: ReportFilters) => {
     revenue: money(totals.revenue),
     collectedPayments: money(totals.collectedPayments),
     outstandingBalance: money(totals.outstandingBalance),
+    costedBookingsCount: totals.costedBookingsCount ?? 0,
+    totalNetCost: totals.totalNetCost !== null && totals.totalNetCost !== undefined ? money(totals.totalNetCost) : null,
+    grossProfit: totals.grossProfit !== null && totals.grossProfit !== undefined ? money(totals.grossProfit) : null,
   };
 };
 

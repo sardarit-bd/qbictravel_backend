@@ -33,12 +33,15 @@ import type { PaginatedResult } from "../../types/common.js";
  * Helper to map Prisma's Decimal type to standard JS numbers 
  * to prevent ORM types from leaking into the service layer.
  */
-const mapPricingRecord = (record: any): ServicePricingRecord => ({
+const mapPricingRecord = (record: any, includeNetPrice = false): ServicePricingRecord => ({
   id: record.id,
   serviceId: record.serviceId,
   currency: record.currency,
   basePrice: record.basePrice.toNumber(),
   discountedPrice: record.discountedPrice ? record.discountedPrice.toNumber() : null,
+  ...(includeNetPrice && record.netPrice != null
+    ? { netPrice: typeof record.netPrice === "number" ? record.netPrice : record.netPrice.toNumber() }
+    : {}),
   taxRate: record.taxRate.toNumber(),
   validFrom: record.validFrom,
   validTo: record.validTo,
@@ -566,7 +569,7 @@ export const findServiceById = async (id: string, includeUnpublished = false): P
   // Map the nested pricing array to convert Decimal to number
   return {
     ...result,
-    pricing: result.pricing.map(mapPricingRecord),
+    pricing: result.pricing.map((p) => mapPricingRecord(p, false)),
     packages,
     timeSlots,
     pickupZones,
@@ -575,7 +578,10 @@ export const findServiceById = async (id: string, includeUnpublished = false): P
 
 import { Prisma } from "../../../generated/prisma/client.js";
 
-export const computePricingSummary = (pricingRecords?: any[]): ServicePricingSummary | null => {
+export const computePricingSummary = (
+  pricingRecords?: any[],
+  includeNetPrice = false
+): ServicePricingSummary | null => {
   if (!pricingRecords || pricingRecords.length === 0) return null;
   const latest = pricingRecords[0];
   return {
@@ -584,6 +590,9 @@ export const computePricingSummary = (pricingRecords?: any[]): ServicePricingSum
     discountedPrice: latest.discountedPrice
       ? (typeof latest.discountedPrice === "number" ? latest.discountedPrice : latest.discountedPrice.toNumber())
       : null,
+    ...(includeNetPrice && latest.netPrice != null
+      ? { netPrice: typeof latest.netPrice === "number" ? latest.netPrice : latest.netPrice.toNumber() }
+      : {}),
     taxRate: typeof latest.taxRate === "number" ? latest.taxRate : latest.taxRate.toNumber(),
     validFrom: latest.validFrom,
     validTo: latest.validTo,
@@ -732,7 +741,7 @@ export const findAdminServices = async (
     const total = Number(countResult[0]?.count || 0);
     const itemIds = rawItems.map((r) => r.id);
 
-    const [pricingRecords, availabilityRecords] = itemIds.length > 0
+    const [pricingRecords, availabilityRecords, packageRecords] = itemIds.length > 0
       ? await Promise.all([
           db.servicePricing.findMany({
             where: { serviceId: { in: itemIds } },
@@ -741,12 +750,17 @@ export const findAdminServices = async (
           db.serviceAvailability.findMany({
             where: { serviceId: { in: itemIds } },
           }),
+          db.servicePackage.findMany({
+            where: { serviceId: { in: itemIds }, isActive: true },
+            orderBy: { sortOrder: "asc" },
+          }),
         ])
-      : [[], []];
+      : [[], [], []];
 
     const items: ServiceRecord[] = rawItems.map((item) => {
       const itemPricing = pricingRecords.filter((p) => p.serviceId === item.id);
       const itemAvailability = availabilityRecords.filter((a) => a.serviceId === item.id);
+      const itemPackages = packageRecords.filter((p) => p.serviceId === item.id);
 
       return {
         id: item.id,
@@ -760,8 +774,9 @@ export const findAdminServices = async (
         createdAt: item.createdAt,
         updatedAt: item.updatedAt,
         relevanceScore: typeof item.relevance_score === "number" ? Math.round(item.relevance_score * 100) / 100 : undefined,
-        pricingSummary: computePricingSummary(itemPricing),
+        pricingSummary: computePricingSummary(itemPricing, true),
         availabilitySummary: computeAvailabilitySummary(itemAvailability),
+        packages: itemPackages.map((pkg) => mapPackageRecord(pkg, true)),
       };
     });
 
@@ -802,10 +817,15 @@ export const findAdminServices = async (
             currency: true,
             basePrice: true,
             discountedPrice: true,
+            netPrice: true,
             taxRate: true,
             validFrom: true,
             validTo: true,
           },
+        },
+        packages: {
+          where: { isActive: true },
+          orderBy: { sortOrder: "asc" },
         },
         availability: {
           select: {
@@ -830,8 +850,11 @@ export const findAdminServices = async (
     metadata: item.metadata,
     createdAt: item.createdAt,
     updatedAt: item.updatedAt,
-    pricingSummary: computePricingSummary(item.pricing),
+    pricingSummary: computePricingSummary(item.pricing, true),
     availabilitySummary: computeAvailabilitySummary(item.availability),
+    packages: Array.isArray((item as any).packages)
+      ? (item as any).packages.map((pkg: any) => mapPackageRecord(pkg, true))
+      : [],
   }));
 
   return {
@@ -923,6 +946,7 @@ export const createServiceRecord = async (data: CreateServiceInput): Promise<Ser
           currency: pricing.currency || "THB",
           basePrice: toSafeNumber(pricing.basePrice, 0),
           discountedPrice: toSafeNullableNumber(pricing.discountedPrice),
+          netPrice: toSafeNullableNumber((pricing as { netPrice?: number | null }).netPrice),
           taxRate: toSafeNumber(pricing.taxRate, 0),
           validFrom: pricing.validFrom ? new Date(pricing.validFrom) : null,
           validTo: pricing.validTo ? new Date(pricing.validTo) : null,
@@ -1100,6 +1124,7 @@ export const updateServiceRecord = async (
 
     if (pricing) {
       const existingPricing = await tx.servicePricing.findFirst({ where: { serviceId: id } });
+      const pricingNetPrice = (pricing as { netPrice?: number | null }).netPrice;
       if (existingPricing) {
         await tx.servicePricing.update({
           where: { id: existingPricing.id },
@@ -1107,6 +1132,7 @@ export const updateServiceRecord = async (
             currency: pricing.currency,
             basePrice: pricing.basePrice,
             discountedPrice: pricing.discountedPrice,
+            ...(pricingNetPrice !== undefined ? { netPrice: toSafeNullableNumber(pricingNetPrice) } : {}),
             taxRate: pricing.taxRate,
             validFrom: pricing.validFrom ? new Date(pricing.validFrom) : undefined,
             validTo: pricing.validTo ? new Date(pricing.validTo) : undefined,
@@ -1119,6 +1145,7 @@ export const updateServiceRecord = async (
             currency: pricing.currency || "THB",
             basePrice: pricing.basePrice ?? 0,
             discountedPrice: pricing.discountedPrice ?? null,
+            netPrice: toSafeNullableNumber(pricingNetPrice),
             taxRate: pricing.taxRate ?? 0,
             validFrom: pricing.validFrom ? new Date(pricing.validFrom) : null,
             validTo: pricing.validTo ? new Date(pricing.validTo) : null,
@@ -1419,6 +1446,7 @@ export const upsertServicePricing = async (
     orderBy: { validFrom: "desc" },
   });
 
+  const pricingNetPrice = (data as { netPrice?: number | null }).netPrice;
   if (existing) {
     const updated = await db.servicePricing.update({
       where: { id: existing.id },
@@ -1426,6 +1454,7 @@ export const upsertServicePricing = async (
         currency: data.currency,
         basePrice: data.basePrice !== undefined ? data.basePrice : undefined,
         discountedPrice: data.discountedPrice,
+        ...(pricingNetPrice !== undefined ? { netPrice: toSafeNullableNumber(pricingNetPrice) } : {}),
         taxRate: data.taxRate !== undefined ? data.taxRate : undefined,
         validFrom: data.validFrom ? new Date(data.validFrom) : undefined,
         validTo: data.validTo ? new Date(data.validTo) : undefined,
@@ -1440,6 +1469,7 @@ export const upsertServicePricing = async (
       currency: data.currency || "USD",
       basePrice: data.basePrice || 0,
       discountedPrice: data.discountedPrice || null,
+      netPrice: toSafeNullableNumber(pricingNetPrice),
       taxRate: data.taxRate || 0,
       validFrom: data.validFrom ? new Date(data.validFrom) : null,
       validTo: data.validTo ? new Date(data.validTo) : null,
@@ -1455,7 +1485,7 @@ export const findServicePricing = async (serviceId: string): Promise<ServicePric
   });
   
   // Map the array to convert Decimal to number
-  return records.map(mapPricingRecord);
+  return records.map((r) => mapPricingRecord(r, true));
 };
 
 export const findAllAdminAvailability = async (serviceId?: string) => {

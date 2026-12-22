@@ -36,7 +36,7 @@ export const getFinancialTotals = async (filters: ReportFilters) => {
   const base = bookingWhere(filters);
   const booked = { in: [...CONFIRMED_OR_LATER_STATUSES] };
 
-  const [bookedValue, revenue, collected, outstanding] = await Promise.all([
+  const [bookedValue, revenue, collected, outstanding, costed] = await Promise.all([
     prisma.booking.aggregate({ where: { ...base, status: booked }, _sum: { finalPrice: true } }),
     prisma.booking.aggregate({ where: { ...base, status: "COMPLETED" }, _sum: { finalPrice: true } }),
     prisma.payment.aggregate({ where: { status: "VERIFIED", booking: base }, _sum: { amount: true } }),
@@ -44,13 +44,29 @@ export const getFinancialTotals = async (filters: ReportFilters) => {
       where: { ...base, status: booked, paymentStatus: "UNPAID" },
       _sum: { finalPrice: true },
     }),
+    prisma.booking.aggregate({
+      where: { ...base, status: booked, netPriceSnapshot: { not: null } },
+      _count: { _all: true },
+      _sum: { finalPrice: true, netPriceSnapshot: true },
+    }),
   ]);
+
+  const costedBookingsCount = costed._count._all;
+  const totalNetCost = costedBookingsCount > 0 ? Number(costed._sum.netPriceSnapshot ?? 0) : null;
+  const costedRevenue = costedBookingsCount > 0 ? Number(costed._sum.finalPrice ?? 0) : null;
+  const grossProfit =
+    costedRevenue !== null && totalNetCost !== null
+      ? Math.round((costedRevenue - totalNetCost) * 100) / 100
+      : null;
 
   return {
     bookedValue: Number(bookedValue._sum.finalPrice ?? 0),
     revenue: Number(revenue._sum.finalPrice ?? 0),
     collectedPayments: Number(collected._sum.amount ?? 0),
     outstandingBalance: Number(outstanding._sum.finalPrice ?? 0),
+    costedBookingsCount,
+    totalNetCost,
+    grossProfit,
   };
 };
 

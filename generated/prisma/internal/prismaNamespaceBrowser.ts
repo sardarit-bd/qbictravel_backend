@@ -91,6 +91,7 @@ export const ModelName = {
   PaymentLink: 'PaymentLink',
   Permission: 'Permission',
   StaffPermission: 'StaffPermission',
+  Operator: 'Operator',
   Service: 'Service',
   ServiceAvailability: 'ServiceAvailability',
   ServicePricing: 'ServicePricing',
@@ -798,6 +799,20 @@ export const StaffPermissionScalarFieldEnum = {
 export type StaffPermissionScalarFieldEnum = (typeof StaffPermissionScalarFieldEnum)[keyof typeof StaffPermissionScalarFieldEnum]
 
 
+export const OperatorScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  contactEmail: 'contactEmail',
+  contactPhone: 'contactPhone',
+  notes: 'notes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OperatorScalarFieldEnum = (typeof OperatorScalarFieldEnum)[keyof typeof OperatorScalarFieldEnum]
+
+
 export const ServiceScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -839,6 +854,7 @@ export const ServicePricingScalarFieldEnum = {
   currency: 'currency',
   basePrice: 'basePrice',
   discountedPrice: 'discountedPrice',
+  netPrice: 'netPrice',
   taxRate: 'taxRate',
   validFrom: 'validFrom',
   validTo: 'validTo'
