@@ -41,17 +41,48 @@ export const validateDraftRevisionData = (draftData: Record<string, any>): Draft
 };
 
 export const getOrCreateActiveRevision = async (serviceId: string, actorId?: string) => {
-  const service = await prisma.service.findUnique({
-    where: { id: serviceId },
-    include: {
-      pricing: true,
-      packages: { orderBy: { sortOrder: "asc" } },
-      timeSlots: { orderBy: { sortOrder: "asc" } },
-      pickupZones: { orderBy: { sortOrder: "asc" } },
-      pickupAssignments: { include: { pickupZone: true }, orderBy: { sortOrder: "asc" } },
-      availability: { orderBy: { date: "asc" } },
-    },
-  });
+  const serviceIncludeBase = {
+    packages: { orderBy: { sortOrder: "asc" as const } },
+    timeSlots: { orderBy: { sortOrder: "asc" as const } },
+    pickupZones: { orderBy: { sortOrder: "asc" as const } },
+    pickupAssignments: { include: { pickupZone: true }, orderBy: { sortOrder: "asc" as const } },
+    availability: { orderBy: { date: "asc" as const } },
+  };
+
+  let service: any;
+  try {
+    service = await prisma.service.findUnique({
+      where: { id: serviceId },
+      include: {
+        pricing: true,
+        ...serviceIncludeBase,
+      },
+    });
+  } catch (err: any) {
+    // Graceful fallback when ServicePricing.netPrice migration has not yet been applied
+    if (err?.code === "P2022") {
+      service = await prisma.service.findUnique({
+        where: { id: serviceId },
+        include: {
+          pricing: {
+            select: {
+              id: true,
+              serviceId: true,
+              currency: true,
+              basePrice: true,
+              discountedPrice: true,
+              taxRate: true,
+              validFrom: true,
+              validTo: true,
+            },
+          },
+          ...serviceIncludeBase,
+        },
+      });
+    } else {
+      throw err;
+    }
+  }
 
   if (!service) {
     throw new AppError("Service not found", 404);
@@ -94,15 +125,19 @@ export const getOrCreateActiveRevision = async (serviceId: string, actorId?: str
             service.pricing[0].discountedPrice != null
               ? Number(service.pricing[0].discountedPrice)
               : null,
+          netPrice:
+            service.pricing[0].netPrice != null
+              ? Number(service.pricing[0].netPrice)
+              : null,
           taxRate: Number(service.pricing[0].taxRate),
         }
       : undefined,
-    availability: service.availability.map((a) => ({
+    availability: service.availability.map((a: any) => ({
       date: a.date.toISOString().slice(0, 10),
       isAvailable: a.isAvailable,
       capacity: a.capacity,
     })),
-    packages: service.packages.map((p) => {
+    packages: service.packages.map((p: any) => {
       const weights =
         service.metadata && typeof service.metadata === "object" && !Array.isArray(service.metadata)
           ? (service.metadata as Record<string, any>).jetskiModelWeights
@@ -124,7 +159,7 @@ export const getOrCreateActiveRevision = async (serviceId: string, actorId?: str
         sortOrder: p.sortOrder,
       };
     }),
-    timeSlots: service.timeSlots.map((s) => ({
+    timeSlots: service.timeSlots.map((s: any) => ({
       id: s.id,
       name: s.name,
       departureTime: s.departureTime,
@@ -132,7 +167,7 @@ export const getOrCreateActiveRevision = async (serviceId: string, actorId?: str
       isActive: s.isActive,
       sortOrder: s.sortOrder,
     })),
-    pickupZones: service.pickupZones.map((z) => ({
+    pickupZones: service.pickupZones.map((z: any) => ({
       id: z.id,
       zoneName: z.zoneName,
       description: z.description,
@@ -146,7 +181,7 @@ export const getOrCreateActiveRevision = async (serviceId: string, actorId?: str
       isActive: z.isActive,
       sortOrder: z.sortOrder,
     })),
-    pickupAssignments: service.pickupAssignments.map((a) => ({
+    pickupAssignments: service.pickupAssignments.map((a: any) => ({
       pickupZoneId: a.pickupZoneId,
       morningPickupTimeOverride: a.morningPickupTimeOverride,
       afternoonPickupTimeOverride: a.afternoonPickupTimeOverride,

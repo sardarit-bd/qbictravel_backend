@@ -58,6 +58,7 @@ export interface ServicePricingRecord {
   currency: string;
   basePrice: number;
   discountedPrice: number | null;
+  netPrice?: number | null; // Omitted or masked in customer responses
   taxRate: number;
   validFrom: Date | null;
   validTo: Date | null;

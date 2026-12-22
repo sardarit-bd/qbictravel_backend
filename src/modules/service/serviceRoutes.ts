@@ -8,6 +8,7 @@ import * as serviceController from "./serviceController.js";
 import * as serviceRevisionService from "./serviceRevisionService.js";
 import * as tourCategoryService from "./tourCategoryService.js";
 import * as tourDestinationService from "./tourDestinationService.js";
+import * as operatorService from "./operatorService.js";
 import {
   createServiceSchema,
   updateServiceSchema,
@@ -355,6 +356,87 @@ router.get(
       res.status(200).json({
         success: true,
         message: "Minimal tours retrieved successfully",
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// ==========================================
+// Admin Operator Management Routes
+// ==========================================
+router.get(
+  "/admin/operators",
+  authMiddleware,
+  requirePermission("tours.view"),
+  async (req, res, next) => {
+    try {
+      const includeInactive = req.query.includeInactive !== "false";
+      const items = await operatorService.listOperators(includeInactive);
+      res.status(200).json({
+        success: true,
+        message: "Operators retrieved successfully",
+        data: items,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.post(
+  "/admin/operators",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const created = await operatorService.createOperator(req.body || {});
+      res.status(201).json({
+        success: true,
+        message: "Operator created successfully",
+        data: created,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.patch(
+  "/admin/operators/:operatorId",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const updated = await operatorService.updateOperator(
+        String(req.params.operatorId || ""),
+        req.body || {}
+      );
+      res.status(200).json({
+        success: true,
+        message: "Operator updated successfully",
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.delete(
+  "/admin/operators/:operatorId",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const result = await operatorService.deleteOperator(
+        String(req.params.operatorId || "")
+      );
+      res.status(200).json({
+        success: true,
+        message: "Operator deleted successfully",
         data: result,
       });
     } catch (error) {

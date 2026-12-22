@@ -76,11 +76,21 @@ describe("reportService reports", () => {
       revenue: 600,
       collectedPayments: 700,
       outstandingBalance: 300,
+      costedBookingsCount: 2,
+      totalNetCost: 400,
+      grossProfit: 600.01,
     });
 
     const result = await reportService.getAdminRevenueReport({});
 
-    expect(result).toMatchObject({ revenue: 600, collectedPayments: 700, outstandingBalance: 300 });
+    expect(result).toMatchObject({
+      revenue: 600,
+      collectedPayments: 700,
+      outstandingBalance: 300,
+      costedBookingsCount: 2,
+      totalNetCost: 400,
+      grossProfit: 600.01,
+    });
     expect(result).not.toHaveProperty("commissions");
   });
 

@@ -242,6 +242,11 @@ export type Permission = Prisma.PermissionModel
  */
 export type StaffPermission = Prisma.StaffPermissionModel
 /**
+ * Model Operator
+ * 
+ */
+export type Operator = Prisma.OperatorModel
+/**
  * Model Service
  * 
  */
