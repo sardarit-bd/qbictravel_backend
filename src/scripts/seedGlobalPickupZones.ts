@@ -24,11 +24,11 @@ export interface GlobalPickupZoneSeed {
  */
 export const GLOBAL_PICKUP_ZONES: GlobalPickupZoneSeed[] = [
   {
-    zoneName: "Kata - Karon",
+    zoneName: "Patong",
     description: null,
     operatorName: "Sunrise Jetski Safari",
-    morningPickupTime: "07:30 AM",
-    afternoonPickupTime: "11:30 AM",
+    morningPickupTime: "08:00 AM",
+    afternoonPickupTime: "12:00 PM",
     morningPierArrival: "09:00 AM",
     afternoonPierArrival: "01:00 PM",
     hasPrivateTransfer: false,
@@ -40,7 +40,7 @@ export const GLOBAL_PICKUP_ZONES: GlobalPickupZoneSeed[] = [
     sortOrder: 0,
   },
   {
-    zoneName: "Kamala",
+    zoneName: "Kata - Karon",
     description: null,
     operatorName: "Sunrise Jetski Safari",
     morningPickupTime: "07:30 AM",
@@ -56,11 +56,11 @@ export const GLOBAL_PICKUP_ZONES: GlobalPickupZoneSeed[] = [
     sortOrder: 1,
   },
   {
-    zoneName: "Tritrang",
+    zoneName: "Kamala",
     description: null,
     operatorName: "Sunrise Jetski Safari",
-    morningPickupTime: "07:45 AM",
-    afternoonPickupTime: "11:45 AM",
+    morningPickupTime: "07:30 AM",
+    afternoonPickupTime: "11:30 AM",
     morningPierArrival: "09:00 AM",
     afternoonPierArrival: "01:00 PM",
     hasPrivateTransfer: false,
@@ -72,7 +72,7 @@ export const GLOBAL_PICKUP_ZONES: GlobalPickupZoneSeed[] = [
     sortOrder: 2,
   },
   {
-    zoneName: "Kalim, Nakalay",
+    zoneName: "Tritrang",
     description: null,
     operatorName: "Sunrise Jetski Safari",
     morningPickupTime: "07:45 AM",
@@ -88,11 +88,11 @@ export const GLOBAL_PICKUP_ZONES: GlobalPickupZoneSeed[] = [
     sortOrder: 3,
   },
   {
-    zoneName: "Patong",
+    zoneName: "Kalim, Nakalay",
     description: null,
     operatorName: "Sunrise Jetski Safari",
-    morningPickupTime: "08:00 AM",
-    afternoonPickupTime: "12:00 PM",
+    morningPickupTime: "07:45 AM",
+    afternoonPickupTime: "11:45 AM",
     morningPierArrival: "09:00 AM",
     afternoonPierArrival: "01:00 PM",
     hasPrivateTransfer: false,
