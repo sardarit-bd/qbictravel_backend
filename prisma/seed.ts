@@ -2,6 +2,7 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { prisma } from "../src/lib/prisma.js";
 import { assignStaffDefaultPermissions } from "../src/modules/permission/permissionRepository.js";
+import { seedGlobalPickupZones } from "../src/scripts/seedGlobalPickupZones.js";
 
 const name = process.env.ADMIN_NAME || "Platform Admin";
 const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
@@ -43,6 +44,12 @@ async function main() {
       console.log(`Default staff permissions assigned to: ${staff.email}`);
     }
   }
+
+  // Ensure standard global pickup zones exist (idempotent, non-destructive)
+  const pickupSeed = await seedGlobalPickupZones();
+  console.log(
+    `Global pickup zones ensured: ${pickupSeed.created} created, ${pickupSeed.skipped} existing (${pickupSeed.finalGlobalCount} total)`
+  );
 }
 
 main()
