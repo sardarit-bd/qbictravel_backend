@@ -1,5 +1,6 @@
 import { prisma } from "../../lib/prisma.js";
 import AppError from "../../shared/utils/AppError.js";
+import { seedGlobalPickupZones } from "../../scripts/seedGlobalPickupZones.js";
 import { sanitizeServiceRichTextPayload } from "../../shared/utils/richTextSanitizer.js";
 import { validatePickupAndTransferConfig } from "../../shared/utils/pickupTransferConfig.js";
 import { updateServiceRecord } from "./serviceRepository.js";
@@ -385,11 +386,126 @@ export interface PickupAssignmentInput {
   sortOrder?: number;
 }
 
-export const listGlobalPickupZones = async () => {
+export interface GlobalPickupZoneInput {
+  zoneName: string;
+  description?: string | null;
+  operatorName?: string | null;
+  morningPickupTime?: string | null;
+  afternoonPickupTime?: string | null;
+  morningPierArrival?: string | null;
+  afternoonPierArrival?: string | null;
+  hasPrivateTransfer?: boolean;
+  privateTransferCharge?: number | null;
+  surchargeAmount?: number;
+  surchargeUnit?: "PER_BOOKING" | "PER_VEHICLE" | "PER_PERSON";
+  currency?: string;
+  isActive?: boolean;
+  sortOrder?: number;
+}
+
+export const listGlobalPickupZones = async (includeInactive = false) => {
   return prisma.pickupZone.findMany({
-    where: { serviceId: null, isActive: true },
+    where: {
+      serviceId: null,
+      ...(includeInactive ? {} : { isActive: true }),
+    },
     orderBy: [{ sortOrder: "asc" }, { zoneName: "asc" }],
   });
+};
+
+export const createGlobalPickupZone = async (input: GlobalPickupZoneInput) => {
+  const zoneName = input.zoneName?.trim();
+  if (!zoneName) {
+    throw new AppError("zoneName is required", 400);
+  }
+
+  let nextSortOrder = input.sortOrder;
+  if (nextSortOrder === undefined) {
+    const existingCount = await prisma.pickupZone.count({ where: { serviceId: null } });
+    nextSortOrder = existingCount;
+  }
+
+  return prisma.pickupZone.create({
+    data: {
+      serviceId: null,
+      zoneName,
+      description: input.description ?? null,
+      operatorName: input.operatorName ?? "Sunrise Jetski Safari",
+      morningPickupTime: input.morningPickupTime ?? null,
+      afternoonPickupTime: input.afternoonPickupTime ?? null,
+      morningPierArrival: input.morningPierArrival ?? "09:00 AM",
+      afternoonPierArrival: input.afternoonPierArrival ?? "01:00 PM",
+      hasPrivateTransfer: Boolean(input.hasPrivateTransfer),
+      privateTransferCharge: input.privateTransferCharge ?? null,
+      surchargeAmount: input.surchargeAmount ?? 0,
+      surchargeUnit: input.surchargeUnit ?? "PER_BOOKING",
+      currency: input.currency ?? "THB",
+      isActive: input.isActive ?? true,
+      sortOrder: nextSortOrder,
+    },
+  });
+};
+
+export const updateGlobalPickupZone = async (
+  zoneId: string,
+  input: Partial<GlobalPickupZoneInput>
+) => {
+  const existing = await prisma.pickupZone.findFirst({
+    where: { id: zoneId, serviceId: null },
+  });
+  if (!existing) {
+    throw new AppError("Global pickup zone not found", 404);
+  }
+
+  const data: Record<string, unknown> = {};
+  if (input.zoneName !== undefined) {
+    const trimmed = input.zoneName.trim();
+    if (!trimmed) throw new AppError("zoneName cannot be empty", 400);
+    data.zoneName = trimmed;
+  }
+  if (input.description !== undefined) data.description = input.description;
+  if (input.operatorName !== undefined) data.operatorName = input.operatorName;
+  if (input.morningPickupTime !== undefined) data.morningPickupTime = input.morningPickupTime;
+  if (input.afternoonPickupTime !== undefined) data.afternoonPickupTime = input.afternoonPickupTime;
+  if (input.morningPierArrival !== undefined) data.morningPierArrival = input.morningPierArrival;
+  if (input.afternoonPierArrival !== undefined) data.afternoonPierArrival = input.afternoonPierArrival;
+  if (input.hasPrivateTransfer !== undefined) data.hasPrivateTransfer = Boolean(input.hasPrivateTransfer);
+  if (input.privateTransferCharge !== undefined) data.privateTransferCharge = input.privateTransferCharge;
+  if (input.surchargeAmount !== undefined) data.surchargeAmount = input.surchargeAmount;
+  if (input.surchargeUnit !== undefined) data.surchargeUnit = input.surchargeUnit;
+  if (input.currency !== undefined) data.currency = input.currency;
+  if (input.isActive !== undefined) data.isActive = Boolean(input.isActive);
+  if (input.sortOrder !== undefined) data.sortOrder = input.sortOrder;
+
+  return prisma.pickupZone.update({
+    where: { id: zoneId },
+    data: data as any,
+  });
+};
+
+export const reorderGlobalPickupZones = async (orderedIds: string[]) => {
+  if (!Array.isArray(orderedIds) || orderedIds.length === 0) {
+    throw new AppError("orderedIds must be a non-empty array", 400);
+  }
+
+  return prisma.$transaction(async (tx) => {
+    for (let i = 0; i < orderedIds.length; i++) {
+      await tx.pickupZone.updateMany({
+        where: { id: orderedIds[i], serviceId: null },
+        data: { sortOrder: i },
+      });
+    }
+    return tx.pickupZone.findMany({
+      where: { serviceId: null },
+      orderBy: [{ sortOrder: "asc" }, { zoneName: "asc" }],
+    });
+  });
+};
+
+export const restoreDefaultGlobalPickupZones = async () => {
+  const summary = await seedGlobalPickupZones();
+  const zones = await listGlobalPickupZones(true);
+  return { summary, zones };
 };
 
 export const setServicePickupAssignments = async (

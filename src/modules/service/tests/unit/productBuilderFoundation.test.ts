@@ -157,6 +157,42 @@ describe("Simple Product Builder — Phase 1 Foundation", () => {
     expect(result[0].morningPickupTimeOverride).toBe("08:15");
   });
 
+  it("persists custom package-specific sortOrder for global Pickup Zone assignments", async () => {
+    vi.mocked(prisma.service.findUnique).mockResolvedValueOnce({ id: "svc-1" } as any);
+    tx.servicePickupZoneAssignment.upsert
+      .mockResolvedValueOnce({
+        serviceId: "svc-1",
+        pickupZoneId: "zone-patong",
+        sortOrder: 0,
+      })
+      .mockResolvedValueOnce({
+        serviceId: "svc-1",
+        pickupZoneId: "zone-kamala",
+        sortOrder: 1,
+      });
+
+    const result = await setServicePickupAssignments("svc-1", [
+      { pickupZoneId: "zone-patong", sortOrder: 0 },
+      { pickupZoneId: "zone-kamala", sortOrder: 1 },
+    ]);
+
+    expect(result).toHaveLength(2);
+    expect(tx.servicePickupZoneAssignment.upsert).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({
+        update: expect.objectContaining({ sortOrder: 0 }),
+        create: expect.objectContaining({ sortOrder: 0 }),
+      })
+    );
+    expect(tx.servicePickupZoneAssignment.upsert).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        update: expect.objectContaining({ sortOrder: 1 }),
+        create: expect.objectContaining({ sortOrder: 1 }),
+      })
+    );
+  });
+
   it("persists model-specific maxWeightKg in Service.metadata.jetskiModelWeights without inventing defaults", async () => {
     tx.service.findUnique.mockResolvedValueOnce({
       id: "svc-js-1",

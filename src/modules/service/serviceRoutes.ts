@@ -1066,10 +1066,71 @@ router.get(
   "/admin/pickup-zones/global",
   authMiddleware,
   requirePermission("tours.view"),
+  async (req, res, next) => {
+    try {
+      const includeInactive = String(req.query.includeInactive ?? "").toLowerCase() === "true";
+      const zones = await serviceRevisionService.listGlobalPickupZones(includeInactive);
+      return res.status(200).json({ success: true, data: zones });
+    } catch (err) {
+      return next(err);
+    }
+  }
+);
+
+router.post(
+  "/admin/pickup-zones/global",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const zone = await serviceRevisionService.createGlobalPickupZone(req.body || {});
+      return res.status(201).json({ success: true, data: zone });
+    } catch (err) {
+      return next(err);
+    }
+  }
+);
+
+router.put(
+  "/admin/pickup-zones/global/reorder",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const orderedIds = Array.isArray(req.body?.orderedIds) ? req.body.orderedIds : [];
+      const zones = await serviceRevisionService.reorderGlobalPickupZones(orderedIds);
+      return res.status(200).json({ success: true, data: zones });
+    } catch (err) {
+      return next(err);
+    }
+  }
+);
+
+router.post(
+  "/admin/pickup-zones/global/restore-defaults",
+  authMiddleware,
+  requirePermission("tours.edit"),
   async (_req, res, next) => {
     try {
-      const zones = await serviceRevisionService.listGlobalPickupZones();
-      return res.status(200).json({ success: true, data: zones });
+      const result = await serviceRevisionService.restoreDefaultGlobalPickupZones();
+      return res.status(200).json({ success: true, data: result.zones, summary: result.summary });
+    } catch (err) {
+      return next(err);
+    }
+  }
+);
+
+router.patch(
+  "/admin/pickup-zones/global/:zoneId",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const zone = await serviceRevisionService.updateGlobalPickupZone(
+        String(req.params.zoneId),
+        req.body || {}
+      );
+      return res.status(200).json({ success: true, data: zone });
     } catch (err) {
       return next(err);
     }
