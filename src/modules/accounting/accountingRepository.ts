@@ -21,6 +21,12 @@ export interface CustomerCollectionRow {
 export interface CustomerRefundRow {
   currency: string;
   customer_refunds: string | number;
+  eligible_costed_refunds: string | number;
+}
+
+export interface OpeningBalanceRow {
+  currency: string;
+  opening_balance: string | number;
 }
 
 export interface CustomerOutstandingRow {
@@ -122,60 +128,72 @@ export const getCustomerCollectionsByCurrency = async (
 };
 
 /**
- * Fetches currency-grouped SUCCEEDED customer refunds, capped per payment so a refund
- * can never exceed the verified amount actually collected on its parent payment.
+ * Fetches currency-grouped SUCCEEDED customer refunds, capped cumulatively per payment
+ * using a window function so refunds never exceed the verified payment amount.
+ * Also validates refund currency matches original payment currency and returns
+ * eligible_costed_refunds for Accrual Gross Profit (Option A: credit memo).
  * Date basis: PaymentRefund.createdAt in Asia/Bangkok.
  */
 export const getCustomerRefundsByCurrency = async (
   filters: AccountingQueryFilters
 ): Promise<CustomerRefundRow[]> => {
   return prisma.$queryRaw<CustomerRefundRow[]>(Prisma.sql`
-    WITH per_payment_refunds AS (
+    WITH ordered_refunds AS (
       SELECT
-        p."id" AS payment_id,
+        r."paymentId" AS payment_id,
+        r."createdAt" AS refund_created_at,
+        r."amount" AS refund_amount,
+        p."amount" AS payment_amount,
         UPPER(p."currency") AS currency,
-        LEAST(p."amount", COALESCE(SUM(r."amount"), 0)) AS capped_refund
+        (b."status" IN ('CONFIRMED', 'IN_PROGRESS', 'COMPLETED') AND b."netPriceSnapshot" IS NOT NULL) AS is_eligible_costed,
+        SUM(r."amount") OVER (PARTITION BY r."paymentId" ORDER BY r."createdAt" ASC, r."id" ASC) AS running_refund_total
       FROM "PaymentRefund" r
       INNER JOIN "Payment" p ON p."id" = r."paymentId"
       INNER JOIN "Booking" b ON b."id" = p."bookingId"
       WHERE r."status" = 'SUCCEEDED'
         AND p."status" = 'VERIFIED'
-        AND r."createdAt" >= ${filters.range.from}
-        AND r."createdAt" <= ${filters.range.to}
+        AND UPPER(r."currency") = UPPER(p."currency")
         ${currencyFilterSql("p", filters.currency)}
         ${operatorFilterSql("b", filters.operatorId)}
-      GROUP BY p."id", UPPER(p."currency"), p."amount"
+    ),
+    capped_refunds AS (
+      SELECT
+        currency,
+        is_eligible_costed,
+        refund_created_at,
+        GREATEST(
+          0,
+          LEAST(payment_amount, running_refund_total) - LEAST(payment_amount, running_refund_total - refund_amount)
+        ) AS effective_refund
+      FROM ordered_refunds
     )
     SELECT
       currency,
-      COALESCE(SUM(capped_refund), 0) AS customer_refunds
-    FROM per_payment_refunds
+      COALESCE(SUM(effective_refund), 0) AS customer_refunds,
+      COALESCE(SUM(CASE WHEN is_eligible_costed THEN effective_refund ELSE 0 END), 0) AS eligible_costed_refunds
+    FROM capped_refunds
+    WHERE refund_created_at >= ${filters.range.from}
+      AND refund_created_at <= ${filters.range.to}
     GROUP BY currency
     ORDER BY currency ASC
   `);
 };
 
 /**
- * Computes accurate Customer Outstanding Balance including UNPAID and PARTIALLY_PAID
- * eligible bookings, accounting for VERIFIED payments and capped SUCCEEDED refunds.
+ * Computes accurate Customer Outstanding Balance (Option A: Credit Memo):
+ *   Outstanding = GREATEST(0, Booking.finalPrice - VERIFIED Payments)
+ * Successful refunds do NOT increase customer debt.
+ * Includes UNPAID and PARTIALLY_PAID eligible non-cancelled bookings.
  */
 export const getCustomerOutstandingByCurrency = async (
   filters: AccountingQueryFilters
 ): Promise<CustomerOutstandingRow[]> => {
   return prisma.$queryRaw<CustomerOutstandingRow[]>(Prisma.sql`
-    WITH payment_net AS (
+    WITH verified_payments AS (
       SELECT
         p."bookingId" AS booking_id,
-        COALESCE(SUM(
-          GREATEST(0, p."amount" - LEAST(p."amount", COALESCE(ref.refunded_amount, 0)))
-        ), 0) AS net_paid
+        COALESCE(SUM(p."amount"), 0) AS total_verified_paid
       FROM "Payment" p
-      LEFT JOIN (
-        SELECT "paymentId", SUM("amount") AS refunded_amount
-        FROM "PaymentRefund"
-        WHERE "status" = 'SUCCEEDED'
-        GROUP BY "paymentId"
-      ) ref ON ref."paymentId" = p."id"
       WHERE p."status" = 'VERIFIED'
       GROUP BY p."bookingId"
     ),
@@ -183,9 +201,9 @@ export const getCustomerOutstandingByCurrency = async (
       SELECT
         UPPER(b."currency") AS currency,
         b."paymentStatus" AS payment_status,
-        GREATEST(0, b."finalPrice" - COALESCE(pn.net_paid, 0)) AS outstanding
+        GREATEST(0, b."finalPrice" - COALESCE(vp.total_verified_paid, 0)) AS outstanding
       FROM "Booking" b
-      LEFT JOIN payment_net pn ON pn.booking_id = b."id"
+      LEFT JOIN verified_payments vp ON vp.booking_id = b."id"
       WHERE b."status" IN ('CONFIRMED', 'IN_PROGRESS', 'COMPLETED')
         AND b."createdAt" >= ${filters.range.from}
         AND b."createdAt" <= ${filters.range.to}
@@ -199,6 +217,78 @@ export const getCustomerOutstandingByCurrency = async (
       COALESCE(SUM(CASE WHEN payment_status = 'PARTIALLY_PAID' THEN outstanding ELSE 0 END), 0) AS partially_paid_outstanding
     FROM booking_balances
     GROUP BY currency
+    ORDER BY currency ASC
+  `);
+};
+
+/**
+ * Opening Customer Receivables strictly before filters.range.from (Option A):
+ *   MAX(0, cumulative eligible Booking Revenue before from - cumulative VERIFIED Customer Collections before from)
+ */
+export const getOpeningCustomerReceivablesByCurrency = async (
+  filters: AccountingQueryFilters
+): Promise<OpeningBalanceRow[]> => {
+  return prisma.$queryRaw<OpeningBalanceRow[]>(Prisma.sql`
+    WITH pre_rev AS (
+      SELECT UPPER(b."currency") AS currency, COALESCE(SUM(b."finalPrice"), 0) AS rev
+      FROM "Booking" b
+      WHERE b."status" IN ('CONFIRMED', 'IN_PROGRESS', 'COMPLETED')
+        AND b."createdAt" < ${filters.range.from}
+        ${currencyFilterSql("b", filters.currency)}
+        ${operatorFilterSql("b", filters.operatorId)}
+      GROUP BY UPPER(b."currency")
+    ),
+    pre_col AS (
+      SELECT UPPER(p."currency") AS currency, COALESCE(SUM(p."amount"), 0) AS col
+      FROM "Payment" p
+      INNER JOIN "Booking" b ON b."id" = p."bookingId"
+      WHERE p."status" = 'VERIFIED'
+        AND COALESCE(p."receivedAt", p."paymentDate", p."createdAt") < ${filters.range.from}
+        ${currencyFilterSql("p", filters.currency)}
+        ${operatorFilterSql("b", filters.operatorId)}
+      GROUP BY UPPER(p."currency")
+    )
+    SELECT
+      COALESCE(r.currency, c.currency) AS currency,
+      GREATEST(0, COALESCE(r.rev, 0) - COALESCE(c.col, 0)) AS opening_balance
+    FROM pre_rev r
+    FULL OUTER JOIN pre_col c ON c.currency = r.currency
+    ORDER BY currency ASC
+  `);
+};
+
+/**
+ * Opening Operator Payables strictly before filters.range.from:
+ *   MAX(0, cumulative eligible Operator Costs before from - cumulative COMPLETED Operator Payments before from)
+ */
+export const getOpeningOperatorPayablesByCurrency = async (
+  filters: AccountingQueryFilters
+): Promise<OpeningBalanceRow[]> => {
+  return prisma.$queryRaw<OpeningBalanceRow[]>(Prisma.sql`
+    WITH pre_cost AS (
+      SELECT UPPER(b."currency") AS currency, COALESCE(SUM(b."netPriceSnapshot"), 0) AS cost
+      FROM "Booking" b
+      WHERE b."status" IN ('CONFIRMED', 'IN_PROGRESS', 'COMPLETED')
+        AND b."netPriceSnapshot" IS NOT NULL
+        AND b."createdAt" < ${filters.range.from}
+        ${currencyFilterSql("b", filters.currency)}
+        ${operatorFilterSql("b", filters.operatorId)}
+      GROUP BY UPPER(b."currency")
+    ),
+    pre_paid AS (
+      SELECT UPPER(op."currency") AS currency, COALESCE(SUM(op."amount"), 0) AS paid
+      FROM "OperatorPayment" op
+      WHERE op."status" = 'COMPLETED'
+        AND op."paymentDate" < ${filters.range.from}
+        ${currencyFilterSql("op", filters.currency)}
+        ${operatorFilterSql("op", filters.operatorId)}
+      GROUP BY UPPER(op."currency")
+    )
+    SELECT
+      COALESCE(c.currency, p.currency) AS currency,
+      GREATEST(0, COALESCE(c.cost, 0) - COALESCE(p.paid, 0)) AS opening_balance
+    FROM pre_cost c
+    FULL OUTER JOIN pre_paid p ON p.currency = c.currency
     ORDER BY currency ASC
   `);
 };
@@ -272,25 +362,61 @@ export const getDailyCustomerCollections = async (
   `);
 };
 
+export interface DailyRefundRow {
+  day: string;
+  currency: string;
+  total_amount: string | number;
+  eligible_costed_amount: string | number;
+}
+
+/**
+ * Daily SUCCEEDED customer refunds capped cumulatively per paymentId via window function
+ * and validated for refund/payment currency match. Guarantees daily sum === summary sum.
+ */
 export const getDailyCustomerRefunds = async (
   filters: AccountingQueryFilters
-): Promise<DailyAmountRow[]> => {
-  return prisma.$queryRaw<DailyAmountRow[]>(Prisma.sql`
+): Promise<DailyRefundRow[]> => {
+  return prisma.$queryRaw<DailyRefundRow[]>(Prisma.sql`
+    WITH ordered_refunds AS (
+      SELECT
+        r."paymentId" AS payment_id,
+        r."createdAt" AS refund_created_at,
+        r."amount" AS refund_amount,
+        p."amount" AS payment_amount,
+        UPPER(p."currency") AS currency,
+        (b."status" IN ('CONFIRMED', 'IN_PROGRESS', 'COMPLETED') AND b."netPriceSnapshot" IS NOT NULL) AS is_eligible_costed,
+        SUM(r."amount") OVER (PARTITION BY r."paymentId" ORDER BY r."createdAt" ASC, r."id" ASC) AS running_refund_total
+      FROM "PaymentRefund" r
+      INNER JOIN "Payment" p ON p."id" = r."paymentId"
+      INNER JOIN "Booking" b ON b."id" = p."bookingId"
+      WHERE r."status" = 'SUCCEEDED'
+        AND p."status" = 'VERIFIED'
+        AND UPPER(r."currency") = UPPER(p."currency")
+        ${currencyFilterSql("p", filters.currency)}
+        ${operatorFilterSql("b", filters.operatorId)}
+    ),
+    capped_refunds AS (
+      SELECT
+        TO_CHAR(refund_created_at AT TIME ZONE 'Asia/Bangkok', 'YYYY-MM-DD') AS day,
+        currency,
+        is_eligible_costed,
+        refund_created_at,
+        GREATEST(
+          0,
+          LEAST(payment_amount, running_refund_total) - LEAST(payment_amount, running_refund_total - refund_amount)
+        ) AS effective_refund
+      FROM ordered_refunds
+    )
     SELECT
-      TO_CHAR(r."createdAt" AT TIME ZONE 'Asia/Bangkok', 'YYYY-MM-DD') AS day,
-      UPPER(p."currency") AS currency,
-      COALESCE(SUM(LEAST(p."amount", r."amount")), 0) AS total_amount
-    FROM "PaymentRefund" r
-    INNER JOIN "Payment" p ON p."id" = r."paymentId"
-    INNER JOIN "Booking" b ON b."id" = p."bookingId"
-    WHERE r."status" = 'SUCCEEDED'
-      AND p."status" = 'VERIFIED'
-      AND r."createdAt" >= ${filters.range.from}
-      AND r."createdAt" <= ${filters.range.to}
-      ${currencyFilterSql("p", filters.currency)}
-      ${operatorFilterSql("b", filters.operatorId)}
-    GROUP BY day, UPPER(p."currency")
-    ORDER BY day ASC, UPPER(p."currency") ASC
+      day,
+      currency,
+      COALESCE(SUM(effective_refund), 0) AS total_amount,
+      COALESCE(SUM(CASE WHEN is_eligible_costed THEN effective_refund ELSE 0 END), 0) AS eligible_costed_amount
+    FROM capped_refunds
+    WHERE refund_created_at >= ${filters.range.from}
+      AND refund_created_at <= ${filters.range.to}
+    GROUP BY day, currency
+    ORDER BY day ASC, currency ASC
   `);
 };
 

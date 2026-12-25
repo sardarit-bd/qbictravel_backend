@@ -22,6 +22,7 @@ export interface CurrencyAccountingSummary {
   currency: string;
   bookingRevenue: number;
   costedBookingRevenue: number;
+  eligibleCostedRefunds: number;
   customerCollections: number;
   customerRefunds: number;
   netCustomerCollections: number;
@@ -29,6 +30,9 @@ export interface CurrencyAccountingSummary {
   unpaidBookingsBalance: number;
   partiallyPaidBookingsBalance: number;
   operatorTotalCost: number;
+  /** Completed operator payments made within the selected paymentDate range (cash basis). */
+  periodOperatorPayments: number;
+  /** @deprecated Alias for periodOperatorPayments kept for backward compatibility. */
   operatorPaidAmount: number;
   operatorOutstandingBalance: number;
   accrualGrossProfit: number | null;
@@ -42,14 +46,16 @@ export interface CurrencyAccountingSummary {
 export interface DailyAccountingRow {
   date: string; // YYYY-MM-DD in Asia/Bangkok
   currency: string;
+  openingCustomerReceivables: number;
   bookingRevenue: number;
   customerCollections: number;
   successfulRefunds: number;
   netCustomerCollections: number;
-  customerOutstandingBalance: number;
+  closingCustomerReceivables: number;
+  openingOperatorPayables: number;
   operatorCosts: number;
   operatorPayments: number;
-  operatorOutstandingBalance: number;
+  closingOperatorPayables: number;
   accrualGrossProfit: number | null;
   cashGrossProfit: number;
   uncostedBookingCount: number;
@@ -64,6 +70,9 @@ export interface OperatorPayableRow {
   costedBookingsCount: number;
   uncostedBookingsCount: number;
   totalOperatorCost: number;
+  /** Completed allocations associated with bookings in the selected booking cohort. */
+  allocatedOperatorPaid: number;
+  /** @deprecated Alias for allocatedOperatorPaid kept for backward compatibility. */
   operatorPaidAmount: number;
   operatorOutstandingBalance: number;
 }

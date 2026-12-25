@@ -64,6 +64,7 @@ export const getAccountingSummary = async (query: Record<string, unknown>) => {
     const costedBookingRevenue = money(b?.costed_booking_revenue);
     const customerCollections = money(c?.customer_collections);
     const customerRefunds = money(r?.customer_refunds);
+    const eligibleCostedRefunds = money(r?.eligible_costed_refunds);
     const netCustomerCollections = Math.max(0, money(customerCollections - customerRefunds));
 
     const customerOutstandingBalance = money(o?.total_outstanding);
@@ -71,23 +72,26 @@ export const getAccountingSummary = async (query: Record<string, unknown>) => {
     const partiallyPaidBookingsBalance = money(o?.partially_paid_outstanding);
 
     const operatorTotalCost = money(b?.operator_total_cost);
-    const operatorPaidAmount = money(op?.operator_paid);
-    const operatorOutstandingBalance = Math.max(0, money(operatorTotalCost - operatorPaidAmount));
+    const periodOperatorPayments = money(op?.operator_paid);
+    const operatorOutstandingBalance = Math.max(0, money(operatorTotalCost - periodOperatorPayments));
 
     const eligibleBookingsCount = Number(b?.eligible_bookings_count ?? 0);
     const costedBookingsCount = Number(b?.costed_bookings_count ?? 0);
     const uncostedBookingsCount = Number(b?.uncosted_bookings_count ?? 0);
     const unassignedOperatorBookingsCount = Number(b?.unassigned_operator_bookings_count ?? 0);
 
-    // Accrual Gross Profit only uses bookings with known netPriceSnapshot; null when none are costed
+    // Option A: Eligible successful refunds reduce Accrual Gross Profit (credit memo)
     const accrualGrossProfit =
-      costedBookingsCount > 0 ? money(costedBookingRevenue - operatorTotalCost) : null;
-    const cashGrossProfit = money(netCustomerCollections - operatorPaidAmount);
+      costedBookingsCount > 0
+        ? money(costedBookingRevenue - eligibleCostedRefunds - operatorTotalCost)
+        : null;
+    const cashGrossProfit = money(netCustomerCollections - periodOperatorPayments);
 
     return {
       currency,
       bookingRevenue,
       costedBookingRevenue,
+      eligibleCostedRefunds,
       customerCollections,
       customerRefunds,
       netCustomerCollections,
@@ -95,7 +99,8 @@ export const getAccountingSummary = async (query: Record<string, unknown>) => {
       unpaidBookingsBalance,
       partiallyPaidBookingsBalance,
       operatorTotalCost,
-      operatorPaidAmount,
+      periodOperatorPayments,
+      operatorPaidAmount: periodOperatorPayments,
       operatorOutstandingBalance,
       accrualGrossProfit,
       cashGrossProfit,
@@ -128,12 +133,28 @@ export const getAccountingSummary = async (query: Record<string, unknown>) => {
 export const getDailyAccountingReport = async (query: Record<string, unknown>) => {
   const filters = parseAccountingFilters(query);
 
-  const [dailyBookings, dailyCollections, dailyRefunds, dailyOpPayments] = await Promise.all([
+  const [
+    openingCustRows,
+    openingOpRows,
+    dailyBookings,
+    dailyCollections,
+    dailyRefunds,
+    dailyOpPayments,
+  ] = await Promise.all([
+    repo.getOpeningCustomerReceivablesByCurrency(filters),
+    repo.getOpeningOperatorPayablesByCurrency(filters),
     repo.getDailyBookingMetrics(filters),
     repo.getDailyCustomerCollections(filters),
     repo.getDailyCustomerRefunds(filters),
     repo.getDailyOperatorPayments(filters),
   ]);
+
+  const runningCustomerBalance = new Map<string, number>(
+    openingCustRows.map((r) => [r.currency, money(r.opening_balance)])
+  );
+  const runningOperatorBalance = new Map<string, number>(
+    openingOpRows.map((r) => [r.currency, money(r.opening_balance)])
+  );
 
   const keys = new Set<string>();
   const makeKey = (day: string, currency: string) => `${day}::${currency}`;
@@ -159,6 +180,7 @@ export const getDailyAccountingReport = async (query: Record<string, unknown>) =
     return [k, r];
   }));
 
+  // Sort chronologically by date then currency so running balances carry forward accurately
   const rows: DailyAccountingRow[] = [...keys].sort().map((key) => {
     const [date, currency] = key.split("::") as [string, string];
     const b = bookingMap.get(key);
@@ -170,31 +192,50 @@ export const getDailyAccountingReport = async (query: Record<string, unknown>) =
     const costedBookingRevenue = money(b?.costed_booking_revenue);
     const customerCollections = money(c?.total_amount);
     const successfulRefunds = money(r?.total_amount);
+    const eligibleCostedRefunds = money(r?.eligible_costed_amount);
     const netCustomerCollections = Math.max(0, money(customerCollections - successfulRefunds));
-    const customerOutstandingBalance = Math.max(0, money(bookingRevenue - netCustomerCollections));
+
+    // Running Customer Receivables (Option A: refunds are credit memos, not added back as customer debt)
+    const openingCustomerReceivables = runningCustomerBalance.get(currency) ?? 0;
+    const closingCustomerReceivables = Math.max(
+      0,
+      money(openingCustomerReceivables + bookingRevenue - customerCollections)
+    );
+    runningCustomerBalance.set(currency, closingCustomerReceivables);
+
+    // Running Operator Payables
     const operatorCosts = money(b?.operator_costs);
     const operatorPayments = money(op?.total_amount);
-    const operatorOutstandingBalance = Math.max(0, money(operatorCosts - operatorPayments));
+    const openingOperatorPayables = runningOperatorBalance.get(currency) ?? 0;
+    const closingOperatorPayables = Math.max(
+      0,
+      money(openingOperatorPayables + operatorCosts - operatorPayments)
+    );
+    runningOperatorBalance.set(currency, closingOperatorPayables);
 
     const costedCount = Number(b?.costed_count ?? 0);
     const uncostedBookingCount = Number(b?.uncosted_count ?? 0);
     const unassignedOperatorBookingCount = Number(b?.unassigned_operator_count ?? 0);
 
     const accrualGrossProfit =
-      costedCount > 0 ? money(costedBookingRevenue - operatorCosts) : null;
+      costedCount > 0
+        ? money(costedBookingRevenue - eligibleCostedRefunds - operatorCosts)
+        : null;
     const cashGrossProfit = money(netCustomerCollections - operatorPayments);
 
     return {
       date,
       currency,
+      openingCustomerReceivables,
       bookingRevenue,
       customerCollections,
       successfulRefunds,
       netCustomerCollections,
-      customerOutstandingBalance,
+      closingCustomerReceivables,
+      openingOperatorPayables,
       operatorCosts,
       operatorPayments,
-      operatorOutstandingBalance,
+      closingOperatorPayables,
       accrualGrossProfit,
       cashGrossProfit,
       uncostedBookingCount,
@@ -221,7 +262,7 @@ export const getOperatorPayablesReport = async (query: Record<string, unknown>) 
   const rawRows = await repo.getOperatorPayablesSummary(filters);
   const items: OperatorPayableRow[] = rawRows.map((row) => {
     const totalOperatorCost = money(row.total_operator_cost);
-    const operatorPaidAmount = money(row.operator_paid_amount);
+    const allocatedOperatorPaid = money(row.operator_paid_amount);
     return {
       operatorId: row.operator_id,
       operatorName: row.operator_name || "Unassigned Operator",
@@ -230,8 +271,9 @@ export const getOperatorPayablesReport = async (query: Record<string, unknown>) 
       costedBookingsCount: Number(row.costed_bookings_count ?? 0),
       uncostedBookingsCount: Number(row.uncosted_bookings_count ?? 0),
       totalOperatorCost,
-      operatorPaidAmount,
-      operatorOutstandingBalance: Math.max(0, money(totalOperatorCost - operatorPaidAmount)),
+      allocatedOperatorPaid,
+      operatorPaidAmount: allocatedOperatorPaid,
+      operatorOutstandingBalance: Math.max(0, money(totalOperatorCost - allocatedOperatorPaid)),
     };
   });
 
@@ -263,9 +305,10 @@ export const getAccountingReconciliation = async (query: Record<string, unknown>
     netCustomerCollections: row.netCustomerCollections,
     customerOutstandingBalance: row.customerOutstandingBalance,
     operatorTotalCost: row.operatorTotalCost,
-    operatorPaidAmount: row.operatorPaidAmount,
+    periodOperatorPayments: row.periodOperatorPayments,
+    operatorPaidAmount: row.periodOperatorPayments,
     operatorOutstandingBalance: row.operatorOutstandingBalance,
-    netCashPosition: money(row.netCustomerCollections - row.operatorPaidAmount),
+    netCashPosition: money(row.netCustomerCollections - row.periodOperatorPayments),
     uncostedBookingsCount: row.uncostedBookingsCount,
     unassignedOperatorBookingsCount: row.unassignedOperatorBookingsCount,
   }));

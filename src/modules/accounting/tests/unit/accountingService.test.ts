@@ -90,7 +90,7 @@ describe("accountingService calculations", () => {
       { currency: "USD", customer_collections: 500 },
     ]);
     repo.getCustomerRefundsByCurrency.mockResolvedValue([
-      { currency: "THB", customer_refunds: 1500 },
+      { currency: "THB", customer_refunds: 1500, eligible_costed_refunds: 1000 },
     ]);
     repo.getCustomerOutstandingByCurrency.mockResolvedValue([
       {
@@ -120,9 +120,12 @@ describe("accountingService calculations", () => {
     expect(thb.unpaidBookingsBalance).toBe(2500);
     expect(thb.partiallyPaidBookingsBalance).toBe(1500);
     expect(thb.operatorTotalCost).toBe(5000);
+    expect(thb.periodOperatorPayments).toBe(3000);
     expect(thb.operatorPaidAmount).toBe(3000);
     expect(thb.operatorOutstandingBalance).toBe(2000);
-    expect(thb.accrualGrossProfit).toBe(3000); // 8000 costed revenue - 5000 cost
+    expect(thb.eligibleCostedRefunds).toBe(1000);
+    // Option A: Accrual Gross Profit = costedBookingRevenue (8000) - eligibleCostedRefunds (1000) - operatorTotalCost (5000) = 2000
+    expect(thb.accrualGrossProfit).toBe(2000);
     expect(thb.cashGrossProfit).toBe(3000); // 6000 net collections - 3000 operator paid
     expect(thb.uncostedBookingsCount).toBe(1);
     expect(thb.unassignedOperatorBookingsCount).toBe(1);
@@ -134,7 +137,13 @@ describe("accountingService calculations", () => {
     expect(usd.cashGrossProfit).toBe(500);
   });
 
-  it("merges daily metrics by Asia/Bangkok date and currency", async () => {
+  it("maintains continuous daily opening and closing balances across cross-day bookings and payments", async () => {
+    repo.getOpeningCustomerReceivablesByCurrency.mockResolvedValue([
+      { currency: "THB", opening_balance: 1000 },
+    ]);
+    repo.getOpeningOperatorPayablesByCurrency.mockResolvedValue([
+      { currency: "THB", opening_balance: 500 },
+    ]);
     repo.getDailyBookingMetrics.mockResolvedValue([
       {
         day: "2026-12-25",
@@ -147,38 +156,48 @@ describe("accountingService calculations", () => {
         unassigned_operator_count: 0,
       },
     ]);
+    // Customer pays 3000 on Dec 25 and remaining 1500 on Dec 26 (cross-day payment)
     repo.getDailyCustomerCollections.mockResolvedValue([
       { day: "2026-12-25", currency: "THB", total_amount: 3000 },
+      { day: "2026-12-26", currency: "THB", total_amount: 1500 },
     ]);
+    // 500 goodwill refund on Dec 25 does NOT increase customer receivables (Option A)
     repo.getDailyCustomerRefunds.mockResolvedValue([
-      { day: "2026-12-25", currency: "THB", total_amount: 500 },
+      { day: "2026-12-25", currency: "THB", total_amount: 500, eligible_costed_amount: 500 },
     ]);
+    // Operator paid 1000 on Dec 25 and 1750 on Dec 26 (cross-day operator payment)
     repo.getDailyOperatorPayments.mockResolvedValue([
       { day: "2026-12-25", currency: "THB", total_amount: 1000 },
+      { day: "2026-12-26", currency: "THB", total_amount: 1750 },
     ]);
 
     const res = await accountingService.getDailyAccountingReport({
       from: "2026-12-25",
-      to: "2026-12-25",
+      to: "2026-12-26",
     });
 
-    expect(res.rows).toHaveLength(1);
-    expect(res.rows[0]).toEqual({
-      date: "2026-12-25",
-      currency: "THB",
-      bookingRevenue: 4500,
-      customerCollections: 3000,
-      successfulRefunds: 500,
-      netCustomerCollections: 2500,
-      customerOutstandingBalance: 2000,
-      operatorCosts: 2750,
-      operatorPayments: 1000,
-      operatorOutstandingBalance: 1750,
-      accrualGrossProfit: 1750,
-      cashGrossProfit: 1500,
-      uncostedBookingCount: 0,
-      unassignedOperatorBookingCount: 0,
-    });
+    expect(res.rows).toHaveLength(2);
+
+    const day1 = res.rows[0]!;
+    expect(day1.date).toBe("2026-12-25");
+    expect(day1.openingCustomerReceivables).toBe(1000);
+    // Closing = 1000 + 4500 - 3000 = 2500 (500 refund NOT added back as debt)
+    expect(day1.closingCustomerReceivables).toBe(2500);
+    expect(day1.openingOperatorPayables).toBe(500);
+    // Closing = 500 + 2750 - 1000 = 2250
+    expect(day1.closingOperatorPayables).toBe(2250);
+    // Accrual profit = 4500 - 500 refund - 2750 cost = 1250
+    expect(day1.accrualGrossProfit).toBe(1250);
+    // Cash profit = (3000 - 500) - 1000 = 1500
+    expect(day1.cashGrossProfit).toBe(1500);
+
+    const day2 = res.rows[1]!;
+    expect(day2.date).toBe("2026-12-26");
+    // Continuity: Day 2 Opening === Day 1 Closing
+    expect(day2.openingCustomerReceivables).toBe(day1.closingCustomerReceivables);
+    expect(day2.closingCustomerReceivables).toBe(1000); // 2500 + 0 - 1500
+    expect(day2.openingOperatorPayables).toBe(day1.closingOperatorPayables);
+    expect(day2.closingOperatorPayables).toBe(500); // 2250 + 0 - 1750
   });
 
   it("reports operator payables including unassigned operators", async () => {
@@ -207,6 +226,7 @@ describe("accountingService calculations", () => {
 
     const res = await accountingService.getOperatorPayablesReport({});
     expect(res.items).toHaveLength(2);
+    expect(res.items[0]!.allocatedOperatorPaid).toBe(5000);
     expect(res.items[0]!.operatorOutstandingBalance).toBe(3000);
     expect(res.items[1]!.operatorId).toBeNull();
     expect(res.items[1]!.uncostedBookingsCount).toBe(1);
