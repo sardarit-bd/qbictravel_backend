@@ -257,3 +257,36 @@ export interface CheckoutPaymentMethodsConfig {
 export type UpdateCheckoutPaymentMethodsInput = Partial<
   Omit<CheckoutPaymentMethodsConfig, "updatedAt">
 >;
+
+export interface WhatsAppSettingsConfig {
+  countryCode: string;
+  phoneNumber: string;
+  businessNumber: string;
+  floatingButtonEnabled: boolean;
+  tourEnquiryEnabled: boolean;
+  bookingConfirmationEnabled: boolean;
+  defaultWelcomeMessage: string;
+  tourEnquiryTemplate: string;
+  bookingConfirmationTemplate: string;
+}
+
+export interface PublicWhatsAppConfig {
+  businessNumber: string;
+  floatingButtonEnabled: boolean;
+  tourEnquiryEnabled: boolean;
+  bookingConfirmationEnabled: boolean;
+  defaultWelcomeMessage: string;
+  tourEnquiryTemplate: string;
+  bookingConfirmationTemplate: string;
+}
+
+export interface UpdateWhatsAppSettingsInput {
+  countryCode?: string;
+  phoneNumber?: string;
+  floatingButtonEnabled?: boolean;
+  tourEnquiryEnabled?: boolean;
+  bookingConfirmationEnabled?: boolean;
+  defaultWelcomeMessage?: string;
+  tourEnquiryTemplate?: string;
+  bookingConfirmationTemplate?: string;
+}

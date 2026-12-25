@@ -1180,3 +1180,176 @@ export const updateCheckoutPaymentMethodsConfig = async (
   invalidateRuntimeConfigCache();
   return merged;
 };
+
+const WHATSAPP_SETTINGS_KEY = "whatsapp.config";
+
+export const DEFAULT_WHATSAPP_SETTINGS: import("./settingTypes.js").WhatsAppSettingsConfig = {
+  countryCode: "66",
+  phoneNumber: "",
+  businessNumber: "",
+  floatingButtonEnabled: false,
+  tourEnquiryEnabled: true,
+  bookingConfirmationEnabled: true,
+  defaultWelcomeMessage: "Hello! I would like to enquire about Phuket tours and availability.",
+  tourEnquiryTemplate:
+    "Hello, I am interested in the {{tourName}}. Could you please share more details about availability, pricing, and booking?",
+  bookingConfirmationTemplate:
+    "Hello, I have completed a booking and would like assistance. My Booking Reference is {{bookingReference}}. Tour: {{tourName}}. Tour Date: {{tourDate}}.",
+};
+
+/**
+ * Normalizes country code + local phone number into E.164 digits-only format
+ * required by WhatsApp Click-to-Chat URLs (https://wa.me/<digits>).
+ */
+export const normalizeWhatsAppNumber = (countryCode: string, phoneNumber: string): string => {
+  const cc = countryCode.replace(/\D/g, "");
+  let local = phoneNumber.replace(/\D/g, "");
+  if (!local) return "";
+  if (cc && local.startsWith("0")) {
+    local = local.replace(/^0+/, "");
+  }
+  if (cc && local.startsWith(cc) && local.length >= cc.length + 7) {
+    return local;
+  }
+  return `${cc}${local}`;
+};
+
+export const getWhatsAppSettings = async (): Promise<import("./settingTypes.js").WhatsAppSettingsConfig> => {
+  const raw = await repo.getSettingByKey(WHATSAPP_SETTINGS_KEY);
+  if (!raw?.value) {
+    return { ...DEFAULT_WHATSAPP_SETTINGS };
+  }
+  try {
+    const parsed = JSON.parse(raw.value) as Partial<import("./settingTypes.js").WhatsAppSettingsConfig>;
+    const countryCode =
+      typeof parsed.countryCode === "string" ? parsed.countryCode : DEFAULT_WHATSAPP_SETTINGS.countryCode;
+    const phoneNumber =
+      typeof parsed.phoneNumber === "string" ? parsed.phoneNumber : DEFAULT_WHATSAPP_SETTINGS.phoneNumber;
+    const businessNumber =
+      typeof parsed.businessNumber === "string" && parsed.businessNumber.trim()
+        ? parsed.businessNumber.replace(/\D/g, "")
+        : normalizeWhatsAppNumber(countryCode, phoneNumber);
+    return {
+      countryCode,
+      phoneNumber,
+      businessNumber,
+      floatingButtonEnabled:
+        typeof parsed.floatingButtonEnabled === "boolean"
+          ? parsed.floatingButtonEnabled
+          : DEFAULT_WHATSAPP_SETTINGS.floatingButtonEnabled,
+      tourEnquiryEnabled:
+        typeof parsed.tourEnquiryEnabled === "boolean"
+          ? parsed.tourEnquiryEnabled
+          : DEFAULT_WHATSAPP_SETTINGS.tourEnquiryEnabled,
+      bookingConfirmationEnabled:
+        typeof parsed.bookingConfirmationEnabled === "boolean"
+          ? parsed.bookingConfirmationEnabled
+          : DEFAULT_WHATSAPP_SETTINGS.bookingConfirmationEnabled,
+      defaultWelcomeMessage:
+        typeof parsed.defaultWelcomeMessage === "string" && parsed.defaultWelcomeMessage.trim()
+          ? parsed.defaultWelcomeMessage
+          : DEFAULT_WHATSAPP_SETTINGS.defaultWelcomeMessage,
+      tourEnquiryTemplate:
+        typeof parsed.tourEnquiryTemplate === "string" && parsed.tourEnquiryTemplate.trim()
+          ? parsed.tourEnquiryTemplate
+          : DEFAULT_WHATSAPP_SETTINGS.tourEnquiryTemplate,
+      bookingConfirmationTemplate:
+        typeof parsed.bookingConfirmationTemplate === "string" && parsed.bookingConfirmationTemplate.trim()
+          ? parsed.bookingConfirmationTemplate
+          : DEFAULT_WHATSAPP_SETTINGS.bookingConfirmationTemplate,
+    };
+  } catch {
+    return { ...DEFAULT_WHATSAPP_SETTINGS };
+  }
+};
+
+export const getPublicWhatsAppSettings = async (): Promise<import("./settingTypes.js").PublicWhatsAppConfig> => {
+  const full = await getWhatsAppSettings();
+  return {
+    businessNumber: full.businessNumber,
+    floatingButtonEnabled: full.floatingButtonEnabled,
+    tourEnquiryEnabled: full.tourEnquiryEnabled,
+    bookingConfirmationEnabled: full.bookingConfirmationEnabled,
+    defaultWelcomeMessage: full.defaultWelcomeMessage,
+    tourEnquiryTemplate: full.tourEnquiryTemplate,
+    bookingConfirmationTemplate: full.bookingConfirmationTemplate,
+  };
+};
+
+export const updateWhatsAppSettings = async (
+  input: import("./settingTypes.js").UpdateWhatsAppSettingsInput,
+  actor: ActorContext
+): Promise<import("./settingTypes.js").WhatsAppSettingsConfig> => {
+  const current = await getWhatsAppSettings();
+
+  const nextCountryCode =
+    input.countryCode !== undefined ? input.countryCode.replace(/\D/g, "") : current.countryCode;
+  const nextPhoneNumber =
+    input.phoneNumber !== undefined ? input.phoneNumber.trim() : current.phoneNumber;
+  const normalizedNumber = normalizeWhatsAppNumber(nextCountryCode, nextPhoneNumber);
+
+  if (nextPhoneNumber && (normalizedNumber.length < 8 || normalizedNumber.length > 15)) {
+    throw new AppError(
+      "Invalid WhatsApp business number. Include a valid country code and phone number (8 to 15 digits total).",
+      400
+    );
+  }
+
+  const nextFloating =
+    input.floatingButtonEnabled !== undefined ? input.floatingButtonEnabled : current.floatingButtonEnabled;
+  const nextTourEnquiry =
+    input.tourEnquiryEnabled !== undefined ? input.tourEnquiryEnabled : current.tourEnquiryEnabled;
+  const nextBookingConfirm =
+    input.bookingConfirmationEnabled !== undefined
+      ? input.bookingConfirmationEnabled
+      : current.bookingConfirmationEnabled;
+
+  if ((nextFloating || nextTourEnquiry || nextBookingConfirm) && !normalizedNumber) {
+    throw new AppError(
+      "A valid WhatsApp business number is required when enabling WhatsApp features.",
+      400
+    );
+  }
+
+  const merged: import("./settingTypes.js").WhatsAppSettingsConfig = {
+    countryCode: nextCountryCode || "66",
+    phoneNumber: nextPhoneNumber,
+    businessNumber: normalizedNumber,
+    floatingButtonEnabled: nextFloating,
+    tourEnquiryEnabled: nextTourEnquiry,
+    bookingConfirmationEnabled: nextBookingConfirm,
+    defaultWelcomeMessage:
+      input.defaultWelcomeMessage !== undefined
+        ? input.defaultWelcomeMessage.trim() || DEFAULT_WHATSAPP_SETTINGS.defaultWelcomeMessage
+        : current.defaultWelcomeMessage,
+    tourEnquiryTemplate:
+      input.tourEnquiryTemplate !== undefined
+        ? input.tourEnquiryTemplate.trim() || DEFAULT_WHATSAPP_SETTINGS.tourEnquiryTemplate
+        : current.tourEnquiryTemplate,
+    bookingConfirmationTemplate:
+      input.bookingConfirmationTemplate !== undefined
+        ? input.bookingConfirmationTemplate.trim() || DEFAULT_WHATSAPP_SETTINGS.bookingConfirmationTemplate
+        : current.bookingConfirmationTemplate,
+  };
+
+  await repo.setPlaintextSetting(
+    "WHATSAPP",
+    WHATSAPP_SETTINGS_KEY,
+    JSON.stringify(merged),
+    actor.id,
+    "WhatsApp Click-to-Chat business number, feature toggles, and message templates"
+  );
+
+  await repo.logSettingAudit({
+    category: "WHATSAPP",
+    action: "UPDATE_WHATSAPP_SETTINGS",
+    actorId: actor.id,
+    actorName: actor.name,
+    actorEmail: actor.email,
+    ipAddress: actor.ipAddress,
+    userAgent: actor.userAgent,
+  });
+
+  invalidateRuntimeConfigCache();
+  return merged;
+};

@@ -10,6 +10,7 @@ import {
   updateCloudinarySettingsSchema,
   updateSmtpSettingsSchema,
   sendTestEmailSchema,
+  updateWhatsAppSettingsSchema,
 } from "./settingValidators.js";
 
 const router = Router();
@@ -298,6 +299,26 @@ router.put(
   authMiddleware,
   requirePermission("settings.payment.manage"),
   controller.updateCheckoutPaymentMethods
+);
+
+router.get(
+  "/public/whatsapp",
+  controller.getPublicWhatsAppSettings
+);
+
+router.get(
+  "/admin/settings/whatsapp",
+  authMiddleware,
+  requirePermission(["settings.view", "settings.general.manage"]),
+  controller.getWhatsAppSettings
+);
+
+router.put(
+  "/admin/settings/whatsapp",
+  authMiddleware,
+  requirePermission("settings.general.manage"),
+  validate(updateWhatsAppSettingsSchema),
+  controller.updateWhatsAppSettings
 );
 
 export default router;
