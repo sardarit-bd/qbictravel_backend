@@ -1553,8 +1553,13 @@ export const createBooking = async (
     }
   }
 
+  const serviceOperatorRow = await prisma.service
+    .findUnique({ where: { id: input.serviceId }, select: { operatorId: true } })
+    .catch(() => null);
+
   const booking = await bookingRepository.createBooking({
     ...input,
+    operatorId: serviceOperatorRow?.operatorId ?? null,
     availabilityId: resolvedAvailabilityId,
     packageId: evalPricing.packageId,
     packageQuantity: evalPricing.packageQuantity,
@@ -1822,6 +1827,7 @@ export const createStaffBooking = async (
         assignedStaffId: staffId,
         source: "DIRECT",
         serviceId: input.serviceId,
+        operatorId: (service as { operatorId?: string | null }).operatorId ?? null,
         availabilityId: resolvedAvailabilityId,
         packageId: evalPricing.packageId,
         packageQuantity: evalPricing.packageQuantity,
@@ -2094,6 +2100,7 @@ export const createGuestBooking = async (
         createdById: null, // Explicitly NULL for anonymous guest checkout
         source: "DIRECT",
         serviceId: input.serviceId,
+        operatorId: (service as { operatorId?: string | null }).operatorId ?? null,
         availabilityId: resolvedAvailabilityId,
         packageId: evalPricing.packageId,
         packageQuantity: evalPricing.packageQuantity,

@@ -38,6 +38,7 @@ export const createBooking = async (
     historyAction?: string;
     actorRole?: string;
     isGuest?: boolean;
+    operatorId?: string | null;
     packageId?: string | null;
     packageQuantity?: number;
     timeSlotId?: string | null;
@@ -61,6 +62,7 @@ export const createBooking = async (
         assignedStaffId: input.assignedStaffId ?? null,
         source: input.source || (input.agentId ? "AGENT" : "CUSTOMER"),
         serviceId: input.serviceId,
+        operatorId: input.operatorId ?? null,
         availabilityId: input.availabilityId || null,
         packageId: input.packageId || null,
         packageQuantity: input.packageQuantity ?? 1,

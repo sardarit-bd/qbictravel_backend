@@ -80,6 +80,7 @@ export const staffOperationalSelect = {
 
 export const adminOperationalSelect = {
   ...staffOperationalSelect,
+  operatorId: true,
   currency: true,
   basePrice: true,
   proposedPrice: true,
