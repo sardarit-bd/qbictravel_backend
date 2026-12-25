@@ -72,6 +72,7 @@ export const findBookingForConfirmationEmail = async (bookingId: string) => {
     where: { id: bookingId },
     select: {
       id: true,
+      bookingNumber: true,
       customerId: true,
       status: true,
       paymentStatus: true,

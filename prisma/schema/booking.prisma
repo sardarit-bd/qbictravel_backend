@@ -13,6 +13,7 @@ model PricingRule {
 
 model Booking {
   id                   String                       @id @default(uuid())
+  bookingNumber        String?                      @unique
   customerId           String
   agentId              String?
   createdById          String?
@@ -83,6 +84,7 @@ model Booking {
   @@index([pickupZoneId])
   @@index([operatorId])
   @@index([operatorPaymentStatus])
+  @@index([bookingNumber])
 }
 
 model PriceApproval {

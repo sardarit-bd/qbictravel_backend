@@ -2267,7 +2267,7 @@ export const getPublicGuestBookingDetails = async (rawToken: string) => {
 
   // Construct safe, sanitized response payload
   return {
-    bookingReference: booking.id.substring(0, 8).toUpperCase(),
+    bookingReference: booking.bookingNumber || booking.id.substring(0, 8).toUpperCase(),
     status: booking.status,
     paymentStatus: booking.paymentStatus,
     fulfillmentStatus: booking.fulfillmentStatus,

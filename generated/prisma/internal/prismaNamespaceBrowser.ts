@@ -352,6 +352,7 @@ export type PricingRuleScalarFieldEnum = (typeof PricingRuleScalarFieldEnum)[key
 
 export const BookingScalarFieldEnum = {
   id: 'id',
+  bookingNumber: 'bookingNumber',
   customerId: 'customerId',
   agentId: 'agentId',
   createdById: 'createdById',

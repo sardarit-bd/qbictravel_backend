@@ -323,7 +323,9 @@ export const extractBookingConfirmationData = (
     guestAccessUrl?: string | null;
   },
 ): BookingConfirmationEmailData => {
-  const ref = String(booking.id || "").slice(0, 8).toUpperCase();
+  const ref =
+    (typeof booking.bookingNumber === "string" && booking.bookingNumber.trim()) ||
+    String(booking.id || "").slice(0, 8).toUpperCase();
   const metadata =
     booking.metadata && typeof booking.metadata === "object" && !Array.isArray(booking.metadata)
       ? (booking.metadata as Record<string, unknown>)

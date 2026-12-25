@@ -1118,7 +1118,7 @@ export const generateStaffPaymentLink = async (
       (booking as any).customer?.name ||
       "Valued Guest";
     const serviceName = (booking as any).service?.name || "your tour";
-    const ref = bookingId.slice(0, 8).toUpperCase();
+    const ref = (booking as any).bookingNumber || bookingId.slice(0, 8).toUpperCase();
     const currency = booking.currency || "THB";
 
     if (recipientEmail) {

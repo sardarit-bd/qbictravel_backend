@@ -97,7 +97,7 @@ export const notifyBookingEvent = async (
 
     const adminIds = await notificationRepository.findActiveAdminUserIds();
     const serviceName = booking.service.name;
-    const ref = booking.id.slice(0, 8).toUpperCase();
+    const ref = booking.bookingNumber || booking.id.slice(0, 8).toUpperCase();
 
     // 1. Resolve Admin Notifications
     for (const adminId of adminIds) {
@@ -242,7 +242,7 @@ export const notifyPaymentEvent = async (
     const booking = await notificationRepository.findBookingRecipients(bookingId);
     if (!booking) return;
 
-    const ref = booking.id.slice(0, 8).toUpperCase();
+    const ref = booking.bookingNumber || booking.id.slice(0, 8).toUpperCase();
     const adminIds = await notificationRepository.findActiveAdminUserIds();
 
     // 1. Notify Admins
@@ -315,7 +315,7 @@ export const notifyStaffAssignment = async (
     const booking = await notificationRepository.findBookingRecipients(bookingId);
     if (!booking) return;
 
-    const ref = booking.id.slice(0, 8).toUpperCase();
+    const ref = booking.bookingNumber || booking.id.slice(0, 8).toUpperCase();
     const serviceName = booking.service.name;
 
     await dispatchNotification({
@@ -400,6 +400,7 @@ const notifyBookingParties = async (
         let textBody = compose({
           recipientName: recipient.name,
           serviceName: booking.service.name,
+          bookingNumber: booking.bookingNumber ?? null,
           status: booking.status,
           paymentStatus: booking.paymentStatus,
           fulfillmentStatus: booking.fulfillmentStatus,
@@ -552,7 +553,7 @@ export const notifyBookingCreated = async (bookingId: string): Promise<void> => 
         bookingDataSource.paymentStatus !== "PAID"
       ) {
         paymentInstructionsHtml = await buildPaymentInstructionsHtml({
-          bookingReference: bookingId.slice(0, 8).toUpperCase(),
+          bookingReference: bookingDataSource.bookingNumber || bookingId.slice(0, 8).toUpperCase(),
           paymentMethod: latestMethod,
           totalAmount: Number(bookingDataSource.finalPrice ?? 0),
           currency: bookingDataSource.currency || "THB",
@@ -719,7 +720,7 @@ export const notifyBookingAmended = async (
     const booking = await notificationRepository.findBookingRecipients(bookingId);
     if (!booking) return;
 
-    const ref = booking.id.slice(0, 8).toUpperCase();
+    const ref = booking.bookingNumber || booking.id.slice(0, 8).toUpperCase();
     const serviceName = booking.service.name;
     const actorRoleLabel = actor.role === "admin" ? "Admin" : "Staff";
 
@@ -812,7 +813,7 @@ export const notifyGuestBookingAccess = async (
     (c) =>
       `Hello ${c.recipientName},\n\n` +
       `Thank you for booking your Phuket experience with us!\n\n` +
-      `Booking Reference: ${bookingId.substring(0, 8).toUpperCase()}\n` +
+      `Booking Reference: ${c.bookingNumber || bookingId.substring(0, 8).toUpperCase()}\n` +
       `Experience: ${c.serviceName}\n\n` +
       `You can view your full itinerary and manage your booking anytime without an account using your secure access link:\n` +
       `${guestAccessUrl}\n\n` +

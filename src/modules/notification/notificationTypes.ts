@@ -19,6 +19,7 @@ export interface UpdateNotificationSettingsInput {
 export interface MessageContext {
   recipientName: string;
   serviceName: string;
+  bookingNumber?: string | null;
   status: string;
   paymentStatus: string;
   fulfillmentStatus: string;

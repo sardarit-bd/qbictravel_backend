@@ -22,6 +22,7 @@ export const operatorPaymentInclude = {
       booking: {
         select: {
           id: true,
+          bookingNumber: true,
           status: true,
           currency: true,
           netPriceSnapshot: true,

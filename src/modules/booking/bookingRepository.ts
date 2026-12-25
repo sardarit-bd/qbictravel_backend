@@ -54,8 +54,14 @@ export const createBooking = async (
   txClient?: any
 ) => {
   const execute = async (tx: any) => {
+    const seqRows = await tx.$queryRaw<Array<{ seq: bigint | number | string }>>`
+      SELECT nextval('booking_number_seq') AS seq
+    `;
+    const bookingNumber = `DTP${String(seqRows[0]!.seq)}`;
+
     const created = await tx.booking.create({
       data: {
+        bookingNumber,
         customerId: input.customerId,
         agentId: input.agentId || null,
         createdById: input.createdById ?? (input.agentId || input.customerId),
@@ -405,6 +411,7 @@ export const listPendingReservations = async (params: {
   if (params.search && params.search.trim()) {
     const q = params.search.trim();
     where.OR = [
+      { bookingNumber: { contains: q, mode: "insensitive" } },
       { id: { contains: q, mode: "insensitive" } },
       { customer: { name: { contains: q, mode: "insensitive" } } },
       { customer: { email: { contains: q, mode: "insensitive" } } },
@@ -473,6 +480,7 @@ export const listStaffCreatedBookings = async (
   if (params.search && params.search.trim()) {
     const q = params.search.trim();
     const searchConditions = [
+      { bookingNumber: { contains: q, mode: "insensitive" } },
       { id: { contains: q, mode: "insensitive" } },
       { customer: { name: { contains: q, mode: "insensitive" } } },
       { customer: { email: { contains: q, mode: "insensitive" } } },
