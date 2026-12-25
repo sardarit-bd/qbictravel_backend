@@ -12,7 +12,13 @@ export const adminBookingsReport = async (req: Request, res: Response, next: Nex
 
 export const adminRevenueReport = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    sendResponse(res, 200, true, "Revenue report retrieved successfully", await reportService.getAdminRevenueReport(req.query));
+    const report = await reportService.getAdminRevenueReport(req.query);
+    if (req.user?.role !== "admin") {
+      const { totalNetCost: _c, grossProfit: _p, costedBookingsCount: _n, ...safeReport } = report;
+      sendResponse(res, 200, true, "Revenue report retrieved successfully", safeReport);
+      return;
+    }
+    sendResponse(res, 200, true, "Revenue report retrieved successfully", report);
   } catch (error) {
     next(error);
   }
