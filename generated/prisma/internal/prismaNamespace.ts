@@ -435,6 +435,8 @@ export const ModelName = {
   OutboxMessage: 'OutboxMessage',
   PaymentRefund: 'PaymentRefund',
   PaymentLink: 'PaymentLink',
+  OperatorPayment: 'OperatorPayment',
+  OperatorPaymentAllocation: 'OperatorPaymentAllocation',
   Permission: 'Permission',
   StaffPermission: 'StaffPermission',
   Operator: 'Operator',
@@ -464,7 +466,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "affiliate" | "affiliateLink" | "affiliateClick" | "affiliateBookingAttribution" | "affiliateCommission" | "affiliatePayout" | "affiliateSettings" | "affiliateAuditEvent" | "agentProfile" | "passwordResetToken" | "revokedToken" | "session" | "refreshToken" | "emailVerificationToken" | "pricingRule" | "booking" | "priceApproval" | "bookingHistory" | "staffDiscountRequest" | "staffDiscountAuditEvent" | "guestBookingSnapshot" | "guestBookingToken" | "bookingClaimAudit" | "invoice" | "commissionRule" | "commissionRuleAuditLog" | "commission" | "commissionAdjustment" | "media" | "mediaUploadAuth" | "notificationSetting" | "notification" | "notificationPreference" | "payment" | "stripeWebhookEvent" | "outboxMessage" | "paymentRefund" | "paymentLink" | "permission" | "staffPermission" | "operator" | "service" | "serviceAvailability" | "servicePricing" | "servicePackage" | "serviceTimeSlot" | "pickupZone" | "serviceDraftRevision" | "servicePickupZoneAssignment" | "systemSetting" | "settingAuditLog" | "user"
+    modelProps: "affiliate" | "affiliateLink" | "affiliateClick" | "affiliateBookingAttribution" | "affiliateCommission" | "affiliatePayout" | "affiliateSettings" | "affiliateAuditEvent" | "agentProfile" | "passwordResetToken" | "revokedToken" | "session" | "refreshToken" | "emailVerificationToken" | "pricingRule" | "booking" | "priceApproval" | "bookingHistory" | "staffDiscountRequest" | "staffDiscountAuditEvent" | "guestBookingSnapshot" | "guestBookingToken" | "bookingClaimAudit" | "invoice" | "commissionRule" | "commissionRuleAuditLog" | "commission" | "commissionAdjustment" | "media" | "mediaUploadAuth" | "notificationSetting" | "notification" | "notificationPreference" | "payment" | "stripeWebhookEvent" | "outboxMessage" | "paymentRefund" | "paymentLink" | "operatorPayment" | "operatorPaymentAllocation" | "permission" | "staffPermission" | "operator" | "service" | "serviceAvailability" | "servicePricing" | "servicePackage" | "serviceTimeSlot" | "pickupZone" | "serviceDraftRevision" | "servicePickupZoneAssignment" | "systemSetting" | "settingAuditLog" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3280,6 +3282,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    OperatorPayment: {
+      payload: Prisma.$OperatorPaymentPayload<ExtArgs>
+      fields: Prisma.OperatorPaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OperatorPaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OperatorPaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.OperatorPaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OperatorPaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload>
+        }
+        findMany: {
+          args: Prisma.OperatorPaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload>[]
+        }
+        create: {
+          args: Prisma.OperatorPaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload>
+        }
+        createMany: {
+          args: Prisma.OperatorPaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OperatorPaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.OperatorPaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload>
+        }
+        update: {
+          args: Prisma.OperatorPaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.OperatorPaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OperatorPaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OperatorPaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.OperatorPaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.OperatorPaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOperatorPayment>
+        }
+        groupBy: {
+          args: Prisma.OperatorPaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OperatorPaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OperatorPaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OperatorPaymentCountAggregateOutputType> | number
+        }
+      }
+    }
+    OperatorPaymentAllocation: {
+      payload: Prisma.$OperatorPaymentAllocationPayload<ExtArgs>
+      fields: Prisma.OperatorPaymentAllocationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OperatorPaymentAllocationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OperatorPaymentAllocationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload>
+        }
+        findFirst: {
+          args: Prisma.OperatorPaymentAllocationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OperatorPaymentAllocationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload>
+        }
+        findMany: {
+          args: Prisma.OperatorPaymentAllocationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload>[]
+        }
+        create: {
+          args: Prisma.OperatorPaymentAllocationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload>
+        }
+        createMany: {
+          args: Prisma.OperatorPaymentAllocationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OperatorPaymentAllocationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload>[]
+        }
+        delete: {
+          args: Prisma.OperatorPaymentAllocationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload>
+        }
+        update: {
+          args: Prisma.OperatorPaymentAllocationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload>
+        }
+        deleteMany: {
+          args: Prisma.OperatorPaymentAllocationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OperatorPaymentAllocationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OperatorPaymentAllocationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload>[]
+        }
+        upsert: {
+          args: Prisma.OperatorPaymentAllocationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperatorPaymentAllocationPayload>
+        }
+        aggregate: {
+          args: Prisma.OperatorPaymentAllocationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOperatorPaymentAllocation>
+        }
+        groupBy: {
+          args: Prisma.OperatorPaymentAllocationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OperatorPaymentAllocationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OperatorPaymentAllocationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OperatorPaymentAllocationCountAggregateOutputType> | number
+        }
+      }
+    }
     Permission: {
       payload: Prisma.$PermissionPayload<ExtArgs>
       fields: Prisma.PermissionFieldRefs
@@ -4589,6 +4739,7 @@ export const BookingScalarFieldEnum = {
   createdById: 'createdById',
   source: 'source',
   serviceId: 'serviceId',
+  operatorId: 'operatorId',
   availabilityId: 'availabilityId',
   packageId: 'packageId',
   packageQuantity: 'packageQuantity',
@@ -4610,6 +4761,7 @@ export const BookingScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   paymentStatus: 'paymentStatus',
+  operatorPaymentStatus: 'operatorPaymentStatus',
   fulfillmentStatus: 'fulfillmentStatus',
   notes: 'notes',
   internalNotes: 'internalNotes',
@@ -5011,6 +5163,38 @@ export const PaymentLinkScalarFieldEnum = {
 export type PaymentLinkScalarFieldEnum = (typeof PaymentLinkScalarFieldEnum)[keyof typeof PaymentLinkScalarFieldEnum]
 
 
+export const OperatorPaymentScalarFieldEnum = {
+  id: 'id',
+  operatorId: 'operatorId',
+  amount: 'amount',
+  currency: 'currency',
+  method: 'method',
+  reference: 'reference',
+  paymentDate: 'paymentDate',
+  status: 'status',
+  notes: 'notes',
+  paidById: 'paidById',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  voidedAt: 'voidedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OperatorPaymentScalarFieldEnum = (typeof OperatorPaymentScalarFieldEnum)[keyof typeof OperatorPaymentScalarFieldEnum]
+
+
+export const OperatorPaymentAllocationScalarFieldEnum = {
+  id: 'id',
+  operatorPaymentId: 'operatorPaymentId',
+  bookingId: 'bookingId',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type OperatorPaymentAllocationScalarFieldEnum = (typeof OperatorPaymentAllocationScalarFieldEnum)[keyof typeof OperatorPaymentAllocationScalarFieldEnum]
+
+
 export const PermissionScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -5056,6 +5240,7 @@ export const ServiceScalarFieldEnum = {
   pricingType: 'pricingType',
   providerName: 'providerName',
   providerId: 'providerId',
+  operatorId: 'operatorId',
   metadata: 'metadata',
   version: 'version',
   archivedAt: 'archivedAt',
@@ -5514,6 +5699,20 @@ export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'OperatorPaymentStatus'
+ */
+export type EnumOperatorPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperatorPaymentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OperatorPaymentStatus[]'
+ */
+export type ListEnumOperatorPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperatorPaymentStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'FulfillmentStatus'
  */
 export type EnumFulfillmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FulfillmentStatus'>
@@ -5776,6 +5975,20 @@ export type EnumPaymentLinkStatusFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'PaymentLinkStatus[]'
  */
 export type ListEnumPaymentLinkStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentLinkStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OperatorPaymentRecordStatus'
+ */
+export type EnumOperatorPaymentRecordStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperatorPaymentRecordStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OperatorPaymentRecordStatus[]'
+ */
+export type ListEnumOperatorPaymentRecordStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperatorPaymentRecordStatus[]'>
     
 
 
@@ -6079,6 +6292,8 @@ export type GlobalOmitConfig = {
   outboxMessage?: Prisma.OutboxMessageOmit
   paymentRefund?: Prisma.PaymentRefundOmit
   paymentLink?: Prisma.PaymentLinkOmit
+  operatorPayment?: Prisma.OperatorPaymentOmit
+  operatorPaymentAllocation?: Prisma.OperatorPaymentAllocationOmit
   permission?: Prisma.PermissionOmit
   staffPermission?: Prisma.StaffPermissionOmit
   operator?: Prisma.OperatorOmit

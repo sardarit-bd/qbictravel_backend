@@ -1,12 +1,15 @@
 model Operator {
-  id           String   @id @default(uuid())
-  name         String   @unique
-  contactEmail String?
-  contactPhone String?
-  notes        String?
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id               String            @id @default(uuid())
+  name             String            @unique
+  contactEmail     String?
+  contactPhone     String?
+  notes            String?
+  isActive         Boolean           @default(true)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  services         Service[]
+  bookings         Booking[]
+  operatorPayments OperatorPayment[]
 
   @@index([isActive])
   @@index([name])
@@ -21,6 +24,7 @@ model Service {
   pricingType       PricingModelType              @default(PER_PERSON)
   providerName      String?
   providerId        String?
+  operatorId        String?
   metadata          Json?
   version           Int                           @default(1)
   archivedAt        DateTime?
@@ -37,10 +41,12 @@ model Service {
   pickupZones       PickupZone[]
   revisions         ServiceDraftRevision[]
   pickupAssignments ServicePickupZoneAssignment[]
+  operator          Operator?                     @relation(fields: [operatorId], references: [id], onDelete: SetNull)
 
   @@index([status])
   @@index([type])
   @@index([pricingType])
+  @@index([operatorId])
   @@index([archivedAt])
   @@index([updatedAt(sort: Desc)])
   @@index([createdAt(sort: Desc)])

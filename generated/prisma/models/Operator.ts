@@ -206,6 +206,9 @@ export type OperatorWhereInput = {
   isActive?: Prisma.BoolFilter<"Operator"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Operator"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Operator"> | Date | string
+  services?: Prisma.ServiceListRelationFilter
+  bookings?: Prisma.BookingListRelationFilter
+  operatorPayments?: Prisma.OperatorPaymentListRelationFilter
 }
 
 export type OperatorOrderByWithRelationInput = {
@@ -217,6 +220,9 @@ export type OperatorOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  services?: Prisma.ServiceOrderByRelationAggregateInput
+  bookings?: Prisma.BookingOrderByRelationAggregateInput
+  operatorPayments?: Prisma.OperatorPaymentOrderByRelationAggregateInput
 }
 
 export type OperatorWhereUniqueInput = Prisma.AtLeast<{
@@ -231,6 +237,9 @@ export type OperatorWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Operator"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Operator"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Operator"> | Date | string
+  services?: Prisma.ServiceListRelationFilter
+  bookings?: Prisma.BookingListRelationFilter
+  operatorPayments?: Prisma.OperatorPaymentListRelationFilter
 }, "id" | "name">
 
 export type OperatorOrderByWithAggregationInput = {
@@ -270,6 +279,9 @@ export type OperatorCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  services?: Prisma.ServiceCreateNestedManyWithoutOperatorInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutOperatorInput
+  operatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutOperatorInput
 }
 
 export type OperatorUncheckedCreateInput = {
@@ -281,6 +293,9 @@ export type OperatorUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutOperatorInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutOperatorInput
+  operatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutOperatorInput
 }
 
 export type OperatorUpdateInput = {
@@ -292,6 +307,9 @@ export type OperatorUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  services?: Prisma.ServiceUpdateManyWithoutOperatorNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutOperatorNestedInput
+  operatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutOperatorNestedInput
 }
 
 export type OperatorUncheckedUpdateInput = {
@@ -303,6 +321,9 @@ export type OperatorUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutOperatorNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutOperatorNestedInput
+  operatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutOperatorNestedInput
 }
 
 export type OperatorCreateManyInput = {
@@ -338,6 +359,16 @@ export type OperatorUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type OperatorNullableScalarRelationFilter = {
+  is?: Prisma.OperatorWhereInput | null
+  isNot?: Prisma.OperatorWhereInput | null
+}
+
+export type OperatorScalarRelationFilter = {
+  is?: Prisma.OperatorWhereInput
+  isNot?: Prisma.OperatorWhereInput
+}
+
 export type OperatorCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -371,6 +402,303 @@ export type OperatorMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type OperatorCreateNestedOneWithoutBookingsInput = {
+  create?: Prisma.XOR<Prisma.OperatorCreateWithoutBookingsInput, Prisma.OperatorUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.OperatorCreateOrConnectWithoutBookingsInput
+  connect?: Prisma.OperatorWhereUniqueInput
+}
+
+export type OperatorUpdateOneWithoutBookingsNestedInput = {
+  create?: Prisma.XOR<Prisma.OperatorCreateWithoutBookingsInput, Prisma.OperatorUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.OperatorCreateOrConnectWithoutBookingsInput
+  upsert?: Prisma.OperatorUpsertWithoutBookingsInput
+  disconnect?: Prisma.OperatorWhereInput | boolean
+  delete?: Prisma.OperatorWhereInput | boolean
+  connect?: Prisma.OperatorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OperatorUpdateToOneWithWhereWithoutBookingsInput, Prisma.OperatorUpdateWithoutBookingsInput>, Prisma.OperatorUncheckedUpdateWithoutBookingsInput>
+}
+
+export type OperatorCreateNestedOneWithoutOperatorPaymentsInput = {
+  create?: Prisma.XOR<Prisma.OperatorCreateWithoutOperatorPaymentsInput, Prisma.OperatorUncheckedCreateWithoutOperatorPaymentsInput>
+  connectOrCreate?: Prisma.OperatorCreateOrConnectWithoutOperatorPaymentsInput
+  connect?: Prisma.OperatorWhereUniqueInput
+}
+
+export type OperatorUpdateOneRequiredWithoutOperatorPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OperatorCreateWithoutOperatorPaymentsInput, Prisma.OperatorUncheckedCreateWithoutOperatorPaymentsInput>
+  connectOrCreate?: Prisma.OperatorCreateOrConnectWithoutOperatorPaymentsInput
+  upsert?: Prisma.OperatorUpsertWithoutOperatorPaymentsInput
+  connect?: Prisma.OperatorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OperatorUpdateToOneWithWhereWithoutOperatorPaymentsInput, Prisma.OperatorUpdateWithoutOperatorPaymentsInput>, Prisma.OperatorUncheckedUpdateWithoutOperatorPaymentsInput>
+}
+
+export type OperatorCreateNestedOneWithoutServicesInput = {
+  create?: Prisma.XOR<Prisma.OperatorCreateWithoutServicesInput, Prisma.OperatorUncheckedCreateWithoutServicesInput>
+  connectOrCreate?: Prisma.OperatorCreateOrConnectWithoutServicesInput
+  connect?: Prisma.OperatorWhereUniqueInput
+}
+
+export type OperatorUpdateOneWithoutServicesNestedInput = {
+  create?: Prisma.XOR<Prisma.OperatorCreateWithoutServicesInput, Prisma.OperatorUncheckedCreateWithoutServicesInput>
+  connectOrCreate?: Prisma.OperatorCreateOrConnectWithoutServicesInput
+  upsert?: Prisma.OperatorUpsertWithoutServicesInput
+  disconnect?: Prisma.OperatorWhereInput | boolean
+  delete?: Prisma.OperatorWhereInput | boolean
+  connect?: Prisma.OperatorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OperatorUpdateToOneWithWhereWithoutServicesInput, Prisma.OperatorUpdateWithoutServicesInput>, Prisma.OperatorUncheckedUpdateWithoutServicesInput>
+}
+
+export type OperatorCreateWithoutBookingsInput = {
+  id?: string
+  name: string
+  contactEmail?: string | null
+  contactPhone?: string | null
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  services?: Prisma.ServiceCreateNestedManyWithoutOperatorInput
+  operatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutOperatorInput
+}
+
+export type OperatorUncheckedCreateWithoutBookingsInput = {
+  id?: string
+  name: string
+  contactEmail?: string | null
+  contactPhone?: string | null
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutOperatorInput
+  operatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutOperatorInput
+}
+
+export type OperatorCreateOrConnectWithoutBookingsInput = {
+  where: Prisma.OperatorWhereUniqueInput
+  create: Prisma.XOR<Prisma.OperatorCreateWithoutBookingsInput, Prisma.OperatorUncheckedCreateWithoutBookingsInput>
+}
+
+export type OperatorUpsertWithoutBookingsInput = {
+  update: Prisma.XOR<Prisma.OperatorUpdateWithoutBookingsInput, Prisma.OperatorUncheckedUpdateWithoutBookingsInput>
+  create: Prisma.XOR<Prisma.OperatorCreateWithoutBookingsInput, Prisma.OperatorUncheckedCreateWithoutBookingsInput>
+  where?: Prisma.OperatorWhereInput
+}
+
+export type OperatorUpdateToOneWithWhereWithoutBookingsInput = {
+  where?: Prisma.OperatorWhereInput
+  data: Prisma.XOR<Prisma.OperatorUpdateWithoutBookingsInput, Prisma.OperatorUncheckedUpdateWithoutBookingsInput>
+}
+
+export type OperatorUpdateWithoutBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  services?: Prisma.ServiceUpdateManyWithoutOperatorNestedInput
+  operatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutOperatorNestedInput
+}
+
+export type OperatorUncheckedUpdateWithoutBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutOperatorNestedInput
+  operatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutOperatorNestedInput
+}
+
+export type OperatorCreateWithoutOperatorPaymentsInput = {
+  id?: string
+  name: string
+  contactEmail?: string | null
+  contactPhone?: string | null
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  services?: Prisma.ServiceCreateNestedManyWithoutOperatorInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutOperatorInput
+}
+
+export type OperatorUncheckedCreateWithoutOperatorPaymentsInput = {
+  id?: string
+  name: string
+  contactEmail?: string | null
+  contactPhone?: string | null
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutOperatorInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutOperatorInput
+}
+
+export type OperatorCreateOrConnectWithoutOperatorPaymentsInput = {
+  where: Prisma.OperatorWhereUniqueInput
+  create: Prisma.XOR<Prisma.OperatorCreateWithoutOperatorPaymentsInput, Prisma.OperatorUncheckedCreateWithoutOperatorPaymentsInput>
+}
+
+export type OperatorUpsertWithoutOperatorPaymentsInput = {
+  update: Prisma.XOR<Prisma.OperatorUpdateWithoutOperatorPaymentsInput, Prisma.OperatorUncheckedUpdateWithoutOperatorPaymentsInput>
+  create: Prisma.XOR<Prisma.OperatorCreateWithoutOperatorPaymentsInput, Prisma.OperatorUncheckedCreateWithoutOperatorPaymentsInput>
+  where?: Prisma.OperatorWhereInput
+}
+
+export type OperatorUpdateToOneWithWhereWithoutOperatorPaymentsInput = {
+  where?: Prisma.OperatorWhereInput
+  data: Prisma.XOR<Prisma.OperatorUpdateWithoutOperatorPaymentsInput, Prisma.OperatorUncheckedUpdateWithoutOperatorPaymentsInput>
+}
+
+export type OperatorUpdateWithoutOperatorPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  services?: Prisma.ServiceUpdateManyWithoutOperatorNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutOperatorNestedInput
+}
+
+export type OperatorUncheckedUpdateWithoutOperatorPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutOperatorNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutOperatorNestedInput
+}
+
+export type OperatorCreateWithoutServicesInput = {
+  id?: string
+  name: string
+  contactEmail?: string | null
+  contactPhone?: string | null
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingCreateNestedManyWithoutOperatorInput
+  operatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutOperatorInput
+}
+
+export type OperatorUncheckedCreateWithoutServicesInput = {
+  id?: string
+  name: string
+  contactEmail?: string | null
+  contactPhone?: string | null
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutOperatorInput
+  operatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutOperatorInput
+}
+
+export type OperatorCreateOrConnectWithoutServicesInput = {
+  where: Prisma.OperatorWhereUniqueInput
+  create: Prisma.XOR<Prisma.OperatorCreateWithoutServicesInput, Prisma.OperatorUncheckedCreateWithoutServicesInput>
+}
+
+export type OperatorUpsertWithoutServicesInput = {
+  update: Prisma.XOR<Prisma.OperatorUpdateWithoutServicesInput, Prisma.OperatorUncheckedUpdateWithoutServicesInput>
+  create: Prisma.XOR<Prisma.OperatorCreateWithoutServicesInput, Prisma.OperatorUncheckedCreateWithoutServicesInput>
+  where?: Prisma.OperatorWhereInput
+}
+
+export type OperatorUpdateToOneWithWhereWithoutServicesInput = {
+  where?: Prisma.OperatorWhereInput
+  data: Prisma.XOR<Prisma.OperatorUpdateWithoutServicesInput, Prisma.OperatorUncheckedUpdateWithoutServicesInput>
+}
+
+export type OperatorUpdateWithoutServicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUpdateManyWithoutOperatorNestedInput
+  operatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutOperatorNestedInput
+}
+
+export type OperatorUncheckedUpdateWithoutServicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutOperatorNestedInput
+  operatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutOperatorNestedInput
+}
+
+
+/**
+ * Count Type OperatorCountOutputType
+ */
+
+export type OperatorCountOutputType = {
+  services: number
+  bookings: number
+  operatorPayments: number
+}
+
+export type OperatorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  services?: boolean | OperatorCountOutputTypeCountServicesArgs
+  bookings?: boolean | OperatorCountOutputTypeCountBookingsArgs
+  operatorPayments?: boolean | OperatorCountOutputTypeCountOperatorPaymentsArgs
+}
+
+/**
+ * OperatorCountOutputType without action
+ */
+export type OperatorCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OperatorCountOutputType
+   */
+  select?: Prisma.OperatorCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * OperatorCountOutputType without action
+ */
+export type OperatorCountOutputTypeCountServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceWhereInput
+}
+
+/**
+ * OperatorCountOutputType without action
+ */
+export type OperatorCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingWhereInput
+}
+
+/**
+ * OperatorCountOutputType without action
+ */
+export type OperatorCountOutputTypeCountOperatorPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OperatorPaymentWhereInput
+}
 
 
 export type OperatorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -382,6 +710,10 @@ export type OperatorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  services?: boolean | Prisma.Operator$servicesArgs<ExtArgs>
+  bookings?: boolean | Prisma.Operator$bookingsArgs<ExtArgs>
+  operatorPayments?: boolean | Prisma.Operator$operatorPaymentsArgs<ExtArgs>
+  _count?: boolean | Prisma.OperatorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["operator"]>
 
 export type OperatorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -418,10 +750,22 @@ export type OperatorSelectScalar = {
 }
 
 export type OperatorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "contactEmail" | "contactPhone" | "notes" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["operator"]>
+export type OperatorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  services?: boolean | Prisma.Operator$servicesArgs<ExtArgs>
+  bookings?: boolean | Prisma.Operator$bookingsArgs<ExtArgs>
+  operatorPayments?: boolean | Prisma.Operator$operatorPaymentsArgs<ExtArgs>
+  _count?: boolean | Prisma.OperatorCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type OperatorIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type OperatorIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $OperatorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Operator"
-  objects: {}
+  objects: {
+    services: Prisma.$ServicePayload<ExtArgs>[]
+    bookings: Prisma.$BookingPayload<ExtArgs>[]
+    operatorPayments: Prisma.$OperatorPaymentPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
@@ -825,6 +1169,9 @@ readonly fields: OperatorFieldRefs;
  */
 export interface Prisma__OperatorClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  services<T extends Prisma.Operator$servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Operator$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookings<T extends Prisma.Operator$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Operator$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  operatorPayments<T extends Prisma.Operator$operatorPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Operator$operatorPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OperatorPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -879,6 +1226,10 @@ export type OperatorFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
+  /**
    * Filter, which Operator to fetch.
    */
   where: Prisma.OperatorWhereUniqueInput
@@ -897,6 +1248,10 @@ export type OperatorFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
+  /**
    * Filter, which Operator to fetch.
    */
   where: Prisma.OperatorWhereUniqueInput
@@ -914,6 +1269,10 @@ export type OperatorFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Operator
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
   /**
    * Filter, which Operator to fetch.
    */
@@ -963,6 +1322,10 @@ export type OperatorFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
+  /**
    * Filter, which Operator to fetch.
    */
   where?: Prisma.OperatorWhereInput
@@ -1010,6 +1373,10 @@ export type OperatorFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Operator
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
   /**
    * Filter, which Operators to fetch.
    */
@@ -1059,6 +1426,10 @@ export type OperatorCreateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
+  /**
    * The data needed to create a Operator.
    */
   data: Prisma.XOR<Prisma.OperatorCreateInput, Prisma.OperatorUncheckedCreateInput>
@@ -1106,6 +1477,10 @@ export type OperatorUpdateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Operator
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
   /**
    * The data needed to update a Operator.
    */
@@ -1173,6 +1548,10 @@ export type OperatorUpsertArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
+  /**
    * The filter to search for the Operator to update in case it exists.
    */
   where: Prisma.OperatorWhereUniqueInput
@@ -1199,6 +1578,10 @@ export type OperatorDeleteArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
+  /**
    * Filter which Operator to delete.
    */
   where: Prisma.OperatorWhereUniqueInput
@@ -1219,6 +1602,78 @@ export type OperatorDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Operator.services
+ */
+export type Operator$servicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Service
+   */
+  select?: Prisma.ServiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Service
+   */
+  omit?: Prisma.ServiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceInclude<ExtArgs> | null
+  where?: Prisma.ServiceWhereInput
+  orderBy?: Prisma.ServiceOrderByWithRelationInput | Prisma.ServiceOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceScalarFieldEnum | Prisma.ServiceScalarFieldEnum[]
+}
+
+/**
+ * Operator.bookings
+ */
+export type Operator$bookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Booking
+   */
+  select?: Prisma.BookingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Booking
+   */
+  omit?: Prisma.BookingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingInclude<ExtArgs> | null
+  where?: Prisma.BookingWhereInput
+  orderBy?: Prisma.BookingOrderByWithRelationInput | Prisma.BookingOrderByWithRelationInput[]
+  cursor?: Prisma.BookingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookingScalarFieldEnum | Prisma.BookingScalarFieldEnum[]
+}
+
+/**
+ * Operator.operatorPayments
+ */
+export type Operator$operatorPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OperatorPayment
+   */
+  select?: Prisma.OperatorPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OperatorPayment
+   */
+  omit?: Prisma.OperatorPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorPaymentInclude<ExtArgs> | null
+  where?: Prisma.OperatorPaymentWhereInput
+  orderBy?: Prisma.OperatorPaymentOrderByWithRelationInput | Prisma.OperatorPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.OperatorPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OperatorPaymentScalarFieldEnum | Prisma.OperatorPaymentScalarFieldEnum[]
+}
+
+/**
  * Operator without action
  */
 export type OperatorDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1230,4 +1685,8 @@ export type OperatorDefaultArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Operator
    */
   omit?: Prisma.OperatorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
 }

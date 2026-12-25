@@ -89,6 +89,8 @@ export const ModelName = {
   OutboxMessage: 'OutboxMessage',
   PaymentRefund: 'PaymentRefund',
   PaymentLink: 'PaymentLink',
+  OperatorPayment: 'OperatorPayment',
+  OperatorPaymentAllocation: 'OperatorPaymentAllocation',
   Permission: 'Permission',
   StaffPermission: 'StaffPermission',
   Operator: 'Operator',
@@ -355,6 +357,7 @@ export const BookingScalarFieldEnum = {
   createdById: 'createdById',
   source: 'source',
   serviceId: 'serviceId',
+  operatorId: 'operatorId',
   availabilityId: 'availabilityId',
   packageId: 'packageId',
   packageQuantity: 'packageQuantity',
@@ -376,6 +379,7 @@ export const BookingScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   paymentStatus: 'paymentStatus',
+  operatorPaymentStatus: 'operatorPaymentStatus',
   fulfillmentStatus: 'fulfillmentStatus',
   notes: 'notes',
   internalNotes: 'internalNotes',
@@ -777,6 +781,38 @@ export const PaymentLinkScalarFieldEnum = {
 export type PaymentLinkScalarFieldEnum = (typeof PaymentLinkScalarFieldEnum)[keyof typeof PaymentLinkScalarFieldEnum]
 
 
+export const OperatorPaymentScalarFieldEnum = {
+  id: 'id',
+  operatorId: 'operatorId',
+  amount: 'amount',
+  currency: 'currency',
+  method: 'method',
+  reference: 'reference',
+  paymentDate: 'paymentDate',
+  status: 'status',
+  notes: 'notes',
+  paidById: 'paidById',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  voidedAt: 'voidedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OperatorPaymentScalarFieldEnum = (typeof OperatorPaymentScalarFieldEnum)[keyof typeof OperatorPaymentScalarFieldEnum]
+
+
+export const OperatorPaymentAllocationScalarFieldEnum = {
+  id: 'id',
+  operatorPaymentId: 'operatorPaymentId',
+  bookingId: 'bookingId',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type OperatorPaymentAllocationScalarFieldEnum = (typeof OperatorPaymentAllocationScalarFieldEnum)[keyof typeof OperatorPaymentAllocationScalarFieldEnum]
+
+
 export const PermissionScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -822,6 +858,7 @@ export const ServiceScalarFieldEnum = {
   pricingType: 'pricingType',
   providerName: 'providerName',
   providerId: 'providerId',
+  operatorId: 'operatorId',
   metadata: 'metadata',
   version: 'version',
   archivedAt: 'archivedAt',

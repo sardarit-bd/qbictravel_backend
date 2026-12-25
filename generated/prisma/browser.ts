@@ -208,6 +208,16 @@ export type PaymentRefund = Prisma.PaymentRefundModel
  */
 export type PaymentLink = Prisma.PaymentLinkModel
 /**
+ * Model OperatorPayment
+ * 
+ */
+export type OperatorPayment = Prisma.OperatorPaymentModel
+/**
+ * Model OperatorPaymentAllocation
+ * 
+ */
+export type OperatorPaymentAllocation = Prisma.OperatorPaymentAllocationModel
+/**
  * Model Permission
  * 
  */

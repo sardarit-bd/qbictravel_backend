@@ -43,6 +43,7 @@ export type ServiceMinAggregateOutputType = {
   pricingType: $Enums.PricingModelType | null
   providerName: string | null
   providerId: string | null
+  operatorId: string | null
   version: number | null
   archivedAt: Date | null
   createdById: string | null
@@ -60,6 +61,7 @@ export type ServiceMaxAggregateOutputType = {
   pricingType: $Enums.PricingModelType | null
   providerName: string | null
   providerId: string | null
+  operatorId: string | null
   version: number | null
   archivedAt: Date | null
   createdById: string | null
@@ -77,6 +79,7 @@ export type ServiceCountAggregateOutputType = {
   pricingType: number
   providerName: number
   providerId: number
+  operatorId: number
   metadata: number
   version: number
   archivedAt: number
@@ -105,6 +108,7 @@ export type ServiceMinAggregateInputType = {
   pricingType?: true
   providerName?: true
   providerId?: true
+  operatorId?: true
   version?: true
   archivedAt?: true
   createdById?: true
@@ -122,6 +126,7 @@ export type ServiceMaxAggregateInputType = {
   pricingType?: true
   providerName?: true
   providerId?: true
+  operatorId?: true
   version?: true
   archivedAt?: true
   createdById?: true
@@ -139,6 +144,7 @@ export type ServiceCountAggregateInputType = {
   pricingType?: true
   providerName?: true
   providerId?: true
+  operatorId?: true
   metadata?: true
   version?: true
   archivedAt?: true
@@ -244,6 +250,7 @@ export type ServiceGroupByOutputType = {
   pricingType: $Enums.PricingModelType
   providerName: string | null
   providerId: string | null
+  operatorId: string | null
   metadata: runtime.JsonValue | null
   version: number
   archivedAt: Date | null
@@ -285,6 +292,7 @@ export type ServiceWhereInput = {
   pricingType?: Prisma.EnumPricingModelTypeFilter<"Service"> | $Enums.PricingModelType
   providerName?: Prisma.StringNullableFilter<"Service"> | string | null
   providerId?: Prisma.StringNullableFilter<"Service"> | string | null
+  operatorId?: Prisma.StringNullableFilter<"Service"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Service">
   version?: Prisma.IntFilter<"Service"> | number
   archivedAt?: Prisma.DateTimeNullableFilter<"Service"> | Date | string | null
@@ -301,6 +309,7 @@ export type ServiceWhereInput = {
   pickupZones?: Prisma.PickupZoneListRelationFilter
   revisions?: Prisma.ServiceDraftRevisionListRelationFilter
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentListRelationFilter
+  operator?: Prisma.XOR<Prisma.OperatorNullableScalarRelationFilter, Prisma.OperatorWhereInput> | null
 }
 
 export type ServiceOrderByWithRelationInput = {
@@ -312,6 +321,7 @@ export type ServiceOrderByWithRelationInput = {
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrderInput | Prisma.SortOrder
   providerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  operatorId?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -328,6 +338,7 @@ export type ServiceOrderByWithRelationInput = {
   pickupZones?: Prisma.PickupZoneOrderByRelationAggregateInput
   revisions?: Prisma.ServiceDraftRevisionOrderByRelationAggregateInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentOrderByRelationAggregateInput
+  operator?: Prisma.OperatorOrderByWithRelationInput
 }
 
 export type ServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -342,6 +353,7 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   pricingType?: Prisma.EnumPricingModelTypeFilter<"Service"> | $Enums.PricingModelType
   providerName?: Prisma.StringNullableFilter<"Service"> | string | null
   providerId?: Prisma.StringNullableFilter<"Service"> | string | null
+  operatorId?: Prisma.StringNullableFilter<"Service"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Service">
   version?: Prisma.IntFilter<"Service"> | number
   archivedAt?: Prisma.DateTimeNullableFilter<"Service"> | Date | string | null
@@ -358,6 +370,7 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   pickupZones?: Prisma.PickupZoneListRelationFilter
   revisions?: Prisma.ServiceDraftRevisionListRelationFilter
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentListRelationFilter
+  operator?: Prisma.XOR<Prisma.OperatorNullableScalarRelationFilter, Prisma.OperatorWhereInput> | null
 }, "id">
 
 export type ServiceOrderByWithAggregationInput = {
@@ -369,6 +382,7 @@ export type ServiceOrderByWithAggregationInput = {
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrderInput | Prisma.SortOrder
   providerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  operatorId?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -395,6 +409,7 @@ export type ServiceScalarWhereWithAggregatesInput = {
   pricingType?: Prisma.EnumPricingModelTypeWithAggregatesFilter<"Service"> | $Enums.PricingModelType
   providerName?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   providerId?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  operatorId?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"Service">
   version?: Prisma.IntWithAggregatesFilter<"Service"> | number
   archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Service"> | Date | string | null
@@ -429,6 +444,7 @@ export type ServiceCreateInput = {
   pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
   revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateInput = {
@@ -440,6 +456,7 @@ export type ServiceUncheckedCreateInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -483,6 +500,7 @@ export type ServiceUpdateInput = {
   pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateInput = {
@@ -494,6 +512,7 @@ export type ServiceUncheckedUpdateInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -521,6 +540,7 @@ export type ServiceCreateManyInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -557,6 +577,7 @@ export type ServiceUncheckedUpdateManyInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -576,6 +597,16 @@ export type ServiceNullableScalarRelationFilter = {
   isNot?: Prisma.ServiceWhereInput | null
 }
 
+export type ServiceListRelationFilter = {
+  every?: Prisma.ServiceWhereInput
+  some?: Prisma.ServiceWhereInput
+  none?: Prisma.ServiceWhereInput
+}
+
+export type ServiceOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type ServiceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -585,6 +616,7 @@ export type ServiceCountOrderByAggregateInput = {
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrder
   providerId?: Prisma.SortOrder
+  operatorId?: Prisma.SortOrder
   metadata?: Prisma.SortOrder
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
@@ -607,6 +639,7 @@ export type ServiceMaxOrderByAggregateInput = {
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrder
   providerId?: Prisma.SortOrder
+  operatorId?: Prisma.SortOrder
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -624,6 +657,7 @@ export type ServiceMinOrderByAggregateInput = {
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrder
   providerId?: Prisma.SortOrder
+  operatorId?: Prisma.SortOrder
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -664,6 +698,48 @@ export type ServiceUpdateOneWithoutMediaNestedInput = {
   delete?: Prisma.ServiceWhereInput | boolean
   connect?: Prisma.ServiceWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutMediaInput, Prisma.ServiceUpdateWithoutMediaInput>, Prisma.ServiceUncheckedUpdateWithoutMediaInput>
+}
+
+export type ServiceCreateNestedManyWithoutOperatorInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOperatorInput, Prisma.ServiceUncheckedCreateWithoutOperatorInput> | Prisma.ServiceCreateWithoutOperatorInput[] | Prisma.ServiceUncheckedCreateWithoutOperatorInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOperatorInput | Prisma.ServiceCreateOrConnectWithoutOperatorInput[]
+  createMany?: Prisma.ServiceCreateManyOperatorInputEnvelope
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+}
+
+export type ServiceUncheckedCreateNestedManyWithoutOperatorInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOperatorInput, Prisma.ServiceUncheckedCreateWithoutOperatorInput> | Prisma.ServiceCreateWithoutOperatorInput[] | Prisma.ServiceUncheckedCreateWithoutOperatorInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOperatorInput | Prisma.ServiceCreateOrConnectWithoutOperatorInput[]
+  createMany?: Prisma.ServiceCreateManyOperatorInputEnvelope
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+}
+
+export type ServiceUpdateManyWithoutOperatorNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOperatorInput, Prisma.ServiceUncheckedCreateWithoutOperatorInput> | Prisma.ServiceCreateWithoutOperatorInput[] | Prisma.ServiceUncheckedCreateWithoutOperatorInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOperatorInput | Prisma.ServiceCreateOrConnectWithoutOperatorInput[]
+  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutOperatorInput | Prisma.ServiceUpsertWithWhereUniqueWithoutOperatorInput[]
+  createMany?: Prisma.ServiceCreateManyOperatorInputEnvelope
+  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutOperatorInput | Prisma.ServiceUpdateWithWhereUniqueWithoutOperatorInput[]
+  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutOperatorInput | Prisma.ServiceUpdateManyWithWhereWithoutOperatorInput[]
+  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+}
+
+export type ServiceUncheckedUpdateManyWithoutOperatorNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOperatorInput, Prisma.ServiceUncheckedCreateWithoutOperatorInput> | Prisma.ServiceCreateWithoutOperatorInput[] | Prisma.ServiceUncheckedCreateWithoutOperatorInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOperatorInput | Prisma.ServiceCreateOrConnectWithoutOperatorInput[]
+  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutOperatorInput | Prisma.ServiceUpsertWithWhereUniqueWithoutOperatorInput[]
+  createMany?: Prisma.ServiceCreateManyOperatorInputEnvelope
+  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutOperatorInput | Prisma.ServiceUpdateWithWhereUniqueWithoutOperatorInput[]
+  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutOperatorInput | Prisma.ServiceUpdateManyWithWhereWithoutOperatorInput[]
+  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
 }
 
 export type EnumServiceTypeFieldUpdateOperationsInput = {
@@ -802,6 +878,7 @@ export type ServiceCreateWithoutBookingsInput = {
   pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
   revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutBookingsInput = {
@@ -813,6 +890,7 @@ export type ServiceUncheckedCreateWithoutBookingsInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -870,6 +948,7 @@ export type ServiceUpdateWithoutBookingsInput = {
   pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutBookingsInput = {
@@ -881,6 +960,7 @@ export type ServiceUncheckedUpdateWithoutBookingsInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -922,6 +1002,7 @@ export type ServiceCreateWithoutMediaInput = {
   pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
   revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutMediaInput = {
@@ -933,6 +1014,7 @@ export type ServiceUncheckedCreateWithoutMediaInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -990,6 +1072,7 @@ export type ServiceUpdateWithoutMediaInput = {
   pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutMediaInput = {
@@ -1001,6 +1084,7 @@ export type ServiceUncheckedUpdateWithoutMediaInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1016,6 +1100,108 @@ export type ServiceUncheckedUpdateWithoutMediaInput = {
   pickupZones?: Prisma.PickupZoneUncheckedUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUncheckedUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceCreateWithoutOperatorInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type: $Enums.ServiceType
+  status?: $Enums.ServiceStatus
+  pricingType?: $Enums.PricingModelType
+  providerName?: string | null
+  providerId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
+  archivedAt?: Date | string | null
+  createdById?: string | null
+  updatedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingCreateNestedManyWithoutServiceInput
+  media?: Prisma.MediaCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ServiceAvailabilityCreateNestedManyWithoutServiceInput
+  pricing?: Prisma.ServicePricingCreateNestedManyWithoutServiceInput
+  packages?: Prisma.ServicePackageCreateNestedManyWithoutServiceInput
+  timeSlots?: Prisma.ServiceTimeSlotCreateNestedManyWithoutServiceInput
+  pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
+  revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
+  pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceUncheckedCreateWithoutOperatorInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type: $Enums.ServiceType
+  status?: $Enums.ServiceStatus
+  pricingType?: $Enums.PricingModelType
+  providerName?: string | null
+  providerId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
+  archivedAt?: Date | string | null
+  createdById?: string | null
+  updatedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutServiceInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ServiceAvailabilityUncheckedCreateNestedManyWithoutServiceInput
+  pricing?: Prisma.ServicePricingUncheckedCreateNestedManyWithoutServiceInput
+  packages?: Prisma.ServicePackageUncheckedCreateNestedManyWithoutServiceInput
+  timeSlots?: Prisma.ServiceTimeSlotUncheckedCreateNestedManyWithoutServiceInput
+  pickupZones?: Prisma.PickupZoneUncheckedCreateNestedManyWithoutServiceInput
+  revisions?: Prisma.ServiceDraftRevisionUncheckedCreateNestedManyWithoutServiceInput
+  pickupAssignments?: Prisma.ServicePickupZoneAssignmentUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutOperatorInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutOperatorInput, Prisma.ServiceUncheckedCreateWithoutOperatorInput>
+}
+
+export type ServiceCreateManyOperatorInputEnvelope = {
+  data: Prisma.ServiceCreateManyOperatorInput | Prisma.ServiceCreateManyOperatorInput[]
+  skipDuplicates?: boolean
+}
+
+export type ServiceUpsertWithWhereUniqueWithoutOperatorInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutOperatorInput, Prisma.ServiceUncheckedUpdateWithoutOperatorInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutOperatorInput, Prisma.ServiceUncheckedCreateWithoutOperatorInput>
+}
+
+export type ServiceUpdateWithWhereUniqueWithoutOperatorInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutOperatorInput, Prisma.ServiceUncheckedUpdateWithoutOperatorInput>
+}
+
+export type ServiceUpdateManyWithWhereWithoutOperatorInput = {
+  where: Prisma.ServiceScalarWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateManyMutationInput, Prisma.ServiceUncheckedUpdateManyWithoutOperatorInput>
+}
+
+export type ServiceScalarWhereInput = {
+  AND?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+  OR?: Prisma.ServiceScalarWhereInput[]
+  NOT?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+  id?: Prisma.StringFilter<"Service"> | string
+  name?: Prisma.StringFilter<"Service"> | string
+  description?: Prisma.StringNullableFilter<"Service"> | string | null
+  type?: Prisma.EnumServiceTypeFilter<"Service"> | $Enums.ServiceType
+  status?: Prisma.EnumServiceStatusFilter<"Service"> | $Enums.ServiceStatus
+  pricingType?: Prisma.EnumPricingModelTypeFilter<"Service"> | $Enums.PricingModelType
+  providerName?: Prisma.StringNullableFilter<"Service"> | string | null
+  providerId?: Prisma.StringNullableFilter<"Service"> | string | null
+  operatorId?: Prisma.StringNullableFilter<"Service"> | string | null
+  metadata?: Prisma.JsonNullableFilter<"Service">
+  version?: Prisma.IntFilter<"Service"> | number
+  archivedAt?: Prisma.DateTimeNullableFilter<"Service"> | Date | string | null
+  createdById?: Prisma.StringNullableFilter<"Service"> | string | null
+  updatedById?: Prisma.StringNullableFilter<"Service"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
 }
 
 export type ServiceCreateWithoutAvailabilityInput = {
@@ -1042,6 +1228,7 @@ export type ServiceCreateWithoutAvailabilityInput = {
   pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
   revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutAvailabilityInput = {
@@ -1053,6 +1240,7 @@ export type ServiceUncheckedCreateWithoutAvailabilityInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -1110,6 +1298,7 @@ export type ServiceUpdateWithoutAvailabilityInput = {
   pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutAvailabilityInput = {
@@ -1121,6 +1310,7 @@ export type ServiceUncheckedUpdateWithoutAvailabilityInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1162,6 +1352,7 @@ export type ServiceCreateWithoutPricingInput = {
   pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
   revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutPricingInput = {
@@ -1173,6 +1364,7 @@ export type ServiceUncheckedCreateWithoutPricingInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -1230,6 +1422,7 @@ export type ServiceUpdateWithoutPricingInput = {
   pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutPricingInput = {
@@ -1241,6 +1434,7 @@ export type ServiceUncheckedUpdateWithoutPricingInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1282,6 +1476,7 @@ export type ServiceCreateWithoutPackagesInput = {
   pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
   revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutPackagesInput = {
@@ -1293,6 +1488,7 @@ export type ServiceUncheckedCreateWithoutPackagesInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -1350,6 +1546,7 @@ export type ServiceUpdateWithoutPackagesInput = {
   pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutPackagesInput = {
@@ -1361,6 +1558,7 @@ export type ServiceUncheckedUpdateWithoutPackagesInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1402,6 +1600,7 @@ export type ServiceCreateWithoutTimeSlotsInput = {
   pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
   revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutTimeSlotsInput = {
@@ -1413,6 +1612,7 @@ export type ServiceUncheckedCreateWithoutTimeSlotsInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -1470,6 +1670,7 @@ export type ServiceUpdateWithoutTimeSlotsInput = {
   pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutTimeSlotsInput = {
@@ -1481,6 +1682,7 @@ export type ServiceUncheckedUpdateWithoutTimeSlotsInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1522,6 +1724,7 @@ export type ServiceCreateWithoutPickupZonesInput = {
   timeSlots?: Prisma.ServiceTimeSlotCreateNestedManyWithoutServiceInput
   revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutPickupZonesInput = {
@@ -1533,6 +1736,7 @@ export type ServiceUncheckedCreateWithoutPickupZonesInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -1590,6 +1794,7 @@ export type ServiceUpdateWithoutPickupZonesInput = {
   timeSlots?: Prisma.ServiceTimeSlotUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutPickupZonesInput = {
@@ -1601,6 +1806,7 @@ export type ServiceUncheckedUpdateWithoutPickupZonesInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1642,6 +1848,7 @@ export type ServiceCreateWithoutRevisionsInput = {
   timeSlots?: Prisma.ServiceTimeSlotCreateNestedManyWithoutServiceInput
   pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutRevisionsInput = {
@@ -1653,6 +1860,7 @@ export type ServiceUncheckedCreateWithoutRevisionsInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -1710,6 +1918,7 @@ export type ServiceUpdateWithoutRevisionsInput = {
   timeSlots?: Prisma.ServiceTimeSlotUpdateManyWithoutServiceNestedInput
   pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutRevisionsInput = {
@@ -1721,6 +1930,7 @@ export type ServiceUncheckedUpdateWithoutRevisionsInput = {
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1762,6 +1972,7 @@ export type ServiceCreateWithoutPickupAssignmentsInput = {
   timeSlots?: Prisma.ServiceTimeSlotCreateNestedManyWithoutServiceInput
   pickupZones?: Prisma.PickupZoneCreateNestedManyWithoutServiceInput
   revisions?: Prisma.ServiceDraftRevisionCreateNestedManyWithoutServiceInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutPickupAssignmentsInput = {
@@ -1773,6 +1984,7 @@ export type ServiceUncheckedCreateWithoutPickupAssignmentsInput = {
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
+  operatorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   version?: number
   archivedAt?: Date | string | null
@@ -1830,9 +2042,82 @@ export type ServiceUpdateWithoutPickupAssignmentsInput = {
   timeSlots?: Prisma.ServiceTimeSlotUpdateManyWithoutServiceNestedInput
   pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutPickupAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
+  status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
+  providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutServiceNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ServiceAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
+  pricing?: Prisma.ServicePricingUncheckedUpdateManyWithoutServiceNestedInput
+  packages?: Prisma.ServicePackageUncheckedUpdateManyWithoutServiceNestedInput
+  timeSlots?: Prisma.ServiceTimeSlotUncheckedUpdateManyWithoutServiceNestedInput
+  pickupZones?: Prisma.PickupZoneUncheckedUpdateManyWithoutServiceNestedInput
+  revisions?: Prisma.ServiceDraftRevisionUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceCreateManyOperatorInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type: $Enums.ServiceType
+  status?: $Enums.ServiceStatus
+  pricingType?: $Enums.PricingModelType
+  providerName?: string | null
+  providerId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
+  archivedAt?: Date | string | null
+  createdById?: string | null
+  updatedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ServiceUpdateWithoutOperatorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
+  status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
+  providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUpdateManyWithoutServiceNestedInput
+  media?: Prisma.MediaUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ServiceAvailabilityUpdateManyWithoutServiceNestedInput
+  pricing?: Prisma.ServicePricingUpdateManyWithoutServiceNestedInput
+  packages?: Prisma.ServicePackageUpdateManyWithoutServiceNestedInput
+  timeSlots?: Prisma.ServiceTimeSlotUpdateManyWithoutServiceNestedInput
+  pickupZones?: Prisma.PickupZoneUpdateManyWithoutServiceNestedInput
+  revisions?: Prisma.ServiceDraftRevisionUpdateManyWithoutServiceNestedInput
+  pickupAssignments?: Prisma.ServicePickupZoneAssignmentUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutOperatorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1856,6 +2141,25 @@ export type ServiceUncheckedUpdateWithoutPickupAssignmentsInput = {
   timeSlots?: Prisma.ServiceTimeSlotUncheckedUpdateManyWithoutServiceNestedInput
   pickupZones?: Prisma.PickupZoneUncheckedUpdateManyWithoutServiceNestedInput
   revisions?: Prisma.ServiceDraftRevisionUncheckedUpdateManyWithoutServiceNestedInput
+  pickupAssignments?: Prisma.ServicePickupZoneAssignmentUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateManyWithoutOperatorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
+  status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
+  providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -1970,6 +2274,7 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   pricingType?: boolean
   providerName?: boolean
   providerId?: boolean
+  operatorId?: boolean
   metadata?: boolean
   version?: boolean
   archivedAt?: boolean
@@ -1986,6 +2291,7 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   pickupZones?: boolean | Prisma.Service$pickupZonesArgs<ExtArgs>
   revisions?: boolean | Prisma.Service$revisionsArgs<ExtArgs>
   pickupAssignments?: boolean | Prisma.Service$pickupAssignmentsArgs<ExtArgs>
+  operator?: boolean | Prisma.Service$operatorArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
@@ -1998,6 +2304,7 @@ export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   pricingType?: boolean
   providerName?: boolean
   providerId?: boolean
+  operatorId?: boolean
   metadata?: boolean
   version?: boolean
   archivedAt?: boolean
@@ -2005,6 +2312,7 @@ export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  operator?: boolean | Prisma.Service$operatorArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2016,6 +2324,7 @@ export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   pricingType?: boolean
   providerName?: boolean
   providerId?: boolean
+  operatorId?: boolean
   metadata?: boolean
   version?: boolean
   archivedAt?: boolean
@@ -2023,6 +2332,7 @@ export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  operator?: boolean | Prisma.Service$operatorArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectScalar = {
@@ -2034,6 +2344,7 @@ export type ServiceSelectScalar = {
   pricingType?: boolean
   providerName?: boolean
   providerId?: boolean
+  operatorId?: boolean
   metadata?: boolean
   version?: boolean
   archivedAt?: boolean
@@ -2043,7 +2354,7 @@ export type ServiceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "type" | "status" | "pricingType" | "providerName" | "providerId" | "metadata" | "version" | "archivedAt" | "createdById" | "updatedById" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "type" | "status" | "pricingType" | "providerName" | "providerId" | "operatorId" | "metadata" | "version" | "archivedAt" | "createdById" | "updatedById" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bookings?: boolean | Prisma.Service$bookingsArgs<ExtArgs>
   media?: boolean | Prisma.Service$mediaArgs<ExtArgs>
@@ -2054,10 +2365,15 @@ export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   pickupZones?: boolean | Prisma.Service$pickupZonesArgs<ExtArgs>
   revisions?: boolean | Prisma.Service$revisionsArgs<ExtArgs>
   pickupAssignments?: boolean | Prisma.Service$pickupAssignmentsArgs<ExtArgs>
+  operator?: boolean | Prisma.Service$operatorArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ServiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ServiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ServiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  operator?: boolean | Prisma.Service$operatorArgs<ExtArgs>
+}
+export type ServiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  operator?: boolean | Prisma.Service$operatorArgs<ExtArgs>
+}
 
 export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Service"
@@ -2071,6 +2387,7 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     pickupZones: Prisma.$PickupZonePayload<ExtArgs>[]
     revisions: Prisma.$ServiceDraftRevisionPayload<ExtArgs>[]
     pickupAssignments: Prisma.$ServicePickupZoneAssignmentPayload<ExtArgs>[]
+    operator: Prisma.$OperatorPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2081,6 +2398,7 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     pricingType: $Enums.PricingModelType
     providerName: string | null
     providerId: string | null
+    operatorId: string | null
     metadata: runtime.JsonValue | null
     version: number
     archivedAt: Date | null
@@ -2491,6 +2809,7 @@ export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.
   pickupZones<T extends Prisma.Service$pickupZonesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$pickupZonesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PickupZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revisions<T extends Prisma.Service$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceDraftRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pickupAssignments<T extends Prisma.Service$pickupAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$pickupAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServicePickupZoneAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  operator<T extends Prisma.Service$operatorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$operatorArgs<ExtArgs>>): Prisma.Prisma__OperatorClient<runtime.Types.Result.GetResult<Prisma.$OperatorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2528,6 +2847,7 @@ export interface ServiceFieldRefs {
   readonly pricingType: Prisma.FieldRef<"Service", 'PricingModelType'>
   readonly providerName: Prisma.FieldRef<"Service", 'String'>
   readonly providerId: Prisma.FieldRef<"Service", 'String'>
+  readonly operatorId: Prisma.FieldRef<"Service", 'String'>
   readonly metadata: Prisma.FieldRef<"Service", 'Json'>
   readonly version: Prisma.FieldRef<"Service", 'Int'>
   readonly archivedAt: Prisma.FieldRef<"Service", 'DateTime'>
@@ -2789,6 +3109,10 @@ export type ServiceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.ServiceCreateManyInput | Prisma.ServiceCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -2859,6 +3183,10 @@ export type ServiceUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Services to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -3141,6 +3469,25 @@ export type Service$pickupAssignmentsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.ServicePickupZoneAssignmentScalarFieldEnum | Prisma.ServicePickupZoneAssignmentScalarFieldEnum[]
+}
+
+/**
+ * Service.operator
+ */
+export type Service$operatorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Operator
+   */
+  select?: Prisma.OperatorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Operator
+   */
+  omit?: Prisma.OperatorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperatorInclude<ExtArgs> | null
+  where?: Prisma.OperatorWhereInput
 }
 
 /**
