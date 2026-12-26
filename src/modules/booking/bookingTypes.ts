@@ -167,6 +167,7 @@ export type BookingSourceValue = "AGENT" | "ADMIN" | "CUSTOMER" | "DIRECT";
 
 export interface BookingResponse {
   id: string;
+  bookingNumber?: string | null;
   customerId: string;
   agentId: string | null;
   createdById?: string | null;

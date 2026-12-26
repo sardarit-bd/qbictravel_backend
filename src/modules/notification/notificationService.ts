@@ -17,8 +17,14 @@ import type {
   PersistentNotificationType,
   UpdateNotificationSettingsInput,
 } from "./notificationTypes.js";
+import {
+  extractBookingConfirmationData,
+  renderBookingConfirmationEmail,
+} from "./bookingConfirmationEmailTemplate.js";
 import { getOrCreatePaymentReceipt } from "../invoice/invoiceService.js";
 import { dashboardEventHub } from "../event/eventHub.js";
+
+const inFlightConfirmationEmails = new Set<string>();
 
 const humanize = (value: string): string => value.replace(/_/g, " ").toLowerCase();
 
@@ -91,7 +97,7 @@ export const notifyBookingEvent = async (
 
     const adminIds = await notificationRepository.findActiveAdminUserIds();
     const serviceName = booking.service.name;
-    const ref = booking.id.slice(0, 8).toUpperCase();
+    const ref = booking.bookingNumber || booking.id.slice(0, 8).toUpperCase();
 
     // 1. Resolve Admin Notifications
     for (const adminId of adminIds) {
@@ -236,7 +242,7 @@ export const notifyPaymentEvent = async (
     const booking = await notificationRepository.findBookingRecipients(bookingId);
     if (!booking) return;
 
-    const ref = booking.id.slice(0, 8).toUpperCase();
+    const ref = booking.bookingNumber || booking.id.slice(0, 8).toUpperCase();
     const adminIds = await notificationRepository.findActiveAdminUserIds();
 
     // 1. Notify Admins
@@ -309,7 +315,7 @@ export const notifyStaffAssignment = async (
     const booking = await notificationRepository.findBookingRecipients(bookingId);
     if (!booking) return;
 
-    const ref = booking.id.slice(0, 8).toUpperCase();
+    const ref = booking.bookingNumber || booking.id.slice(0, 8).toUpperCase();
     const serviceName = booking.service.name;
 
     await dispatchNotification({
@@ -394,6 +400,7 @@ const notifyBookingParties = async (
         let textBody = compose({
           recipientName: recipient.name,
           serviceName: booking.service.name,
+          bookingNumber: booking.bookingNumber ?? null,
           status: booking.status,
           paymentStatus: booking.paymentStatus,
           fulfillmentStatus: booking.fulfillmentStatus,
@@ -483,16 +490,155 @@ const notifyBookingParties = async (
 export const notifyBookingCreated = async (bookingId: string): Promise<void> => {
   // 1. Dispatch in-app persistent notifications
   await notifyBookingEvent(bookingId, "booking.created");
-  // 2. Dispatch email notifications
-  await notifyBookingParties(bookingId, "BOOKING_CONFIRMATION", "Your booking has been received", (c) => {
-    const state =
-      c.status === "AWAITING_APPROVAL"
-        ? "is awaiting price approval"
-        : c.status === "CONFIRMED"
-          ? "is confirmed"
-          : "has been received";
-    return `Hello ${c.recipientName},\n\nYour booking for ${c.serviceName} ${state}.`;
-  });
+
+  // 2. Dispatch rich customer booking confirmation email (with duplicate-send protection)
+  try {
+    const setting = await notificationRepository.findSetting("BOOKING_CONFIRMATION");
+    if (setting && !setting.enabled) {
+      return;
+    }
+
+    const bookingRecipients = await notificationRepository.findBookingRecipients(bookingId);
+    if (!bookingRecipients) {
+      return;
+    }
+
+    // Fetch full backend-verified booking details (falls back to bookingRecipients in isolated unit tests)
+    let fullBooking: any = null;
+    try {
+      fullBooking = await notificationRepository.findBookingForConfirmationEmail(bookingId);
+    } catch {
+      fullBooking = null;
+    }
+    const bookingDataSource = fullBooking || bookingRecipients;
+
+    interface Recipient {
+      userId?: string;
+      name: string;
+      email: string;
+      phone?: string | null;
+    }
+    const recipients: Recipient[] = [];
+
+    if (bookingRecipients.isGuest && bookingRecipients.guestSnapshot) {
+      recipients.push({
+        name: bookingRecipients.guestSnapshot.guestName,
+        email: bookingRecipients.guestSnapshot.guestEmail,
+        phone: bookingRecipients.guestSnapshot.guestPhone,
+      });
+    } else if (bookingRecipients.customer && bookingRecipients.customer.status === "active") {
+      recipients.push({
+        userId: bookingRecipients.customer.id,
+        name: bookingRecipients.customer.name,
+        email: bookingRecipients.customer.email,
+        phone: (bookingRecipients.customer as any).phone ?? null,
+      });
+    }
+
+    if (bookingRecipients.agent && bookingRecipients.agent.status === "active") {
+      recipients.push({
+        userId: bookingRecipients.agent.id,
+        name: bookingRecipients.agent.name,
+        email: bookingRecipients.agent.email,
+      });
+    }
+
+    // Optional manual payment instructions HTML (for CREDIT_CARD_LINK, WISE, REVOLUT, CRYPTO)
+    let paymentInstructionsHtml: string | null = null;
+    try {
+      const latestMethod = bookingDataSource?.payments?.[0]?.method;
+      if (
+        latestMethod &&
+        ["CREDIT_CARD_LINK", "WISE", "REVOLUT", "CRYPTO"].includes(latestMethod) &&
+        bookingDataSource.paymentStatus !== "PAID"
+      ) {
+        paymentInstructionsHtml = await buildPaymentInstructionsHtml({
+          bookingReference: bookingDataSource.bookingNumber || bookingId.slice(0, 8).toUpperCase(),
+          paymentMethod: latestMethod,
+          totalAmount: Number(bookingDataSource.finalPrice ?? 0),
+          currency: bookingDataSource.currency || "THB",
+          depositAmount: bookingDataSource.depositRequiredAmount
+            ? Number(bookingDataSource.depositRequiredAmount)
+            : null,
+          paymentLinkUrl: bookingDataSource.paymentLinks?.[0]?.externalUrl || null,
+        });
+      }
+    } catch {
+      paymentInstructionsHtml = null;
+    }
+
+    for (const recipient of recipients) {
+      const dedupeKey = `email_booking_confirm_${bookingId}_${recipient.email.toLowerCase()}`;
+      if (inFlightConfirmationEmails.has(dedupeKey)) {
+        logger.info({ bookingId, to: recipient.email }, "Skipping duplicate in-flight booking confirmation email");
+        continue;
+      }
+
+      inFlightConfirmationEmails.add(dedupeKey);
+      try {
+        if (recipient.userId) {
+          const userPref = await notificationRepository.getPreferences(recipient.userId);
+          if (userPref && userPref.bookingEmail === false) {
+            continue;
+          }
+        }
+
+        // Check persistent idempotency guard to prevent duplicate confirmation emails
+        let alreadySent = false;
+        try {
+          alreadySent = Boolean(await notificationRepository.hasConfirmationEmailBeenSent(dedupeKey));
+        } catch {
+          alreadySent = false;
+        }
+        if (alreadySent) {
+          logger.info({ bookingId, to: recipient.email }, "Skipping already-sent booking confirmation email");
+          continue;
+        }
+
+        const emailData = extractBookingConfirmationData(bookingDataSource, recipient, {
+          paymentInstructionsHtml,
+        });
+        const rendered = renderBookingConfirmationEmail(emailData);
+
+        await sendEmail({
+          to: recipient.email,
+          subject: rendered.subject,
+          text: rendered.text,
+          html: rendered.html,
+        });
+
+        // Record successful delivery for duplicate prevention
+        const auditUserId = recipient.userId || bookingDataSource.customerId || bookingRecipients.customerId;
+        if (auditUserId) {
+          try {
+            await notificationRepository.recordConfirmationEmailSent({
+              idempotencyKey: dedupeKey,
+              recipientUserId: auditUserId,
+              bookingId,
+              recipientEmail: recipient.email,
+            });
+          } catch (recordErr) {
+            logger.warn(
+              { err: recordErr, bookingId, to: recipient.email },
+              "Booking confirmation email sent, but failed to persist idempotency record",
+            );
+          }
+        }
+      } catch (error) {
+        logger.error(
+          { err: error, bookingId, event: "BOOKING_CONFIRMATION", to: recipient.email },
+          "Failed to send booking confirmation email",
+        );
+      } finally {
+        inFlightConfirmationEmails.delete(dedupeKey);
+      }
+    }
+  } catch (error) {
+    logger.error(
+      { err: error, bookingId, event: "BOOKING_CONFIRMATION" },
+      "Failed to process booking confirmation email",
+    );
+  }
 };
 
 export const notifyBookingStatusChanged = async (bookingId: string): Promise<void> => {
@@ -574,7 +720,7 @@ export const notifyBookingAmended = async (
     const booking = await notificationRepository.findBookingRecipients(bookingId);
     if (!booking) return;
 
-    const ref = booking.id.slice(0, 8).toUpperCase();
+    const ref = booking.bookingNumber || booking.id.slice(0, 8).toUpperCase();
     const serviceName = booking.service.name;
     const actorRoleLabel = actor.role === "admin" ? "Admin" : "Staff";
 
@@ -667,7 +813,7 @@ export const notifyGuestBookingAccess = async (
     (c) =>
       `Hello ${c.recipientName},\n\n` +
       `Thank you for booking your Phuket experience with us!\n\n` +
-      `Booking Reference: ${bookingId.substring(0, 8).toUpperCase()}\n` +
+      `Booking Reference: ${c.bookingNumber || bookingId.substring(0, 8).toUpperCase()}\n` +
       `Experience: ${c.serviceName}\n\n` +
       `You can view your full itinerary and manage your booking anytime without an account using your secure access link:\n` +
       `${guestAccessUrl}\n\n` +

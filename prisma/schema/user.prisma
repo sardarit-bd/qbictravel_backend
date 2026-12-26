@@ -49,6 +49,8 @@ model User {
   affiliateAuditEvents        AffiliateAuditEvent[]     @relation("AffiliateAuditActor")
   updatedAffiliateSettings    AffiliateSettings[]       @relation("AffiliateSettingsEditor")
   createdAffiliateCommissions AffiliateCommission[]     @relation("AffiliateCommissionCreator")
+  recordedOperatorPayments    OperatorPayment[]         @relation("OperatorPaymentPaidBy")
+  voidedOperatorPayments      OperatorPayment[]         @relation("OperatorPaymentVoidedBy")
 
   @@index([deletedAt])
 }

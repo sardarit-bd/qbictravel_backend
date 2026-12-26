@@ -78,3 +78,27 @@ export const updateSmtpSettingsSchema = yup.object({
 export const sendTestEmailSchema = yup.object({
   recipientEmail: yup.string().trim().email("A valid recipient email is required").required("Recipient email is required"),
 });
+
+export const updateWhatsAppSettingsSchema = yup.object({
+  countryCode: yup
+    .string()
+    .trim()
+    .matches(/^(\+?\d{1,4})?$/, "Country code must be 1 to 4 digits (e.g. 66 or +66)")
+    .optional(),
+  phoneNumber: yup
+    .string()
+    .trim()
+    .matches(/^[\d\s\-()]*$/, "Phone number can only contain digits, spaces, hyphens, or parentheses")
+    .max(25, "Phone number is too long")
+    .optional(),
+  floatingButtonEnabled: yup.boolean().optional(),
+  tourEnquiryEnabled: yup.boolean().optional(),
+  bookingConfirmationEnabled: yup.boolean().optional(),
+  defaultWelcomeMessage: yup.string().trim().max(1000, "Welcome message must be at most 1000 characters").optional(),
+  tourEnquiryTemplate: yup.string().trim().max(1000, "Tour enquiry template must be at most 1000 characters").optional(),
+  bookingConfirmationTemplate: yup
+    .string()
+    .trim()
+    .max(1000, "Booking confirmation template must be at most 1000 characters")
+    .optional(),
+});

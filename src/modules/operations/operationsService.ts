@@ -361,8 +361,8 @@ export const getOperationsSchedule = async (
 
     const item: OperationsScheduleItem = {
       id: b.id,
-      reference: `#${b.id.slice(0, 8)}`,
-      bookingRef: `#${b.id.slice(0, 8)}`,
+      reference: (b as { bookingNumber?: string | null }).bookingNumber || `#${b.id.slice(0, 8)}`,
+      bookingRef: (b as { bookingNumber?: string | null }).bookingNumber || `#${b.id.slice(0, 8)}`,
       serviceId: b.service.id,
       serviceName: b.service.name,
       serviceTitle,
@@ -597,7 +597,7 @@ export const exportDailyManifestPdf = async (
 
       return {
         index: idx + 1,
-        bookingRef: b.bookingRef || b.reference || `#${b.id.slice(0, 8)}`,
+        bookingRef: (b as { bookingNumber?: string | null }).bookingNumber || b.bookingRef || b.reference || `#${b.id.slice(0, 8)}`,
         guestName: b.customerName || "Customer",
         phone: b.customerPhone || "Not provided",
         email: b.customerEmail || "Not provided",

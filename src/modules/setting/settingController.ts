@@ -201,3 +201,43 @@ export const getPublicCheckoutPaymentMethods = async (
     next(error);
   }
 };
+
+export const getPublicWhatsAppSettings = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const config = await service.getPublicWhatsAppSettings();
+    sendResponse(res, 200, true, "Public WhatsApp settings retrieved successfully", config);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getWhatsAppSettings = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const config = await service.getWhatsAppSettings();
+    sendResponse(res, 200, true, "WhatsApp settings retrieved successfully", config);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateWhatsAppSettings = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const actor = getActorContext(req);
+    const updated = await service.updateWhatsAppSettings(req.body, actor);
+    sendResponse(res, 200, true, "WhatsApp settings updated successfully", updated);
+  } catch (error) {
+    next(error);
+  }
+};

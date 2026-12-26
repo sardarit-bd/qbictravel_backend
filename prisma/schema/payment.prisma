@@ -185,3 +185,51 @@ enum RefundStatus {
   FAILED
   CANCELLED
 }
+
+enum OperatorPaymentRecordStatus {
+  COMPLETED
+  VOIDED
+}
+
+model OperatorPayment {
+  id          String                      @id @default(uuid())
+  operatorId  String
+  amount      Decimal                     @db.Decimal(10, 2)
+  currency    String                      @default("THB")
+  method      String
+  reference   String?
+  paymentDate DateTime
+  status      OperatorPaymentRecordStatus @default(COMPLETED)
+  notes       String?                     @db.Text
+  paidById    String
+  voidedById  String?
+  voidReason  String?                     @db.Text
+  voidedAt    DateTime?
+  createdAt   DateTime                    @default(now())
+  updatedAt   DateTime                    @updatedAt
+
+  operator    Operator                    @relation(fields: [operatorId], references: [id], onDelete: Restrict)
+  paidBy      User                        @relation("OperatorPaymentPaidBy", fields: [paidById], references: [id], onDelete: Restrict)
+  voidedBy    User?                       @relation("OperatorPaymentVoidedBy", fields: [voidedById], references: [id], onDelete: SetNull)
+  allocations OperatorPaymentAllocation[]
+
+  @@index([operatorId])
+  @@index([paymentDate])
+  @@index([status])
+  @@index([paidById])
+}
+
+model OperatorPaymentAllocation {
+  id                String          @id @default(uuid())
+  operatorPaymentId String
+  bookingId         String
+  amount            Decimal         @db.Decimal(10, 2)
+  createdAt         DateTime        @default(now())
+
+  operatorPayment OperatorPayment @relation(fields: [operatorPaymentId], references: [id], onDelete: Restrict)
+  booking         Booking         @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+
+  @@unique([operatorPaymentId, bookingId])
+  @@index([bookingId])
+  @@index([operatorPaymentId])
+}

@@ -150,7 +150,8 @@ export const generateInvoicePdf = async (
     title,
     documentNumber: invoice.invoiceNumber,
     issueDate: invoice.issuedAt.toISOString().split("T")[0],
-    bookingReference: invoice.bookingId.substring(0, 8).toUpperCase(),
+    bookingReference:
+      (invoice as any).booking?.bookingNumber || invoice.bookingId.substring(0, 8).toUpperCase(),
     serviceName: invoice.booking.service.name,
     travelDate: invoice.booking.availability?.date
       ? new Date(invoice.booking.availability.date).toISOString().split("T")[0]

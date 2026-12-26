@@ -143,6 +143,15 @@ export const PaymentStatus = {
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 
+export const OperatorPaymentStatus = {
+  UNPAID: 'UNPAID',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID'
+} as const
+
+export type OperatorPaymentStatus = (typeof OperatorPaymentStatus)[keyof typeof OperatorPaymentStatus]
+
+
 export const FulfillmentStatus = {
   NOT_STARTED: 'NOT_STARTED',
   IN_PROGRESS: 'IN_PROGRESS',
@@ -296,6 +305,14 @@ export const RefundStatus = {
 } as const
 
 export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]
+
+
+export const OperatorPaymentRecordStatus = {
+  COMPLETED: 'COMPLETED',
+  VOIDED: 'VOIDED'
+} as const
+
+export type OperatorPaymentRecordStatus = (typeof OperatorPaymentRecordStatus)[keyof typeof OperatorPaymentRecordStatus]
 
 
 export const DraftRevisionStatus = {

@@ -8,6 +8,7 @@ const CLOSED_BOOKING_STATUSES: ("COMPLETED" | "CANCELLED" | "FAILED")[] = ["COMP
 
 export const staffOperationalSelect = {
   id: true,
+  bookingNumber: true,
   status: true,
   fulfillmentStatus: true,
   paymentStatus: true,
@@ -80,6 +81,7 @@ export const staffOperationalSelect = {
 
 export const adminOperationalSelect = {
   ...staffOperationalSelect,
+  operatorId: true,
   currency: true,
   basePrice: true,
   proposedPrice: true,
@@ -318,6 +320,7 @@ export const queryScheduleBookings = async (params: {
     const term = params.search.trim();
     andConditions.push({
       OR: [
+        { bookingNumber: { contains: term, mode: "insensitive" } },
         { id: { contains: term, mode: "insensitive" } },
         { service: { name: { contains: term, mode: "insensitive" } } },
         { customer: { name: { contains: term, mode: "insensitive" } } },

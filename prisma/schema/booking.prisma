@@ -13,11 +13,13 @@ model PricingRule {
 
 model Booking {
   id                   String                       @id @default(uuid())
+  bookingNumber        String?                      @unique
   customerId           String
   agentId              String?
   createdById          String?
   source               BookingSource                @default(DIRECT)
   serviceId            String
+  operatorId           String?
   availabilityId       String?
   packageId            String?
   packageQuantity      Int                          @default(1)
@@ -39,6 +41,8 @@ model Booking {
   createdAt            DateTime                     @default(now())
   updatedAt            DateTime                     @updatedAt
   paymentStatus        PaymentStatus                @default(UNPAID)
+  /// Derived status synchronized transactionally from OperatorPaymentAllocation records in Phase 2 (never mutated independently).
+  operatorPaymentStatus OperatorPaymentStatus       @default(UNPAID)
   fulfillmentStatus    FulfillmentStatus            @default(NOT_STARTED)
   notes                String?
   internalNotes        String?
@@ -54,9 +58,11 @@ model Booking {
   pickupZone           PickupZone?                  @relation(fields: [pickupZoneId], references: [id], onDelete: SetNull)
   customer             User                         @relation("CustomerBookings", fields: [customerId], references: [id])
   service              Service                      @relation(fields: [serviceId], references: [id])
+  operator             Operator?                    @relation(fields: [operatorId], references: [id], onDelete: SetNull)
   history              BookingHistory[]
   commission           Commission?
   payments             Payment[]
+  operatorPaymentAllocations OperatorPaymentAllocation[]
   paymentLinks         PaymentLink[]
   priceApproval        PriceApproval?
   discountRequests     StaffDiscountRequest[]
@@ -76,6 +82,9 @@ model Booking {
   @@index([packageId])
   @@index([timeSlotId])
   @@index([pickupZoneId])
+  @@index([operatorId])
+  @@index([operatorPaymentStatus])
+  @@index([bookingNumber])
 }
 
 model PriceApproval {
@@ -219,6 +228,12 @@ enum PricingRuleType {
 }
 
 enum PaymentStatus {
+  UNPAID
+  PARTIALLY_PAID
+  PAID
+}
+
+enum OperatorPaymentStatus {
   UNPAID
   PARTIALLY_PAID
   PAID
