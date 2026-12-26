@@ -30,6 +30,8 @@ import invoiceRoutes from "./modules/invoice/invoiceRoutes.js";
 import discountRoutes from "./modules/discount/discountRoutes.js";
 import eventRoutes from "./modules/event/eventRoutes.js";
 import contactRoutes from "./modules/contact/contactRoutes.js";
+import faqRoutes from "./modules/faq/faqRoutes.js";
+import blogRoutes from "./modules/blog/blogRoutes.js";
 import {
   publicAffiliateRouter,
   affiliatePortalRouter,
@@ -151,6 +153,7 @@ app.post(
 // 3d. Scoped 1MB JSON body parser for Admin Service & Product Builder draft revision routes
 // (rich-text HTML, 14+ pickup assignments, gallery URLs & alt text easily exceed the global 10kb limit)
 app.use("/api/v1/admin/services", express.json({ limit: "1mb" }));
+app.use("/api/v1/admin/blog", express.json({ limit: "1mb" }));
 
 app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());
@@ -198,6 +201,8 @@ app.use("/api/v1/affiliates", publicAffiliateRouter);
 app.use("/api/v1/affiliate", affiliatePortalRouter);
 app.use("/api/v1/admin/affiliates", adminAffiliateRouter);
 app.use("/api/v1/contact", contactRoutes);
+app.use("/api/v1", faqRoutes);
+app.use("/api/v1", blogRoutes);
 app.use("/api/contact", contactRoutes);
 app.use(errorHandler);
 

@@ -66,6 +66,14 @@ export const AffiliateAuditEntityType = {
 export type AffiliateAuditEntityType = (typeof AffiliateAuditEntityType)[keyof typeof AffiliateAuditEntityType]
 
 
+export const BlogPostStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED'
+} as const
+
+export type BlogPostStatus = (typeof BlogPostStatus)[keyof typeof BlogPostStatus]
+
+
 export const DiscountType = {
   PERCENTAGE: 'PERCENTAGE',
   FIXED_AMOUNT: 'FIXED_AMOUNT'
