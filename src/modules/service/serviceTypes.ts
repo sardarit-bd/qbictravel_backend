@@ -28,6 +28,7 @@ export interface ServiceRecord {
   description: string | null;
   type: ServiceType;
   status: ServiceStatus;
+  isFeatured?: boolean;
   pricingType?: PricingModelType;
   providerName: string | null;
   providerId: string | null;
@@ -358,6 +359,7 @@ export interface GetServicesQuery {
   limit?: number;
   type?: ServiceType;
   status?: ServiceStatus;
+  isFeatured?: boolean;
   search?: string;
   q?: string;
   category?: string;
@@ -388,4 +390,8 @@ export interface BulkUpdateServiceStatusResult {
   updatedIds: string[];
   notFoundIds: string[];
   status: ServiceStatus;
+}
+
+export interface UpdateServiceFeaturedInput {
+  isFeatured: boolean;
 }

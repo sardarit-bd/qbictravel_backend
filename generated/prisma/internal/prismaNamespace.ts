@@ -5238,6 +5238,7 @@ export const ServiceScalarFieldEnum = {
   description: 'description',
   type: 'type',
   status: 'status',
+  isFeatured: 'isFeatured',
   pricingType: 'pricingType',
   providerName: 'providerName',
   providerId: 'providerId',

@@ -27,6 +27,12 @@ export const getServices = async (req: Request, res: Response, next: NextFunctio
       page: req.query.page ? Number(req.query.page) : undefined,
       limit: req.query.limit ? Number(req.query.limit) : undefined,
       type: req.query.type as any,
+      isFeatured:
+        req.query.isFeatured === "true"
+          ? true
+          : req.query.isFeatured === "false"
+          ? false
+          : undefined,
       search: (req.query.search || req.query.q) as string | undefined,
       categories: categories as any,
       destinations: destinations as any,
@@ -80,6 +86,14 @@ export const getAdminServices = async (req: Request, res: Response, next: NextFu
       limit: rawQuery.limit !== undefined ? Number(rawQuery.limit) : undefined,
       type: rawQuery.type as any,
       status: rawQuery.status as any,
+      isFeatured:
+        typeof rawQuery.isFeatured === "boolean"
+          ? rawQuery.isFeatured
+          : rawQuery.isFeatured === "true"
+          ? true
+          : rawQuery.isFeatured === "false"
+          ? false
+          : undefined,
       search: (rawQuery.search || rawQuery.q) as string | undefined,
       q: rawQuery.q as string | undefined,
       sortBy: rawQuery.sortBy as any,
@@ -139,6 +153,24 @@ export const updateServiceStatus = async (req: Request, res: Response, next: Nex
     const data: UpdateServiceStatusInput = req.body;
     const service = await serviceService.changeServiceStatus(serviceId, data);
     sendResponse(res, 200, true, "Service status updated successfully", service);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateServiceFeatured = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const serviceId = req.params.serviceId as string;
+    const { isFeatured } = req.body as { isFeatured: boolean };
+    const actorId = (req as any).user?.id as string | undefined;
+    const service = await serviceService.setServiceFeatured(serviceId, isFeatured, actorId);
+    sendResponse(
+      res,
+      200,
+      true,
+      isFeatured ? "Service marked as featured" : "Service removed from featured",
+      service
+    );
   } catch (error) {
     next(error);
   }

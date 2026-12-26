@@ -21,6 +21,7 @@ model Service {
   description       String?
   type              ServiceType
   status            ServiceStatus                 @default(DRAFT)
+  isFeatured        Boolean                       @default(false)
   pricingType       PricingModelType              @default(PER_PERSON)
   providerName      String?
   providerId        String?
@@ -44,6 +45,7 @@ model Service {
   operator          Operator?                     @relation(fields: [operatorId], references: [id], onDelete: SetNull)
 
   @@index([status])
+  @@index([isFeatured])
   @@index([type])
   @@index([pricingType])
   @@index([operatorId])

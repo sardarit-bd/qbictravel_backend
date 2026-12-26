@@ -151,6 +151,9 @@ export const findPublishedServices = async (
 
   // Cloned where clause for active filters
   const where: any = { ...basePublishedWhere };
+  if (query.isFeatured !== undefined) {
+    where.isFeatured = query.isFeatured;
+  }
 
   // Search: match on name, description, or metadata (destination, tourType, providerName)
   if (query.search && query.search.trim()) {
@@ -327,6 +330,7 @@ export const findPublishedServices = async (
       description: item.description,
       type: item.type,
       status: item.status,
+      isFeatured: Boolean(item.isFeatured),
       pricingType: item.pricingType,
       providerName: item.providerName,
       providerId: item.providerId,
@@ -647,6 +651,9 @@ export const findAdminServices = async (
     if (query.status) {
       filterClauses.push(Prisma.sql`s.status = ${query.status}::"ServiceStatus"`);
     }
+    if (query.isFeatured !== undefined) {
+      filterClauses.push(Prisma.sql`s."isFeatured" = ${query.isFeatured}`);
+    }
 
     const wordMatchClauses = words.map((w) => {
       const pattern = `%${w}%`;
@@ -768,6 +775,7 @@ export const findAdminServices = async (
         description: item.description,
         type: item.type,
         status: item.status,
+        isFeatured: Boolean(item.isFeatured),
         providerName: item.providerName,
         providerId: item.providerId,
         metadata: item.metadata,
@@ -798,6 +806,9 @@ export const findAdminServices = async (
   }
   if (query.status) {
     where.status = query.status;
+  }
+  if (query.isFeatured !== undefined) {
+    where.isFeatured = query.isFeatured;
   }
 
   const sortBy = query.sortBy && query.sortBy !== "relevance" ? query.sortBy : "updatedAt";
@@ -845,6 +856,7 @@ export const findAdminServices = async (
     description: item.description,
     type: item.type,
     status: item.status,
+    isFeatured: Boolean(item.isFeatured),
     providerName: item.providerName,
     providerId: item.providerId,
     metadata: item.metadata,
@@ -1399,6 +1411,20 @@ export const updateServiceRecord = async (
 
 export const updateServiceStatusRecord = async (id: string, data: UpdateServiceStatusInput): Promise<ServiceRecord> => {
   return db.service.update({ where: { id }, data }) as Promise<ServiceRecord>;
+};
+
+export const updateServiceFeaturedRecord = async (
+  id: string,
+  isFeatured: boolean,
+  updatedById?: string
+): Promise<ServiceRecord> => {
+  return db.service.update({
+    where: { id },
+    data: {
+      isFeatured,
+      ...(updatedById ? { updatedById } : {}),
+    },
+  }) as Promise<ServiceRecord>;
 };
 
 export const upsertServiceAvailability = async (

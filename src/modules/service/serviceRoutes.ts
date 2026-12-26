@@ -13,6 +13,7 @@ import {
   createServiceSchema,
   updateServiceSchema,
   updateServiceStatusSchema,
+  updateServiceFeaturedSchema,
   availabilityUpdateSchema,
   pricingUpdateSchema,
   getAdminServicesQuerySchema,
@@ -67,6 +68,32 @@ router.get("/services", serviceController.getServices);
 // ==========================================
 // Public SEO Tour Destination Routes
 // ==========================================
+router.get("/homepage-categories", async (_req, res, next) => {
+  try {
+    const items = await tourCategoryService.listPublicHomepageCategories();
+    res.status(200).json({
+      success: true,
+      message: "Homepage categories retrieved successfully",
+      data: items,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get("/homepage-experience-section", async (_req, res, next) => {
+  try {
+    const data = await tourCategoryService.getPublicHomepageExperienceSection();
+    res.status(200).json({
+      success: true,
+      message: "Homepage experience section retrieved successfully",
+      data,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/tour-destinations", async (_req, res, next) => {
   try {
     const items = await tourDestinationService.listPublicTourDestinations();
@@ -281,6 +308,91 @@ router.patch(
       res.status(200).json({
         success: true,
         message: "Tour category updated successfully",
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.get(
+  "/admin/homepage-experience-section",
+  authMiddleware,
+  requirePermission("tours.view"),
+  async (_req, res, next) => {
+    try {
+      const section =
+        await tourCategoryService.getHomepageExperienceSectionContent();
+      res.status(200).json({
+        success: true,
+        message: "Homepage experience section content retrieved successfully",
+        data: section,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.patch(
+  "/admin/homepage-experience-section",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const section =
+        await tourCategoryService.updateHomepageExperienceSectionContent(
+          req.body || {},
+          req.user?.id
+        );
+      res.status(200).json({
+        success: true,
+        message: "Homepage experience section content updated successfully",
+        data: section,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.patch(
+  "/admin/tour-categories/homepage-order",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const { categoryIds } = req.body || {};
+      const updated = await tourCategoryService.reorderHomepageCategories(
+        categoryIds,
+        req.user?.id
+      );
+      res.status(200).json({
+        success: true,
+        message: "Homepage category order updated successfully",
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.patch(
+  "/admin/tour-categories/:categoryId/homepage",
+  authMiddleware,
+  requirePermission("tours.edit"),
+  async (req, res, next) => {
+    try {
+      const updated = await tourCategoryService.updateTourCategoryHomepage(
+        String(req.params.categoryId || ""),
+        req.body || {},
+        req.user?.id
+      );
+      res.status(200).json({
+        success: true,
+        message: "Homepage category updated successfully",
         data: updated,
       });
     } catch (error) {
@@ -697,6 +809,7 @@ router.patch("/admin/services/:serviceId", authMiddleware, requirePermission("to
  *         description: Service status updated successfully
  */
 router.patch("/admin/services/:serviceId/status", authMiddleware, requirePermission("tours.edit"), validate(updateServiceStatusSchema), serviceController.updateServiceStatus);
+router.patch("/admin/services/:serviceId/featured", authMiddleware, requirePermission("tours.edit"), validate(updateServiceFeaturedSchema), serviceController.updateServiceFeatured);
 
 /**
  * @openapi
