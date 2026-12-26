@@ -1,4 +1,34 @@
 import { db } from "../../config/database/index.js";
+import { isUuid, generateUniqueServiceSlug } from "./serviceSlug.js";
+
+function isMissingSlugColumnError(err: unknown): boolean {
+  const e = err as { code?: string; message?: string; meta?: { column?: string } };
+  if (e?.code === "P2022") {
+    const col = String(e?.meta?.column || e?.message || "").toLowerCase();
+    return col.includes("slug");
+  }
+  return false;
+}
+
+const SERVICE_BASE_SELECT_NO_SLUG = {
+  id: true,
+  name: true,
+  description: true,
+  type: true,
+  status: true,
+  isFeatured: true,
+  pricingType: true,
+  providerName: true,
+  providerId: true,
+  operatorId: true,
+  metadata: true,
+  version: true,
+  archivedAt: true,
+  createdById: true,
+  updatedById: true,
+  createdAt: true,
+  updatedAt: true,
+} as const;
 import {
   listTourCategories,
   toCategorySlug,
@@ -261,17 +291,33 @@ export const findPublishedServices = async (
     : Prisma.empty;
 
   const [rawItems, rawTotalFiltered, totalPublishedCount, facetProjectionRows, priceAggregate] = await Promise.all([
-    db.service.findMany({
-      where,
-      ...(needsInMemoryCategoryFilter ? {} : { skip, take: limit }),
-      orderBy,
-      include: {
-        pricing: { orderBy: { validFrom: "desc" } },
-        packages: { orderBy: { sortOrder: "asc" } },
-        pickupZones: { orderBy: { sortOrder: "asc" } },
-        pickupAssignments: { include: { pickupZone: true }, orderBy: { sortOrder: "asc" } },
-      },
-    }),
+    db.service
+      .findMany({
+        where,
+        ...(needsInMemoryCategoryFilter ? {} : { skip, take: limit }),
+        orderBy,
+        include: {
+          pricing: { orderBy: { validFrom: "desc" } },
+          packages: { orderBy: { sortOrder: "asc" } },
+          pickupZones: { orderBy: { sortOrder: "asc" } },
+          pickupAssignments: { include: { pickupZone: true }, orderBy: { sortOrder: "asc" } },
+        },
+      })
+      .catch(async (err) => {
+        if (!isMissingSlugColumnError(err)) throw err;
+        return db.service.findMany({
+          where,
+          ...(needsInMemoryCategoryFilter ? {} : { skip, take: limit }),
+          orderBy,
+          select: {
+            ...SERVICE_BASE_SELECT_NO_SLUG,
+            pricing: { orderBy: { validFrom: "desc" } },
+            packages: { orderBy: { sortOrder: "asc" } },
+            pickupZones: { orderBy: { sortOrder: "asc" } },
+            pickupAssignments: { include: { pickupZone: true }, orderBy: { sortOrder: "asc" } },
+          },
+        }) as Promise<any[]>;
+      }),
     db.service.count({ where }),
     db.service.count({ where: basePublishedWhere }),
     db.$queryRaw<PublicFacetProjectionRow[]>(Prisma.sql`
@@ -327,6 +373,7 @@ export const findPublishedServices = async (
     return {
       id: item.id,
       name: item.name,
+      slug: item.slug ?? null,
       description: item.description,
       type: item.type,
       status: item.status,
@@ -535,25 +582,51 @@ const resolveMergedPickupZones = (result: any, includeUnpublished: boolean) => {
   );
 };
 
-export const findServiceById = async (id: string, includeUnpublished = false): Promise<ServiceDetail | null> => {
-  const where: any = { id };
+export const findServiceById = async (idOrSlug: string, includeUnpublished = false): Promise<ServiceDetail | null> => {
+  const cleanParam = String(idOrSlug || "").trim();
+  if (!cleanParam) return null;
+
+  const where: any = isUuid(cleanParam)
+    ? { id: cleanParam }
+    : { slug: cleanParam.toLowerCase() };
   if (!includeUnpublished) {
     where.status = "PUBLISHED";
     where.archivedAt = null;
   }
 
-  const result = await db.service.findUnique({
-    where,
-    include: {
-      availability: { orderBy: { date: "asc" } },
-      pricing: { orderBy: { validFrom: "asc" } },
-      packages: { orderBy: { sortOrder: "asc" } },
-      timeSlots: { orderBy: { sortOrder: "asc" } },
-      pickupZones: { orderBy: { sortOrder: "asc" } },
-      pickupAssignments: { include: { pickupZone: true }, orderBy: { sortOrder: "asc" } },
-      media: { orderBy: { createdAt: "desc" } },
-    },
-  });
+  const result = await db.service
+    .findFirst({
+      where,
+      include: {
+        availability: { orderBy: { date: "asc" } },
+        pricing: { orderBy: { validFrom: "asc" } },
+        packages: { orderBy: { sortOrder: "asc" } },
+        timeSlots: { orderBy: { sortOrder: "asc" } },
+        pickupZones: { orderBy: { sortOrder: "asc" } },
+        pickupAssignments: { include: { pickupZone: true }, orderBy: { sortOrder: "asc" } },
+        media: { orderBy: { createdAt: "desc" } },
+      },
+    })
+    .catch(async (err) => {
+      if (!isMissingSlugColumnError(err)) throw err;
+      if (!isUuid(cleanParam)) return null;
+      return db.service.findFirst({
+        where: {
+          id: cleanParam,
+          ...(!includeUnpublished ? { status: "PUBLISHED", archivedAt: null } : {}),
+        },
+        select: {
+          ...SERVICE_BASE_SELECT_NO_SLUG,
+          availability: { orderBy: { date: "asc" } },
+          pricing: { orderBy: { validFrom: "asc" } },
+          packages: { orderBy: { sortOrder: "asc" } },
+          timeSlots: { orderBy: { sortOrder: "asc" } },
+          pickupZones: { orderBy: { sortOrder: "asc" } },
+          pickupAssignments: { include: { pickupZone: true }, orderBy: { sortOrder: "asc" } },
+          media: { orderBy: { createdAt: "desc" } },
+        },
+      }) as Promise<any>;
+    });
 
   if (!result) return null;
 
@@ -573,7 +646,7 @@ export const findServiceById = async (id: string, includeUnpublished = false): P
   // Map the nested pricing array to convert Decimal to number
   return {
     ...result,
-    pricing: result.pricing.map((p) => mapPricingRecord(p, false)),
+    pricing: result.pricing.map((p: any) => mapPricingRecord(p, false)),
     packages,
     timeSlots,
     pickupZones,
@@ -772,6 +845,7 @@ export const findAdminServices = async (
       return {
         id: item.id,
         name: item.name,
+        slug: item.slug ?? null,
         description: item.description,
         type: item.type,
         status: item.status,
@@ -853,6 +927,7 @@ export const findAdminServices = async (
   const items: ServiceRecord[] = dbItems.map((item) => ({
     id: item.id,
     name: item.name,
+    slug: item.slug ?? null,
     description: item.description,
     type: item.type,
     status: item.status,
@@ -947,8 +1022,19 @@ export const createServiceRecord = async (data: CreateServiceInput): Promise<Ser
   };
 
   return db.$transaction(async (tx) => {
+    const slug = await generateUniqueServiceSlug(data.name, async (candidate) => {
+      const existing = await tx.service.findUnique({
+        where: { slug: candidate },
+        select: { id: true },
+      });
+      return Boolean(existing);
+    });
+
     const created = await tx.service.create({
-      data: cleanServiceData,
+      data: {
+        ...cleanServiceData,
+        slug,
+      },
     });
 
     if (pricing) {

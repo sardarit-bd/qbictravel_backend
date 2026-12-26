@@ -18,6 +18,7 @@ model Operator {
 model Service {
   id                String                        @id @default(uuid())
   name              String
+  slug              String?                       @unique
   description       String?
   type              ServiceType
   status            ServiceStatus                 @default(DRAFT)
@@ -45,6 +46,7 @@ model Service {
   operator          Operator?                     @relation(fields: [operatorId], references: [id], onDelete: SetNull)
 
   @@index([status])
+  @@index([slug])
   @@index([isFeatured])
   @@index([type])
   @@index([pricingType])

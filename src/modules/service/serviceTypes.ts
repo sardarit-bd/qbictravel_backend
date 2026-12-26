@@ -25,6 +25,7 @@ export interface ServiceAvailabilitySummary {
 export interface ServiceRecord {
   id: string;
   name: string;
+  slug?: string | null;
   description: string | null;
   type: ServiceType;
   status: ServiceStatus;
