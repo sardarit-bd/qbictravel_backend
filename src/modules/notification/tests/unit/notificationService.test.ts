@@ -64,6 +64,7 @@ describe("notificationService booking notifications", () => {
     vi.resetAllMocks();
     repo.findSetting.mockResolvedValue(null);
     repo.findBookingRecipients.mockResolvedValue(makeBooking());
+    repo.findBookingForConfirmationEmail.mockResolvedValue(makeBooking() as any);
     send.mockResolvedValue({ success: true, messageId: "msg-1" });
   });
 

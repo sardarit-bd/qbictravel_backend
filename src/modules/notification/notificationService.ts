@@ -20,6 +20,7 @@ import type {
 import {
   extractBookingConfirmationData,
   renderBookingConfirmationEmail,
+  renderBookingUpdateEmail,
 } from "./bookingConfirmationEmailTemplate.js";
 import { getOrCreatePaymentReceipt } from "../invoice/invoiceService.js";
 import { dashboardEventHub } from "../event/eventHub.js";
@@ -471,10 +472,41 @@ const notifyBookingParties = async (
           }
         }
 
+        let finalSubject = subject;
+        let finalText = textBody;
+
+        if (!htmlBody) {
+          try {
+            const fullBooking = await notificationRepository.findBookingForConfirmationEmail(bookingId);
+            if (fullBooking) {
+              const updateData = extractBookingConfirmationData(fullBooking, {
+                name: recipient.name,
+                email: recipient.email,
+              });
+              const heading =
+                event === "PAYMENT_CONFIRMATION"
+                  ? "Payment Update"
+                  : event === "BOOKING_STATUS_CHANGE"
+                    ? "Booking Status Update"
+                    : "Operational Update";
+              const renderedUpdate = renderBookingUpdateEmail(updateData, {
+                subject,
+                heading,
+                introText: textBody,
+              });
+              finalSubject = renderedUpdate.subject;
+              finalText = renderedUpdate.text;
+              htmlBody = renderedUpdate.html;
+            }
+          } catch {
+            // Fall back to existing plain-text path if full lookup fails
+          }
+        }
+
         await sendEmail({
           to: recipient.email,
-          subject,
-          text: textBody,
+          subject: finalSubject,
+          text: finalText,
           ...(htmlBody ? { html: htmlBody } : {}),
           attachments,
         });
@@ -487,7 +519,10 @@ const notifyBookingParties = async (
   }
 };
 
-export const notifyBookingCreated = async (bookingId: string): Promise<void> => {
+export const notifyBookingCreated = async (
+  bookingId: string,
+  options?: { guestAccessUrl?: string | null },
+): Promise<void> => {
   // 1. Dispatch in-app persistent notifications
   await notifyBookingEvent(bookingId, "booking.created");
 
@@ -503,14 +538,31 @@ export const notifyBookingCreated = async (bookingId: string): Promise<void> => 
       return;
     }
 
-    // Fetch full backend-verified booking details (falls back to bookingRecipients in isolated unit tests)
+    // Fetch full backend-verified booking details — NEVER silently fall back to minimal recipient-only data
     let fullBooking: any = null;
     try {
       fullBooking = await notificationRepository.findBookingForConfirmationEmail(bookingId);
-    } catch {
-      fullBooking = null;
+    } catch (lookupErr) {
+      logger.error(
+        {
+          bookingId,
+          event: "BOOKING_CONFIRMATION",
+          errorName: lookupErr instanceof Error ? lookupErr.name : "UnknownError",
+        },
+        "Aborting booking confirmation email: failed to load complete booking details",
+      );
+      return;
     }
-    const bookingDataSource = fullBooking || bookingRecipients;
+
+    if (!fullBooking) {
+      logger.warn(
+        { bookingId, event: "BOOKING_CONFIRMATION" },
+        "Aborting booking confirmation email: complete booking record not found",
+      );
+      return;
+    }
+
+    const bookingDataSource = fullBooking;
 
     interface Recipient {
       userId?: string;
@@ -597,6 +649,7 @@ export const notifyBookingCreated = async (bookingId: string): Promise<void> => 
 
         const emailData = extractBookingConfirmationData(bookingDataSource, recipient, {
           paymentInstructionsHtml,
+          guestAccessUrl: options?.guestAccessUrl ?? null,
         });
         const rendered = renderBookingConfirmationEmail(emailData);
 

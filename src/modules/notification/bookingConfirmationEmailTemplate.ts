@@ -1,6 +1,8 @@
 import type { BookingTransferSnapshot } from "../../shared/utils/pickupTransferConfig.js";
 import {
   BOOKING_TERMS_AND_CONDITIONS,
+  MEDICAL_CANCELLATION_POLICY,
+  SAFETY_RESTRICTIONS_POLICY,
   getCancellationPolicyItems,
   getSupportContactInfo,
   type EmailSupportContact,
@@ -31,8 +33,10 @@ export interface BookingConfirmationPickupDetails {
   isNoTransfer: boolean;
   pickupLocation?: string | null;
   hotelName?: string | null;
+  hotelAddress?: string | null;
   pickupZoneName?: string | null;
   pickupTime?: string | null;
+  estimatedPickupTime?: string | null;
   instructions: string;
   meetingPoint?: {
     name?: string;
@@ -50,6 +54,7 @@ export interface BookingConfirmationEmailData {
   bookingStatusLabel: string;
   tourName: string;
   packageName?: string | null;
+  timeSlotName?: string | null;
   tourDate?: string | null;
   bookingDate: string;
   guests: BookingConfirmationGuestBreakdown;
@@ -65,6 +70,8 @@ export interface BookingConfirmationEmailData {
   guestAccessUrl?: string | null;
   termsAndConditions: readonly PolicyItem[];
   cancellationPolicy: readonly PolicyItem[];
+  medicalCancellationPolicy: readonly PolicyItem[];
+  safetyRestrictions: readonly PolicyItem[];
   support: EmailSupportContact;
 }
 
@@ -361,6 +368,8 @@ export const extractBookingConfirmationData = (
     (typeof metadata?.hotelName === "string" && metadata.hotelName.trim()) ||
     parsedNotes.hotel ||
     null;
+  const hotelAddress =
+    (typeof metadata?.hotelAddress === "string" && metadata.hotelAddress.trim()) || null;
   const pickupLocation = isNoTransfer
     ? null
     : booking.pickupLocation?.trim() || parsedNotes.pickup || null;
@@ -372,6 +381,19 @@ export const extractBookingConfirmationData = (
     booking.timeSlot?.startTime ||
     parsedNotes.departure ||
     null;
+
+  // Never present unconfirmed zone pickup windows as confirmed pickup times
+  const zoneMorning = booking.pickupZone?.morningPickupTime?.trim() || null;
+  const zoneAfternoon = booking.pickupZone?.afternoonPickupTime?.trim() || null;
+  const estimatedPickupTime =
+    !isNoTransfer && !pickupTime && (zoneMorning || zoneAfternoon)
+      ? [
+          zoneMorning ? `Morning: ${zoneMorning}` : null,
+          zoneAfternoon ? `Afternoon: ${zoneAfternoon}` : null,
+        ]
+          .filter(Boolean)
+          .join(" / ")
+      : null;
 
   const pickupInstructions = isNoTransfer
     ? "Please arrive at the meeting point at least 15 minutes before the scheduled departure time."
@@ -410,6 +432,7 @@ export const extractBookingConfirmationData = (
     bookingStatusLabel: formatBookingStatusLabel(String(booking.status || "PENDING")),
     tourName: booking.service?.name || "Phuket Tour",
     packageName: booking.package?.name || null,
+    timeSlotName: booking.timeSlot?.name || null,
     tourDate,
     bookingDate,
     guests: buildGuestBreakdown(parsedNotes, metadata, booking.packageQuantity),
@@ -423,8 +446,10 @@ export const extractBookingConfirmationData = (
       isNoTransfer,
       pickupLocation,
       hotelName: rawHotel,
+      hotelAddress,
       pickupZoneName,
       pickupTime,
+      estimatedPickupTime,
       instructions: pickupInstructions,
       meetingPoint: transferSnapshot?.meetingPoint || null,
     },
@@ -442,9 +467,13 @@ export const extractBookingConfirmationData = (
     },
     specialRequests: parsedNotes.specialRequests,
     paymentInstructionsHtml: options?.paymentInstructionsHtml || null,
-    guestAccessUrl: options?.guestAccessUrl || null,
+    guestAccessUrl:
+      options?.guestAccessUrl ||
+      (typeof metadata?.guestAccessUrl === "string" ? metadata.guestAccessUrl : null),
     termsAndConditions: BOOKING_TERMS_AND_CONDITIONS,
     cancellationPolicy: getCancellationPolicyItems(),
+    medicalCancellationPolicy: MEDICAL_CANCELLATION_POLICY,
+    safetyRestrictions: SAFETY_RESTRICTIONS_POLICY,
     support: getSupportContactInfo(),
   };
 };
@@ -494,6 +523,9 @@ export const renderBookingConfirmationEmail = (
   if (data.packageName) {
     bookingRows.push(renderRowHtml("Package", data.packageName));
   }
+  if (data.timeSlotName) {
+    bookingRows.push(renderRowHtml("Time Slot", data.timeSlotName));
+  }
   if (data.tourDate) {
     bookingRows.push(renderRowHtml("Tour Date", data.tourDate));
   }
@@ -520,6 +552,9 @@ export const renderBookingConfirmationEmail = (
     if (data.pickup.hotelName) {
       pickupRows.push(renderRowHtml("Hotel / Accommodation", data.pickup.hotelName));
     }
+    if (data.pickup.hotelAddress) {
+      pickupRows.push(renderRowHtml("Hotel Address", data.pickup.hotelAddress));
+    }
     if (data.pickup.pickupLocation && data.pickup.pickupLocation !== data.pickup.hotelName) {
       pickupRows.push(renderRowHtml("Pickup Location", data.pickup.pickupLocation));
     }
@@ -530,7 +565,11 @@ export const renderBookingConfirmationEmail = (
       pickupRows.push(renderRowHtml("Pickup Area / Zone", data.pickup.pickupZoneName));
     }
     if (data.pickup.pickupTime) {
-      pickupRows.push(renderRowHtml("Pickup / Departure Time", data.pickup.pickupTime));
+      pickupRows.push(renderRowHtml("Confirmed Pickup Time", data.pickup.pickupTime));
+    } else if (data.pickup.estimatedPickupTime) {
+      pickupRows.push(
+        renderRowHtml("Estimated Pickup Window (Unconfirmed)", data.pickup.estimatedPickupTime),
+      );
     }
   } else if (data.pickup.meetingPoint) {
     const mp = data.pickup.meetingPoint;
@@ -567,6 +606,18 @@ export const renderBookingConfirmationEmail = (
       ),
     );
   }
+  if (
+    data.payment.depositRequiredAmount &&
+    data.payment.depositRequiredAmount > 0 &&
+    data.payment.amountPaid < data.payment.totalAmount
+  ) {
+    paymentRows.push(
+      renderRowHtml(
+        "Required Deposit",
+        formatCurrency(data.payment.depositRequiredAmount, data.payment.currency),
+      ),
+    );
+  }
   paymentRows.push(renderRowHtml("Payment Status", data.payment.paymentStatusLabel));
   if (data.payment.paymentMethodLabel) {
     paymentRows.push(renderRowHtml("Payment Method", data.payment.paymentMethodLabel));
@@ -597,6 +648,17 @@ export const renderBookingConfirmationEmail = (
     .map(
       (item) =>
         `<li style="margin:0 0 8px 0;">${item.heading ? `<strong style="color:#18282A;">${escapeHtml(item.heading)}:</strong> ` : ""}${escapeHtml(item.text)}</li>`,
+    )
+    .join("");
+
+  const medicalCancellationHtml = data.medicalCancellationPolicy
+    .map((item) => `<li style="margin:0 0 6px 0;">${escapeHtml(item.text)}</li>`)
+    .join("");
+
+  const safetyRestrictionsHtml = data.safetyRestrictions
+    .map(
+      (item) =>
+        `<li style="margin:0 0 6px 0;">${item.heading ? `<strong style="color:#18282A;">${escapeHtml(item.heading)}:</strong> ` : ""}${escapeHtml(item.text)}</li>`,
     )
     .join("");
 
@@ -716,6 +778,24 @@ export const renderBookingConfirmationEmail = (
               <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#4A585D;">
                 ${cancellationHtml}
               </ul>
+              <h3 style="margin:14px 0 6px 0;font-size:14px;font-weight:700;color:#18282A;">
+                Medical Cancellation
+              </h3>
+              <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#4A585D;">
+                ${medicalCancellationHtml}
+              </ul>
+            </td>
+          </tr>
+
+          <!-- Safety Restrictions -->
+          <tr>
+            <td style="padding:16px 28px 8px 28px;">
+              <h2 style="margin:0 0 10px 0;font-size:16px;font-weight:700;color:#176779;border-bottom:2px solid #E5EAED;padding-bottom:6px;">
+                Safety Restrictions
+              </h2>
+              <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#4A585D;">
+                ${safetyRestrictionsHtml}
+              </ul>
             </td>
           </tr>
 
@@ -769,6 +849,7 @@ export const renderBookingConfirmationEmail = (
     `Booking Status: ${data.bookingStatusLabel}`,
     `Tour: ${data.tourName}`,
     ...(data.packageName ? [`Package: ${data.packageName}`] : []),
+    ...(data.timeSlotName ? [`Time Slot: ${data.timeSlotName}`] : []),
     ...(data.tourDate ? [`Tour Date: ${data.tourDate}`] : []),
     `Booking Date: ${data.bookingDate}`,
     `Guests: ${data.guests.summaryText}`,
@@ -784,13 +865,18 @@ export const renderBookingConfirmationEmail = (
     ...(!data.pickup.isNoTransfer
       ? [
           ...(data.pickup.hotelName ? [`Hotel / Accommodation: ${data.pickup.hotelName}`] : []),
+          ...(data.pickup.hotelAddress ? [`Hotel Address: ${data.pickup.hotelAddress}`] : []),
           ...(data.pickup.pickupLocation && data.pickup.pickupLocation !== data.pickup.hotelName
             ? [`Pickup Location: ${data.pickup.pickupLocation}`]
             : []),
           ...(data.pickup.pickupZoneName && data.pickup.pickupZoneName !== data.pickup.pickupLocation
             ? [`Pickup Area / Zone: ${data.pickup.pickupZoneName}`]
             : []),
-          ...(data.pickup.pickupTime ? [`Pickup / Departure Time: ${data.pickup.pickupTime}`] : []),
+          ...(data.pickup.pickupTime
+            ? [`Confirmed Pickup Time: ${data.pickup.pickupTime}`]
+            : data.pickup.estimatedPickupTime
+              ? [`Estimated Pickup Window (Unconfirmed): ${data.pickup.estimatedPickupTime}`]
+              : []),
         ]
       : [
           ...(data.pickup.meetingPoint?.name ? [`Meeting Point: ${data.pickup.meetingPoint.name}`] : []),
@@ -818,6 +904,14 @@ export const renderBookingConfirmationEmail = (
       `- ${item.heading ? `${item.heading}: ` : ""}${item.text}`,
     ),
     "",
+    "--- MEDICAL CANCELLATION ---",
+    ...data.medicalCancellationPolicy.map((item) => `- ${item.text}`),
+    "",
+    "--- SAFETY RESTRICTIONS ---",
+    ...data.safetyRestrictions.map((item) =>
+      `- ${item.heading ? `${item.heading}: ` : ""}${item.text}`,
+    ),
+    "",
     "--- TERMS & CONDITIONS ---",
     ...data.termsAndConditions.map((item) =>
       `- ${item.heading ? `${item.heading}: ` : ""}${item.text}`,
@@ -837,4 +931,132 @@ export const renderBookingConfirmationEmail = (
     html,
     text: textLines.join("\n"),
   };
+};
+
+/**
+ * Renders a concise, branded booking status or payment confirmation email reusing
+ * backend-verified booking and payment summary data.
+ */
+export const renderBookingUpdateEmail = (
+  data: BookingConfirmationEmailData,
+  options: {
+    subject: string;
+    heading: string;
+    introText: string;
+  },
+): RenderedBookingConfirmationEmail => {
+  const statusBadge = getStatusBadgeStyle(data.bookingStatus);
+  const paymentBadge = getStatusBadgeStyle(data.payment.paymentStatus);
+
+  const summaryRows: string[] = [
+    renderRowHtml("Booking Reference", `#${data.bookingReference}`, true),
+    renderRowHtml("Tour", data.tourName),
+    ...(data.tourDate ? [renderRowHtml("Tour Date", data.tourDate)] : []),
+    renderRowHtml("Guests", data.guests.summaryText),
+    renderRowHtml(
+      "Total Booking Amount",
+      formatCurrency(data.payment.totalAmount, data.payment.currency),
+      true,
+    ),
+    renderRowHtml(
+      "Amount Paid",
+      formatCurrency(data.payment.amountPaid, data.payment.currency),
+    ),
+    ...(data.payment.outstandingBalance > 0
+      ? [
+          renderRowHtml(
+            "Outstanding Balance",
+            formatCurrency(data.payment.outstandingBalance, data.payment.currency),
+            true,
+          ),
+        ]
+      : []),
+    renderRowHtml("Payment Status", data.payment.paymentStatusLabel),
+  ];
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(options.subject)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F4F7F8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#18282A;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4F7F8;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;background-color:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid #E5EAED;">
+          <tr>
+            <td style="background-color:#176779;padding:24px 28px;color:#FFFFFF;">
+              <p style="margin:0 0 4px 0;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#BEE3EA;font-weight:600;">
+                ${escapeHtml(data.support.brandName)}
+              </p>
+              <h1 style="margin:0;font-size:22px;line-height:1.3;font-weight:700;color:#FFFFFF;">
+                ${escapeHtml(options.heading)}
+              </h1>
+              <p style="margin:6px 0 0 0;font-size:13px;color:#E3F4F7;">
+                Reference: <strong style="color:#FFFFFF;">#${escapeHtml(data.bookingReference)}</strong>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:22px 28px 12px 28px;">
+              <p style="margin:0 0 12px 0;font-size:15px;color:#18282A;">
+                Hello <strong>${escapeHtml(data.customer.fullName)}</strong>,
+              </p>
+              <p style="margin:0 0 14px 0;font-size:14px;line-height:1.6;color:#4A585D;">
+                ${escapeHtml(options.introText)}
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+                <tr>
+                  <td style="padding-right:8px;">
+                    <span style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:${statusBadge.bg};color:${statusBadge.color};font-size:12px;font-weight:700;">
+                      Booking: ${escapeHtml(data.bookingStatusLabel)}
+                    </span>
+                  </td>
+                  <td>
+                    <span style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:${paymentBadge.bg};color:${paymentBadge.color};font-size:12px;font-weight:700;">
+                      Payment: ${escapeHtml(data.payment.paymentStatusLabel)}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                ${summaryRows.join("")}
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#F8FAFB;padding:18px 28px;border-top:1px solid #E5EAED;font-size:12px;line-height:1.6;color:#5A6B72;">
+              Need help? Email <a href="mailto:${escapeHtml(data.support.email)}" style="color:#176779;text-decoration:none;">${escapeHtml(data.support.email)}</a> | WhatsApp: ${escapeHtml(data.support.whatsapp)}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  const text = [
+    `${data.support.brandName.toUpperCase()} — ${options.heading.toUpperCase()}`,
+    `Reference: #${data.bookingReference}`,
+    "",
+    `Hello ${data.customer.fullName},`,
+    options.introText,
+    "",
+    `Tour: ${data.tourName}`,
+    ...(data.tourDate ? [`Tour Date: ${data.tourDate}`] : []),
+    `Booking Status: ${data.bookingStatusLabel}`,
+    `Total Amount: ${formatCurrency(data.payment.totalAmount, data.payment.currency)}`,
+    `Amount Paid: ${formatCurrency(data.payment.amountPaid, data.payment.currency)}`,
+    ...(data.payment.outstandingBalance > 0
+      ? [`Outstanding Balance: ${formatCurrency(data.payment.outstandingBalance, data.payment.currency)}`]
+      : []),
+    `Payment Status: ${data.payment.paymentStatusLabel}`,
+    "",
+    `Support: ${data.support.email} | WhatsApp: ${data.support.whatsapp}`,
+  ].join("\n");
+
+  return { subject: options.subject, html, text };
 };
