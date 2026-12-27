@@ -51,6 +51,7 @@ model User {
   createdAffiliateCommissions AffiliateCommission[]     @relation("AffiliateCommissionCreator")
   recordedOperatorPayments    OperatorPayment[]         @relation("OperatorPaymentPaidBy")
   voidedOperatorPayments      OperatorPayment[]         @relation("OperatorPaymentVoidedBy")
+  sentBookingMessages         BookingMessage[]          @relation("BookingMessageSender")
 
   @@index([deletedAt])
 }

@@ -319,6 +319,7 @@ export type UserWhereInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionListRelationFilter
   recordedOperatorPayments?: Prisma.OperatorPaymentListRelationFilter
   voidedOperatorPayments?: Prisma.OperatorPaymentListRelationFilter
+  sentBookingMessages?: Prisma.BookingMessageListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -374,6 +375,7 @@ export type UserOrderByWithRelationInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionOrderByRelationAggregateInput
   recordedOperatorPayments?: Prisma.OperatorPaymentOrderByRelationAggregateInput
   voidedOperatorPayments?: Prisma.OperatorPaymentOrderByRelationAggregateInput
+  sentBookingMessages?: Prisma.BookingMessageOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -432,6 +434,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAffiliateCommissions?: Prisma.AffiliateCommissionListRelationFilter
   recordedOperatorPayments?: Prisma.OperatorPaymentListRelationFilter
   voidedOperatorPayments?: Prisma.OperatorPaymentListRelationFilter
+  sentBookingMessages?: Prisma.BookingMessageListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -527,6 +530,7 @@ export type UserCreateInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -582,6 +586,7 @@ export type UserUncheckedCreateInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUpdateInput = {
@@ -637,6 +642,7 @@ export type UserUpdateInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -692,6 +698,7 @@ export type UserUncheckedUpdateInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1192,6 +1199,22 @@ export type UserUpdateOneRequiredWithoutMediaUploadAuthsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMediaUploadAuthsInput, Prisma.UserUpdateWithoutMediaUploadAuthsInput>, Prisma.UserUncheckedUpdateWithoutMediaUploadAuthsInput>
 }
 
+export type UserCreateNestedOneWithoutSentBookingMessagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentBookingMessagesInput, Prisma.UserUncheckedCreateWithoutSentBookingMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentBookingMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSentBookingMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentBookingMessagesInput, Prisma.UserUncheckedCreateWithoutSentBookingMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentBookingMessagesInput
+  upsert?: Prisma.UserUpsertWithoutSentBookingMessagesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentBookingMessagesInput, Prisma.UserUpdateWithoutSentBookingMessagesInput>, Prisma.UserUncheckedUpdateWithoutSentBookingMessagesInput>
+}
+
 export type UserCreateNestedOneWithoutNotificationSettingsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationSettingsInput, Prisma.UserUncheckedCreateWithoutNotificationSettingsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationSettingsInput
@@ -1450,6 +1473,7 @@ export type UserCreateWithoutAffiliateProfileInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateProfileInput = {
@@ -1504,6 +1528,7 @@ export type UserUncheckedCreateWithoutAffiliateProfileInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateProfileInput = {
@@ -1563,6 +1588,7 @@ export type UserCreateWithoutApprovedAffiliatesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovedAffiliatesInput = {
@@ -1617,6 +1643,7 @@ export type UserUncheckedCreateWithoutApprovedAffiliatesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovedAffiliatesInput = {
@@ -1687,6 +1714,7 @@ export type UserUpdateWithoutAffiliateProfileInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateProfileInput = {
@@ -1741,6 +1769,7 @@ export type UserUncheckedUpdateWithoutAffiliateProfileInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUpsertWithoutApprovedAffiliatesInput = {
@@ -1806,6 +1835,7 @@ export type UserUpdateWithoutApprovedAffiliatesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedAffiliatesInput = {
@@ -1860,6 +1890,7 @@ export type UserUncheckedUpdateWithoutApprovedAffiliatesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutCreatedAffiliateCommissionsInput = {
@@ -1914,6 +1945,7 @@ export type UserCreateWithoutCreatedAffiliateCommissionsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsCreateNestedManyWithoutUpdatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedAffiliateCommissionsInput = {
@@ -1968,6 +2000,7 @@ export type UserUncheckedCreateWithoutCreatedAffiliateCommissionsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedAffiliateCommissionsInput = {
@@ -2038,6 +2071,7 @@ export type UserUpdateWithoutCreatedAffiliateCommissionsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsUpdateManyWithoutUpdatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedAffiliateCommissionsInput = {
@@ -2092,6 +2126,7 @@ export type UserUncheckedUpdateWithoutCreatedAffiliateCommissionsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutProcessedAffiliatePayoutsInput = {
@@ -2146,6 +2181,7 @@ export type UserCreateWithoutProcessedAffiliatePayoutsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutProcessedAffiliatePayoutsInput = {
@@ -2200,6 +2236,7 @@ export type UserUncheckedCreateWithoutProcessedAffiliatePayoutsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutProcessedAffiliatePayoutsInput = {
@@ -2270,6 +2307,7 @@ export type UserUpdateWithoutProcessedAffiliatePayoutsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcessedAffiliatePayoutsInput = {
@@ -2324,6 +2362,7 @@ export type UserUncheckedUpdateWithoutProcessedAffiliatePayoutsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutUpdatedAffiliateSettingsInput = {
@@ -2378,6 +2417,7 @@ export type UserCreateWithoutUpdatedAffiliateSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedAffiliateSettingsInput = {
@@ -2432,6 +2472,7 @@ export type UserUncheckedCreateWithoutUpdatedAffiliateSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedAffiliateSettingsInput = {
@@ -2502,6 +2543,7 @@ export type UserUpdateWithoutUpdatedAffiliateSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedAffiliateSettingsInput = {
@@ -2556,6 +2598,7 @@ export type UserUncheckedUpdateWithoutUpdatedAffiliateSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutAffiliateAuditEventsInput = {
@@ -2610,6 +2653,7 @@ export type UserCreateWithoutAffiliateAuditEventsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateAuditEventsInput = {
@@ -2664,6 +2708,7 @@ export type UserUncheckedCreateWithoutAffiliateAuditEventsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateAuditEventsInput = {
@@ -2734,6 +2779,7 @@ export type UserUpdateWithoutAffiliateAuditEventsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateAuditEventsInput = {
@@ -2788,6 +2834,7 @@ export type UserUncheckedUpdateWithoutAffiliateAuditEventsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutAgentProfileInput = {
@@ -2842,6 +2889,7 @@ export type UserCreateWithoutAgentProfileInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutAgentProfileInput = {
@@ -2896,6 +2944,7 @@ export type UserUncheckedCreateWithoutAgentProfileInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutAgentProfileInput = {
@@ -2966,6 +3015,7 @@ export type UserUpdateWithoutAgentProfileInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAgentProfileInput = {
@@ -3020,6 +3070,7 @@ export type UserUncheckedUpdateWithoutAgentProfileInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -3074,6 +3125,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -3128,6 +3180,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -3198,6 +3251,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -3252,6 +3306,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -3306,6 +3361,7 @@ export type UserCreateWithoutSessionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -3360,6 +3416,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -3430,6 +3487,7 @@ export type UserUpdateWithoutSessionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -3484,6 +3542,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutEmailVerificationTokensInput = {
@@ -3538,6 +3597,7 @@ export type UserCreateWithoutEmailVerificationTokensInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
@@ -3592,6 +3652,7 @@ export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailVerificationTokensInput = {
@@ -3662,6 +3723,7 @@ export type UserUpdateWithoutEmailVerificationTokensInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
@@ -3716,6 +3778,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutAgentBookingsInput = {
@@ -3770,6 +3833,7 @@ export type UserCreateWithoutAgentBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutAgentBookingsInput = {
@@ -3824,6 +3888,7 @@ export type UserUncheckedCreateWithoutAgentBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutAgentBookingsInput = {
@@ -3883,6 +3948,7 @@ export type UserCreateWithoutCreatedBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedBookingsInput = {
@@ -3937,6 +4003,7 @@ export type UserUncheckedCreateWithoutCreatedBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedBookingsInput = {
@@ -3996,6 +4063,7 @@ export type UserCreateWithoutAssignedBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedBookingsInput = {
@@ -4050,6 +4118,7 @@ export type UserUncheckedCreateWithoutAssignedBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedBookingsInput = {
@@ -4109,6 +4178,7 @@ export type UserCreateWithoutCustomerBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutCustomerBookingsInput = {
@@ -4163,6 +4233,7 @@ export type UserUncheckedCreateWithoutCustomerBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutCustomerBookingsInput = {
@@ -4233,6 +4304,7 @@ export type UserUpdateWithoutAgentBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAgentBookingsInput = {
@@ -4287,6 +4359,7 @@ export type UserUncheckedUpdateWithoutAgentBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUpsertWithoutCreatedBookingsInput = {
@@ -4352,6 +4425,7 @@ export type UserUpdateWithoutCreatedBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedBookingsInput = {
@@ -4406,6 +4480,7 @@ export type UserUncheckedUpdateWithoutCreatedBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUpsertWithoutAssignedBookingsInput = {
@@ -4471,6 +4546,7 @@ export type UserUpdateWithoutAssignedBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedBookingsInput = {
@@ -4525,6 +4601,7 @@ export type UserUncheckedUpdateWithoutAssignedBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUpsertWithoutCustomerBookingsInput = {
@@ -4590,6 +4667,7 @@ export type UserUpdateWithoutCustomerBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerBookingsInput = {
@@ -4644,6 +4722,7 @@ export type UserUncheckedUpdateWithoutCustomerBookingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutAdminApprovalsInput = {
@@ -4698,6 +4777,7 @@ export type UserCreateWithoutAdminApprovalsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutAdminApprovalsInput = {
@@ -4752,6 +4832,7 @@ export type UserUncheckedCreateWithoutAdminApprovalsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutAdminApprovalsInput = {
@@ -4822,6 +4903,7 @@ export type UserUpdateWithoutAdminApprovalsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminApprovalsInput = {
@@ -4876,6 +4958,7 @@ export type UserUncheckedUpdateWithoutAdminApprovalsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutStaffDiscountRequestsInput = {
@@ -4930,6 +5013,7 @@ export type UserCreateWithoutStaffDiscountRequestsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutStaffDiscountRequestsInput = {
@@ -4984,6 +5068,7 @@ export type UserUncheckedCreateWithoutStaffDiscountRequestsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutStaffDiscountRequestsInput = {
@@ -5043,6 +5128,7 @@ export type UserCreateWithoutReviewedDiscountsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedDiscountsInput = {
@@ -5097,6 +5183,7 @@ export type UserUncheckedCreateWithoutReviewedDiscountsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedDiscountsInput = {
@@ -5167,6 +5254,7 @@ export type UserUpdateWithoutStaffDiscountRequestsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffDiscountRequestsInput = {
@@ -5221,6 +5309,7 @@ export type UserUncheckedUpdateWithoutStaffDiscountRequestsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedDiscountsInput = {
@@ -5286,6 +5375,7 @@ export type UserUpdateWithoutReviewedDiscountsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedDiscountsInput = {
@@ -5340,6 +5430,7 @@ export type UserUncheckedUpdateWithoutReviewedDiscountsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutDiscountAuditEventsInput = {
@@ -5394,6 +5485,7 @@ export type UserCreateWithoutDiscountAuditEventsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutDiscountAuditEventsInput = {
@@ -5448,6 +5540,7 @@ export type UserUncheckedCreateWithoutDiscountAuditEventsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutDiscountAuditEventsInput = {
@@ -5518,6 +5611,7 @@ export type UserUpdateWithoutDiscountAuditEventsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDiscountAuditEventsInput = {
@@ -5572,6 +5666,7 @@ export type UserUncheckedUpdateWithoutDiscountAuditEventsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutClaimAuditsAsPreviousUserInput = {
@@ -5626,6 +5721,7 @@ export type UserCreateWithoutClaimAuditsAsPreviousUserInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutClaimAuditsAsPreviousUserInput = {
@@ -5680,6 +5776,7 @@ export type UserUncheckedCreateWithoutClaimAuditsAsPreviousUserInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutClaimAuditsAsPreviousUserInput = {
@@ -5739,6 +5836,7 @@ export type UserCreateWithoutClaimAuditsAsNewUserInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutClaimAuditsAsNewUserInput = {
@@ -5793,6 +5891,7 @@ export type UserUncheckedCreateWithoutClaimAuditsAsNewUserInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutClaimAuditsAsNewUserInput = {
@@ -5863,6 +5962,7 @@ export type UserUpdateWithoutClaimAuditsAsPreviousUserInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClaimAuditsAsPreviousUserInput = {
@@ -5917,6 +6017,7 @@ export type UserUncheckedUpdateWithoutClaimAuditsAsPreviousUserInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUpsertWithoutClaimAuditsAsNewUserInput = {
@@ -5982,6 +6083,7 @@ export type UserUpdateWithoutClaimAuditsAsNewUserInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClaimAuditsAsNewUserInput = {
@@ -6036,6 +6138,7 @@ export type UserUncheckedUpdateWithoutClaimAuditsAsNewUserInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutCommissionRulesInput = {
@@ -6090,6 +6193,7 @@ export type UserCreateWithoutCommissionRulesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionRulesInput = {
@@ -6144,6 +6248,7 @@ export type UserUncheckedCreateWithoutCommissionRulesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionRulesInput = {
@@ -6214,6 +6319,7 @@ export type UserUpdateWithoutCommissionRulesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionRulesInput = {
@@ -6268,6 +6374,7 @@ export type UserUncheckedUpdateWithoutCommissionRulesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutCommissionRuleAuditsInput = {
@@ -6322,6 +6429,7 @@ export type UserCreateWithoutCommissionRuleAuditsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionRuleAuditsInput = {
@@ -6376,6 +6484,7 @@ export type UserUncheckedCreateWithoutCommissionRuleAuditsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionRuleAuditsInput = {
@@ -6446,6 +6555,7 @@ export type UserUpdateWithoutCommissionRuleAuditsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionRuleAuditsInput = {
@@ -6500,6 +6610,7 @@ export type UserUncheckedUpdateWithoutCommissionRuleAuditsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutAgentCommissionsInput = {
@@ -6554,6 +6665,7 @@ export type UserCreateWithoutAgentCommissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutAgentCommissionsInput = {
@@ -6608,6 +6720,7 @@ export type UserUncheckedCreateWithoutAgentCommissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutAgentCommissionsInput = {
@@ -6678,6 +6791,7 @@ export type UserUpdateWithoutAgentCommissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAgentCommissionsInput = {
@@ -6732,6 +6846,7 @@ export type UserUncheckedUpdateWithoutAgentCommissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutCommissionAdjustmentsInput = {
@@ -6786,6 +6901,7 @@ export type UserCreateWithoutCommissionAdjustmentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionAdjustmentsInput = {
@@ -6840,6 +6956,7 @@ export type UserUncheckedCreateWithoutCommissionAdjustmentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionAdjustmentsInput = {
@@ -6910,6 +7027,7 @@ export type UserUpdateWithoutCommissionAdjustmentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionAdjustmentsInput = {
@@ -6964,6 +7082,7 @@ export type UserUncheckedUpdateWithoutCommissionAdjustmentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutUploadedMediaInput = {
@@ -7018,6 +7137,7 @@ export type UserCreateWithoutUploadedMediaInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutUploadedMediaInput = {
@@ -7072,6 +7192,7 @@ export type UserUncheckedCreateWithoutUploadedMediaInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutUploadedMediaInput = {
@@ -7142,6 +7263,7 @@ export type UserUpdateWithoutUploadedMediaInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedMediaInput = {
@@ -7196,6 +7318,7 @@ export type UserUncheckedUpdateWithoutUploadedMediaInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutMediaUploadAuthsInput = {
@@ -7250,6 +7373,7 @@ export type UserCreateWithoutMediaUploadAuthsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutMediaUploadAuthsInput = {
@@ -7304,6 +7428,7 @@ export type UserUncheckedCreateWithoutMediaUploadAuthsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutMediaUploadAuthsInput = {
@@ -7374,6 +7499,7 @@ export type UserUpdateWithoutMediaUploadAuthsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMediaUploadAuthsInput = {
@@ -7400,6 +7526,243 @@ export type UserUncheckedUpdateWithoutMediaUploadAuthsInput = {
   commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutCreatedByNestedInput
   commissionRuleAudits?: Prisma.CommissionRuleAuditLogUncheckedUpdateManyWithoutAdminNestedInput
   uploadedMedia?: Prisma.MediaUncheckedUpdateManyWithoutUploadedByNestedInput
+  notificationSettings?: Prisma.NotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  customerPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  reviewedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdPaymentLinks?: Prisma.PaymentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  initiatedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByNestedInput
+  adminApprovals?: Prisma.PriceApprovalUncheckedUpdateManyWithoutAdminNestedInput
+  staffDiscountRequests?: Prisma.StaffDiscountRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedDiscounts?: Prisma.StaffDiscountRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  discountAuditEvents?: Prisma.StaffDiscountAuditEventUncheckedUpdateManyWithoutActorNestedInput
+  settingAuditLogs?: Prisma.SettingAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  grantedPermissions?: Prisma.StaffPermissionUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffPermissions?: Prisma.StaffPermissionUncheckedUpdateManyWithoutUserNestedInput
+  editedSettings?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  claimAuditsAsPreviousUser?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutPreviousUserNestedInput
+  claimAuditsAsNewUser?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutNewUserNestedInput
+  affiliateProfile?: Prisma.AffiliateUncheckedUpdateOneWithoutUserNestedInput
+  approvedAffiliates?: Prisma.AffiliateUncheckedUpdateManyWithoutApprovedByNestedInput
+  processedAffiliatePayouts?: Prisma.AffiliatePayoutUncheckedUpdateManyWithoutProcessedByNestedInput
+  affiliateAuditEvents?: Prisma.AffiliateAuditEventUncheckedUpdateManyWithoutActorNestedInput
+  updatedAffiliateSettings?: Prisma.AffiliateSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+  voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+}
+
+export type UserCreateWithoutSentBookingMessagesInput = {
+  id?: string
+  name: string
+  email: string
+  createdAt?: Date | string
+  password: string
+  phone?: string | null
+  avatarUrl?: string | null
+  avatarKey?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  tokenVersion?: number
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  agentProfile?: Prisma.AgentProfileCreateNestedOneWithoutUserInput
+  agentBookings?: Prisma.BookingCreateNestedManyWithoutAgentInput
+  createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
+  assignedBookings?: Prisma.BookingCreateNestedManyWithoutAssignedStaffInput
+  customerBookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
+  agentCommissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutAdminInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutCreatedByInput
+  commissionRuleAudits?: Prisma.CommissionRuleAuditLogCreateNestedManyWithoutAdminInput
+  uploadedMedia?: Prisma.MediaCreateNestedManyWithoutUploadedByInput
+  mediaUploadAuths?: Prisma.MediaUploadAuthCreateNestedManyWithoutAdminInput
+  notificationSettings?: Prisma.NotificationSettingCreateNestedManyWithoutUpdatedByInput
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientUserInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  customerPayments?: Prisma.PaymentCreateNestedManyWithoutCustomerInput
+  reviewedPayments?: Prisma.PaymentCreateNestedManyWithoutReviewedByInput
+  createdPaymentLinks?: Prisma.PaymentLinkCreateNestedManyWithoutCreatedByInput
+  initiatedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByInput
+  adminApprovals?: Prisma.PriceApprovalCreateNestedManyWithoutAdminInput
+  staffDiscountRequests?: Prisma.StaffDiscountRequestCreateNestedManyWithoutRequestedByInput
+  reviewedDiscounts?: Prisma.StaffDiscountRequestCreateNestedManyWithoutReviewedByInput
+  discountAuditEvents?: Prisma.StaffDiscountAuditEventCreateNestedManyWithoutActorInput
+  settingAuditLogs?: Prisma.SettingAuditLogCreateNestedManyWithoutActorInput
+  grantedPermissions?: Prisma.StaffPermissionCreateNestedManyWithoutAssignedByInput
+  staffPermissions?: Prisma.StaffPermissionCreateNestedManyWithoutUserInput
+  editedSettings?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  claimAuditsAsPreviousUser?: Prisma.BookingClaimAuditCreateNestedManyWithoutPreviousUserInput
+  claimAuditsAsNewUser?: Prisma.BookingClaimAuditCreateNestedManyWithoutNewUserInput
+  affiliateProfile?: Prisma.AffiliateCreateNestedOneWithoutUserInput
+  approvedAffiliates?: Prisma.AffiliateCreateNestedManyWithoutApprovedByInput
+  processedAffiliatePayouts?: Prisma.AffiliatePayoutCreateNestedManyWithoutProcessedByInput
+  affiliateAuditEvents?: Prisma.AffiliateAuditEventCreateNestedManyWithoutActorInput
+  updatedAffiliateSettings?: Prisma.AffiliateSettingsCreateNestedManyWithoutUpdatedByInput
+  createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
+  recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
+  voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+}
+
+export type UserUncheckedCreateWithoutSentBookingMessagesInput = {
+  id?: string
+  name: string
+  email: string
+  createdAt?: Date | string
+  password: string
+  phone?: string | null
+  avatarUrl?: string | null
+  avatarKey?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  tokenVersion?: number
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  agentProfile?: Prisma.AgentProfileUncheckedCreateNestedOneWithoutUserInput
+  agentBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAgentInput
+  createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAssignedStaffInput
+  customerBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
+  agentCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutAdminInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutCreatedByInput
+  commissionRuleAudits?: Prisma.CommissionRuleAuditLogUncheckedCreateNestedManyWithoutAdminInput
+  uploadedMedia?: Prisma.MediaUncheckedCreateNestedManyWithoutUploadedByInput
+  mediaUploadAuths?: Prisma.MediaUploadAuthUncheckedCreateNestedManyWithoutAdminInput
+  notificationSettings?: Prisma.NotificationSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientUserInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  customerPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCustomerInput
+  reviewedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReviewedByInput
+  createdPaymentLinks?: Prisma.PaymentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  initiatedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByInput
+  adminApprovals?: Prisma.PriceApprovalUncheckedCreateNestedManyWithoutAdminInput
+  staffDiscountRequests?: Prisma.StaffDiscountRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedDiscounts?: Prisma.StaffDiscountRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  discountAuditEvents?: Prisma.StaffDiscountAuditEventUncheckedCreateNestedManyWithoutActorInput
+  settingAuditLogs?: Prisma.SettingAuditLogUncheckedCreateNestedManyWithoutActorInput
+  grantedPermissions?: Prisma.StaffPermissionUncheckedCreateNestedManyWithoutAssignedByInput
+  staffPermissions?: Prisma.StaffPermissionUncheckedCreateNestedManyWithoutUserInput
+  editedSettings?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  claimAuditsAsPreviousUser?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutPreviousUserInput
+  claimAuditsAsNewUser?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutNewUserInput
+  affiliateProfile?: Prisma.AffiliateUncheckedCreateNestedOneWithoutUserInput
+  approvedAffiliates?: Prisma.AffiliateUncheckedCreateNestedManyWithoutApprovedByInput
+  processedAffiliatePayouts?: Prisma.AffiliatePayoutUncheckedCreateNestedManyWithoutProcessedByInput
+  affiliateAuditEvents?: Prisma.AffiliateAuditEventUncheckedCreateNestedManyWithoutActorInput
+  updatedAffiliateSettings?: Prisma.AffiliateSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
+  voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+}
+
+export type UserCreateOrConnectWithoutSentBookingMessagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentBookingMessagesInput, Prisma.UserUncheckedCreateWithoutSentBookingMessagesInput>
+}
+
+export type UserUpsertWithoutSentBookingMessagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSentBookingMessagesInput, Prisma.UserUncheckedUpdateWithoutSentBookingMessagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentBookingMessagesInput, Prisma.UserUncheckedCreateWithoutSentBookingMessagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSentBookingMessagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSentBookingMessagesInput, Prisma.UserUncheckedUpdateWithoutSentBookingMessagesInput>
+}
+
+export type UserUpdateWithoutSentBookingMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  agentProfile?: Prisma.AgentProfileUpdateOneWithoutUserNestedInput
+  agentBookings?: Prisma.BookingUpdateManyWithoutAgentNestedInput
+  createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
+  assignedBookings?: Prisma.BookingUpdateManyWithoutAssignedStaffNestedInput
+  customerBookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
+  agentCommissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutAdminNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutCreatedByNestedInput
+  commissionRuleAudits?: Prisma.CommissionRuleAuditLogUpdateManyWithoutAdminNestedInput
+  uploadedMedia?: Prisma.MediaUpdateManyWithoutUploadedByNestedInput
+  mediaUploadAuths?: Prisma.MediaUploadAuthUpdateManyWithoutAdminNestedInput
+  notificationSettings?: Prisma.NotificationSettingUpdateManyWithoutUpdatedByNestedInput
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  customerPayments?: Prisma.PaymentUpdateManyWithoutCustomerNestedInput
+  reviewedPayments?: Prisma.PaymentUpdateManyWithoutReviewedByNestedInput
+  createdPaymentLinks?: Prisma.PaymentLinkUpdateManyWithoutCreatedByNestedInput
+  initiatedRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByNestedInput
+  adminApprovals?: Prisma.PriceApprovalUpdateManyWithoutAdminNestedInput
+  staffDiscountRequests?: Prisma.StaffDiscountRequestUpdateManyWithoutRequestedByNestedInput
+  reviewedDiscounts?: Prisma.StaffDiscountRequestUpdateManyWithoutReviewedByNestedInput
+  discountAuditEvents?: Prisma.StaffDiscountAuditEventUpdateManyWithoutActorNestedInput
+  settingAuditLogs?: Prisma.SettingAuditLogUpdateManyWithoutActorNestedInput
+  grantedPermissions?: Prisma.StaffPermissionUpdateManyWithoutAssignedByNestedInput
+  staffPermissions?: Prisma.StaffPermissionUpdateManyWithoutUserNestedInput
+  editedSettings?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  claimAuditsAsPreviousUser?: Prisma.BookingClaimAuditUpdateManyWithoutPreviousUserNestedInput
+  claimAuditsAsNewUser?: Prisma.BookingClaimAuditUpdateManyWithoutNewUserNestedInput
+  affiliateProfile?: Prisma.AffiliateUpdateOneWithoutUserNestedInput
+  approvedAffiliates?: Prisma.AffiliateUpdateManyWithoutApprovedByNestedInput
+  processedAffiliatePayouts?: Prisma.AffiliatePayoutUpdateManyWithoutProcessedByNestedInput
+  affiliateAuditEvents?: Prisma.AffiliateAuditEventUpdateManyWithoutActorNestedInput
+  updatedAffiliateSettings?: Prisma.AffiliateSettingsUpdateManyWithoutUpdatedByNestedInput
+  createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
+  recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
+  voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSentBookingMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  agentProfile?: Prisma.AgentProfileUncheckedUpdateOneWithoutUserNestedInput
+  agentBookings?: Prisma.BookingUncheckedUpdateManyWithoutAgentNestedInput
+  createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedBookings?: Prisma.BookingUncheckedUpdateManyWithoutAssignedStaffNestedInput
+  customerBookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
+  agentCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutAdminNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutCreatedByNestedInput
+  commissionRuleAudits?: Prisma.CommissionRuleAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+  uploadedMedia?: Prisma.MediaUncheckedUpdateManyWithoutUploadedByNestedInput
+  mediaUploadAuths?: Prisma.MediaUploadAuthUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.NotificationSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientUserNestedInput
   notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
@@ -7482,6 +7845,7 @@ export type UserCreateWithoutNotificationSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationSettingsInput = {
@@ -7536,6 +7900,7 @@ export type UserUncheckedCreateWithoutNotificationSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationSettingsInput = {
@@ -7606,6 +7971,7 @@ export type UserUpdateWithoutNotificationSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationSettingsInput = {
@@ -7660,6 +8026,7 @@ export type UserUncheckedUpdateWithoutNotificationSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutReceivedNotificationsInput = {
@@ -7714,6 +8081,7 @@ export type UserCreateWithoutReceivedNotificationsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutReceivedNotificationsInput = {
@@ -7768,6 +8136,7 @@ export type UserUncheckedCreateWithoutReceivedNotificationsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutReceivedNotificationsInput = {
@@ -7838,6 +8207,7 @@ export type UserUpdateWithoutReceivedNotificationsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedNotificationsInput = {
@@ -7892,6 +8262,7 @@ export type UserUncheckedUpdateWithoutReceivedNotificationsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutNotificationPreferencesInput = {
@@ -7946,6 +8317,7 @@ export type UserCreateWithoutNotificationPreferencesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationPreferencesInput = {
@@ -8000,6 +8372,7 @@ export type UserUncheckedCreateWithoutNotificationPreferencesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationPreferencesInput = {
@@ -8070,6 +8443,7 @@ export type UserUpdateWithoutNotificationPreferencesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationPreferencesInput = {
@@ -8124,6 +8498,7 @@ export type UserUncheckedUpdateWithoutNotificationPreferencesInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutCustomerPaymentsInput = {
@@ -8178,6 +8553,7 @@ export type UserCreateWithoutCustomerPaymentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutCustomerPaymentsInput = {
@@ -8232,6 +8608,7 @@ export type UserUncheckedCreateWithoutCustomerPaymentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutCustomerPaymentsInput = {
@@ -8291,6 +8668,7 @@ export type UserCreateWithoutReviewedPaymentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPaymentsInput = {
@@ -8345,6 +8723,7 @@ export type UserUncheckedCreateWithoutReviewedPaymentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPaymentsInput = {
@@ -8415,6 +8794,7 @@ export type UserUpdateWithoutCustomerPaymentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerPaymentsInput = {
@@ -8469,6 +8849,7 @@ export type UserUncheckedUpdateWithoutCustomerPaymentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedPaymentsInput = {
@@ -8534,6 +8915,7 @@ export type UserUpdateWithoutReviewedPaymentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPaymentsInput = {
@@ -8588,6 +8970,7 @@ export type UserUncheckedUpdateWithoutReviewedPaymentsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutInitiatedRefundsInput = {
@@ -8642,6 +9025,7 @@ export type UserCreateWithoutInitiatedRefundsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutInitiatedRefundsInput = {
@@ -8696,6 +9080,7 @@ export type UserUncheckedCreateWithoutInitiatedRefundsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutInitiatedRefundsInput = {
@@ -8766,6 +9151,7 @@ export type UserUpdateWithoutInitiatedRefundsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInitiatedRefundsInput = {
@@ -8820,6 +9206,7 @@ export type UserUncheckedUpdateWithoutInitiatedRefundsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPaymentLinksInput = {
@@ -8874,6 +9261,7 @@ export type UserCreateWithoutCreatedPaymentLinksInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPaymentLinksInput = {
@@ -8928,6 +9316,7 @@ export type UserUncheckedCreateWithoutCreatedPaymentLinksInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPaymentLinksInput = {
@@ -8998,6 +9387,7 @@ export type UserUpdateWithoutCreatedPaymentLinksInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPaymentLinksInput = {
@@ -9052,6 +9442,7 @@ export type UserUncheckedUpdateWithoutCreatedPaymentLinksInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutRecordedOperatorPaymentsInput = {
@@ -9106,6 +9497,7 @@ export type UserCreateWithoutRecordedOperatorPaymentsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsCreateNestedManyWithoutUpdatedByInput
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutRecordedOperatorPaymentsInput = {
@@ -9160,6 +9552,7 @@ export type UserUncheckedCreateWithoutRecordedOperatorPaymentsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutRecordedOperatorPaymentsInput = {
@@ -9219,6 +9612,7 @@ export type UserCreateWithoutVoidedOperatorPaymentsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsCreateNestedManyWithoutUpdatedByInput
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutVoidedOperatorPaymentsInput = {
@@ -9273,6 +9667,7 @@ export type UserUncheckedCreateWithoutVoidedOperatorPaymentsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutVoidedOperatorPaymentsInput = {
@@ -9343,6 +9738,7 @@ export type UserUpdateWithoutRecordedOperatorPaymentsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsUpdateManyWithoutUpdatedByNestedInput
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedOperatorPaymentsInput = {
@@ -9397,6 +9793,7 @@ export type UserUncheckedUpdateWithoutRecordedOperatorPaymentsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUpsertWithoutVoidedOperatorPaymentsInput = {
@@ -9462,6 +9859,7 @@ export type UserUpdateWithoutVoidedOperatorPaymentsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsUpdateManyWithoutUpdatedByNestedInput
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVoidedOperatorPaymentsInput = {
@@ -9516,6 +9914,7 @@ export type UserUncheckedUpdateWithoutVoidedOperatorPaymentsInput = {
   updatedAffiliateSettings?: Prisma.AffiliateSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutGrantedPermissionsInput = {
@@ -9570,6 +9969,7 @@ export type UserCreateWithoutGrantedPermissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutGrantedPermissionsInput = {
@@ -9624,6 +10024,7 @@ export type UserUncheckedCreateWithoutGrantedPermissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutGrantedPermissionsInput = {
@@ -9683,6 +10084,7 @@ export type UserCreateWithoutStaffPermissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutStaffPermissionsInput = {
@@ -9737,6 +10139,7 @@ export type UserUncheckedCreateWithoutStaffPermissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutStaffPermissionsInput = {
@@ -9807,6 +10210,7 @@ export type UserUpdateWithoutGrantedPermissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGrantedPermissionsInput = {
@@ -9861,6 +10265,7 @@ export type UserUncheckedUpdateWithoutGrantedPermissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUpsertWithoutStaffPermissionsInput = {
@@ -9926,6 +10331,7 @@ export type UserUpdateWithoutStaffPermissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffPermissionsInput = {
@@ -9980,6 +10386,7 @@ export type UserUncheckedUpdateWithoutStaffPermissionsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutEditedSettingsInput = {
@@ -10034,6 +10441,7 @@ export type UserCreateWithoutEditedSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutEditedSettingsInput = {
@@ -10088,6 +10496,7 @@ export type UserUncheckedCreateWithoutEditedSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutEditedSettingsInput = {
@@ -10158,6 +10567,7 @@ export type UserUpdateWithoutEditedSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEditedSettingsInput = {
@@ -10212,6 +10622,7 @@ export type UserUncheckedUpdateWithoutEditedSettingsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserCreateWithoutSettingAuditLogsInput = {
@@ -10266,6 +10677,7 @@ export type UserCreateWithoutSettingAuditLogsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserUncheckedCreateWithoutSettingAuditLogsInput = {
@@ -10320,6 +10732,7 @@ export type UserUncheckedCreateWithoutSettingAuditLogsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutCreatedByInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutPaidByInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
 export type UserCreateOrConnectWithoutSettingAuditLogsInput = {
@@ -10390,6 +10803,7 @@ export type UserUpdateWithoutSettingAuditLogsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUpdateManyWithoutSenderUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSettingAuditLogsInput = {
@@ -10444,6 +10858,7 @@ export type UserUncheckedUpdateWithoutSettingAuditLogsInput = {
   createdAffiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutPaidByNestedInput
   voidedOperatorPayments?: Prisma.OperatorPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  sentBookingMessages?: Prisma.BookingMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
 
@@ -10488,6 +10903,7 @@ export type UserCountOutputType = {
   createdAffiliateCommissions: number
   recordedOperatorPayments: number
   voidedOperatorPayments: number
+  sentBookingMessages: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10527,6 +10943,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   createdAffiliateCommissions?: boolean | UserCountOutputTypeCountCreatedAffiliateCommissionsArgs
   recordedOperatorPayments?: boolean | UserCountOutputTypeCountRecordedOperatorPaymentsArgs
   voidedOperatorPayments?: boolean | UserCountOutputTypeCountVoidedOperatorPaymentsArgs
+  sentBookingMessages?: boolean | UserCountOutputTypeCountSentBookingMessagesArgs
 }
 
 /**
@@ -10791,6 +11208,13 @@ export type UserCountOutputTypeCountVoidedOperatorPaymentsArgs<ExtArgs extends r
   where?: Prisma.OperatorPaymentWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSentBookingMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingMessageWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -10845,6 +11269,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAffiliateCommissions?: boolean | Prisma.User$createdAffiliateCommissionsArgs<ExtArgs>
   recordedOperatorPayments?: boolean | Prisma.User$recordedOperatorPaymentsArgs<ExtArgs>
   voidedOperatorPayments?: boolean | Prisma.User$voidedOperatorPaymentsArgs<ExtArgs>
+  sentBookingMessages?: boolean | Prisma.User$sentBookingMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -10937,6 +11362,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAffiliateCommissions?: boolean | Prisma.User$createdAffiliateCommissionsArgs<ExtArgs>
   recordedOperatorPayments?: boolean | Prisma.User$recordedOperatorPaymentsArgs<ExtArgs>
   voidedOperatorPayments?: boolean | Prisma.User$voidedOperatorPaymentsArgs<ExtArgs>
+  sentBookingMessages?: boolean | Prisma.User$sentBookingMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -10984,6 +11410,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdAffiliateCommissions: Prisma.$AffiliateCommissionPayload<ExtArgs>[]
     recordedOperatorPayments: Prisma.$OperatorPaymentPayload<ExtArgs>[]
     voidedOperatorPayments: Prisma.$OperatorPaymentPayload<ExtArgs>[]
+    sentBookingMessages: Prisma.$BookingMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -11432,6 +11859,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdAffiliateCommissions<T extends Prisma.User$createdAffiliateCommissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdAffiliateCommissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AffiliateCommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recordedOperatorPayments<T extends Prisma.User$recordedOperatorPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedOperatorPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OperatorPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   voidedOperatorPayments<T extends Prisma.User$voidedOperatorPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$voidedOperatorPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OperatorPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentBookingMessages<T extends Prisma.User$sentBookingMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentBookingMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12785,6 +13213,30 @@ export type User$voidedOperatorPaymentsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.OperatorPaymentScalarFieldEnum | Prisma.OperatorPaymentScalarFieldEnum[]
+}
+
+/**
+ * User.sentBookingMessages
+ */
+export type User$sentBookingMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookingMessage
+   */
+  select?: Prisma.BookingMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookingMessage
+   */
+  omit?: Prisma.BookingMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingMessageInclude<ExtArgs> | null
+  where?: Prisma.BookingMessageWhereInput
+  orderBy?: Prisma.BookingMessageOrderByWithRelationInput | Prisma.BookingMessageOrderByWithRelationInput[]
+  cursor?: Prisma.BookingMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookingMessageScalarFieldEnum | Prisma.BookingMessageScalarFieldEnum[]
 }
 
 /**

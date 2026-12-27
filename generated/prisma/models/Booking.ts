@@ -86,6 +86,8 @@ export type BookingMinAggregateOutputType = {
   internalNotes: string | null
   assignedStaffId: string | null
   isGuest: boolean | null
+  conversationClosedAt: Date | null
+  conversationClosedById: string | null
 }
 
 export type BookingMaxAggregateOutputType = {
@@ -124,6 +126,8 @@ export type BookingMaxAggregateOutputType = {
   internalNotes: string | null
   assignedStaffId: string | null
   isGuest: boolean | null
+  conversationClosedAt: Date | null
+  conversationClosedById: string | null
 }
 
 export type BookingCountAggregateOutputType = {
@@ -162,6 +166,8 @@ export type BookingCountAggregateOutputType = {
   internalNotes: number
   assignedStaffId: number
   isGuest: number
+  conversationClosedAt: number
+  conversationClosedById: number
   metadata: number
   _all: number
 }
@@ -227,6 +233,8 @@ export type BookingMinAggregateInputType = {
   internalNotes?: true
   assignedStaffId?: true
   isGuest?: true
+  conversationClosedAt?: true
+  conversationClosedById?: true
 }
 
 export type BookingMaxAggregateInputType = {
@@ -265,6 +273,8 @@ export type BookingMaxAggregateInputType = {
   internalNotes?: true
   assignedStaffId?: true
   isGuest?: true
+  conversationClosedAt?: true
+  conversationClosedById?: true
 }
 
 export type BookingCountAggregateInputType = {
@@ -303,6 +313,8 @@ export type BookingCountAggregateInputType = {
   internalNotes?: true
   assignedStaffId?: true
   isGuest?: true
+  conversationClosedAt?: true
+  conversationClosedById?: true
   metadata?: true
   _all?: true
 }
@@ -429,6 +441,8 @@ export type BookingGroupByOutputType = {
   internalNotes: string | null
   assignedStaffId: string | null
   isGuest: boolean
+  conversationClosedAt: Date | null
+  conversationClosedById: string | null
   metadata: runtime.JsonValue | null
   _count: BookingCountAggregateOutputType | null
   _avg: BookingAvgAggregateOutputType | null
@@ -491,6 +505,8 @@ export type BookingWhereInput = {
   internalNotes?: Prisma.StringNullableFilter<"Booking"> | string | null
   assignedStaffId?: Prisma.StringNullableFilter<"Booking"> | string | null
   isGuest?: Prisma.BoolFilter<"Booking"> | boolean
+  conversationClosedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
+  conversationClosedById?: Prisma.StringNullableFilter<"Booking"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Booking">
   agent?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -517,6 +533,7 @@ export type BookingWhereInput = {
   guestTokens?: Prisma.GuestBookingTokenListRelationFilter
   claimAudits?: Prisma.BookingClaimAuditListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  messages?: Prisma.BookingMessageListRelationFilter
 }
 
 export type BookingOrderByWithRelationInput = {
@@ -555,6 +572,8 @@ export type BookingOrderByWithRelationInput = {
   internalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedStaffId?: Prisma.SortOrderInput | Prisma.SortOrder
   isGuest?: Prisma.SortOrder
+  conversationClosedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  conversationClosedById?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   agent?: Prisma.UserOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
@@ -581,6 +600,7 @@ export type BookingOrderByWithRelationInput = {
   guestTokens?: Prisma.GuestBookingTokenOrderByRelationAggregateInput
   claimAudits?: Prisma.BookingClaimAuditOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
+  messages?: Prisma.BookingMessageOrderByRelationAggregateInput
 }
 
 export type BookingWhereUniqueInput = Prisma.AtLeast<{
@@ -622,6 +642,8 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   internalNotes?: Prisma.StringNullableFilter<"Booking"> | string | null
   assignedStaffId?: Prisma.StringNullableFilter<"Booking"> | string | null
   isGuest?: Prisma.BoolFilter<"Booking"> | boolean
+  conversationClosedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
+  conversationClosedById?: Prisma.StringNullableFilter<"Booking"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Booking">
   agent?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -648,6 +670,7 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   guestTokens?: Prisma.GuestBookingTokenListRelationFilter
   claimAudits?: Prisma.BookingClaimAuditListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  messages?: Prisma.BookingMessageListRelationFilter
 }, "id" | "bookingNumber">
 
 export type BookingOrderByWithAggregationInput = {
@@ -686,6 +709,8 @@ export type BookingOrderByWithAggregationInput = {
   internalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedStaffId?: Prisma.SortOrderInput | Prisma.SortOrder
   isGuest?: Prisma.SortOrder
+  conversationClosedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  conversationClosedById?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BookingCountOrderByAggregateInput
   _avg?: Prisma.BookingAvgOrderByAggregateInput
@@ -733,6 +758,8 @@ export type BookingScalarWhereWithAggregatesInput = {
   internalNotes?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   assignedStaffId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   isGuest?: Prisma.BoolWithAggregatesFilter<"Booking"> | boolean
+  conversationClosedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
+  conversationClosedById?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"Booking">
 }
 
@@ -762,6 +789,8 @@ export type BookingCreateInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -788,6 +817,7 @@ export type BookingCreateInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateInput = {
@@ -826,6 +856,8 @@ export type BookingUncheckedCreateInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -842,6 +874,7 @@ export type BookingUncheckedCreateInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUpdateInput = {
@@ -870,6 +903,8 @@ export type BookingUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -896,6 +931,7 @@ export type BookingUpdateInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateInput = {
@@ -934,6 +970,8 @@ export type BookingUncheckedUpdateInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -950,6 +988,7 @@ export type BookingUncheckedUpdateInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateManyInput = {
@@ -988,6 +1027,8 @@ export type BookingCreateManyInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -1017,6 +1058,8 @@ export type BookingUpdateManyMutationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -1056,6 +1099,8 @@ export type BookingUncheckedUpdateManyInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -1100,6 +1145,8 @@ export type BookingCountOrderByAggregateInput = {
   internalNotes?: Prisma.SortOrder
   assignedStaffId?: Prisma.SortOrder
   isGuest?: Prisma.SortOrder
+  conversationClosedAt?: Prisma.SortOrder
+  conversationClosedById?: Prisma.SortOrder
   metadata?: Prisma.SortOrder
 }
 
@@ -1151,6 +1198,8 @@ export type BookingMaxOrderByAggregateInput = {
   internalNotes?: Prisma.SortOrder
   assignedStaffId?: Prisma.SortOrder
   isGuest?: Prisma.SortOrder
+  conversationClosedAt?: Prisma.SortOrder
+  conversationClosedById?: Prisma.SortOrder
 }
 
 export type BookingMinOrderByAggregateInput = {
@@ -1189,6 +1238,8 @@ export type BookingMinOrderByAggregateInput = {
   internalNotes?: Prisma.SortOrder
   assignedStaffId?: Prisma.SortOrder
   isGuest?: Prisma.SortOrder
+  conversationClosedAt?: Prisma.SortOrder
+  conversationClosedById?: Prisma.SortOrder
 }
 
 export type BookingSumOrderByAggregateInput = {
@@ -1390,6 +1441,20 @@ export type BookingUpdateOneRequiredWithoutCommissionNestedInput = {
   upsert?: Prisma.BookingUpsertWithoutCommissionInput
   connect?: Prisma.BookingWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutCommissionInput, Prisma.BookingUpdateWithoutCommissionInput>, Prisma.BookingUncheckedUpdateWithoutCommissionInput>
+}
+
+export type BookingCreateNestedOneWithoutMessagesInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutMessagesInput, Prisma.BookingUncheckedCreateWithoutMessagesInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutMessagesInput
+  connect?: Prisma.BookingWhereUniqueInput
+}
+
+export type BookingUpdateOneRequiredWithoutMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutMessagesInput, Prisma.BookingUncheckedCreateWithoutMessagesInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutMessagesInput
+  upsert?: Prisma.BookingUpsertWithoutMessagesInput
+  connect?: Prisma.BookingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutMessagesInput, Prisma.BookingUpdateWithoutMessagesInput>, Prisma.BookingUncheckedUpdateWithoutMessagesInput>
 }
 
 export type BookingCreateNestedOneWithoutPaymentsInput = {
@@ -1896,6 +1961,8 @@ export type BookingCreateWithoutAffiliateAttributionInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -1921,6 +1988,7 @@ export type BookingCreateWithoutAffiliateAttributionInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutAffiliateAttributionInput = {
@@ -1959,6 +2027,8 @@ export type BookingUncheckedCreateWithoutAffiliateAttributionInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -1974,6 +2044,7 @@ export type BookingUncheckedCreateWithoutAffiliateAttributionInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutAffiliateAttributionInput = {
@@ -2018,6 +2089,8 @@ export type BookingUpdateWithoutAffiliateAttributionInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -2043,6 +2116,7 @@ export type BookingUpdateWithoutAffiliateAttributionInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutAffiliateAttributionInput = {
@@ -2081,6 +2155,8 @@ export type BookingUncheckedUpdateWithoutAffiliateAttributionInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -2096,6 +2172,7 @@ export type BookingUncheckedUpdateWithoutAffiliateAttributionInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutAffiliateCommissionsInput = {
@@ -2124,6 +2201,8 @@ export type BookingCreateWithoutAffiliateCommissionsInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -2149,6 +2228,7 @@ export type BookingCreateWithoutAffiliateCommissionsInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutAffiliateCommissionsInput = {
@@ -2187,6 +2267,8 @@ export type BookingUncheckedCreateWithoutAffiliateCommissionsInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -2202,6 +2284,7 @@ export type BookingUncheckedCreateWithoutAffiliateCommissionsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutAffiliateCommissionsInput = {
@@ -2246,6 +2329,8 @@ export type BookingUpdateWithoutAffiliateCommissionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -2271,6 +2356,7 @@ export type BookingUpdateWithoutAffiliateCommissionsInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutAffiliateCommissionsInput = {
@@ -2309,6 +2395,8 @@ export type BookingUncheckedUpdateWithoutAffiliateCommissionsInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -2324,6 +2412,7 @@ export type BookingUncheckedUpdateWithoutAffiliateCommissionsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutPriceApprovalInput = {
@@ -2352,6 +2441,8 @@ export type BookingCreateWithoutPriceApprovalInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -2377,6 +2468,7 @@ export type BookingCreateWithoutPriceApprovalInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutPriceApprovalInput = {
@@ -2415,6 +2507,8 @@ export type BookingUncheckedCreateWithoutPriceApprovalInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -2430,6 +2524,7 @@ export type BookingUncheckedCreateWithoutPriceApprovalInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutPriceApprovalInput = {
@@ -2474,6 +2569,8 @@ export type BookingUpdateWithoutPriceApprovalInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -2499,6 +2596,7 @@ export type BookingUpdateWithoutPriceApprovalInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutPriceApprovalInput = {
@@ -2537,6 +2635,8 @@ export type BookingUncheckedUpdateWithoutPriceApprovalInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -2552,6 +2652,7 @@ export type BookingUncheckedUpdateWithoutPriceApprovalInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutHistoryInput = {
@@ -2580,6 +2681,8 @@ export type BookingCreateWithoutHistoryInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -2605,6 +2708,7 @@ export type BookingCreateWithoutHistoryInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutHistoryInput = {
@@ -2643,6 +2747,8 @@ export type BookingUncheckedCreateWithoutHistoryInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
@@ -2658,6 +2764,7 @@ export type BookingUncheckedCreateWithoutHistoryInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutHistoryInput = {
@@ -2702,6 +2809,8 @@ export type BookingUpdateWithoutHistoryInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -2727,6 +2836,7 @@ export type BookingUpdateWithoutHistoryInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutHistoryInput = {
@@ -2765,6 +2875,8 @@ export type BookingUncheckedUpdateWithoutHistoryInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
@@ -2780,6 +2892,7 @@ export type BookingUncheckedUpdateWithoutHistoryInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutDiscountRequestsInput = {
@@ -2808,6 +2921,8 @@ export type BookingCreateWithoutDiscountRequestsInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -2833,6 +2948,7 @@ export type BookingCreateWithoutDiscountRequestsInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutDiscountRequestsInput = {
@@ -2871,6 +2987,8 @@ export type BookingUncheckedCreateWithoutDiscountRequestsInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -2886,6 +3004,7 @@ export type BookingUncheckedCreateWithoutDiscountRequestsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutDiscountRequestsInput = {
@@ -2930,6 +3049,8 @@ export type BookingUpdateWithoutDiscountRequestsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -2955,6 +3076,7 @@ export type BookingUpdateWithoutDiscountRequestsInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutDiscountRequestsInput = {
@@ -2993,6 +3115,8 @@ export type BookingUncheckedUpdateWithoutDiscountRequestsInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -3008,6 +3132,7 @@ export type BookingUncheckedUpdateWithoutDiscountRequestsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutDiscountAuditEventsInput = {
@@ -3036,6 +3161,8 @@ export type BookingCreateWithoutDiscountAuditEventsInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -3061,6 +3188,7 @@ export type BookingCreateWithoutDiscountAuditEventsInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutDiscountAuditEventsInput = {
@@ -3099,6 +3227,8 @@ export type BookingUncheckedCreateWithoutDiscountAuditEventsInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -3114,6 +3244,7 @@ export type BookingUncheckedCreateWithoutDiscountAuditEventsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutDiscountAuditEventsInput = {
@@ -3158,6 +3289,8 @@ export type BookingUpdateWithoutDiscountAuditEventsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -3183,6 +3316,7 @@ export type BookingUpdateWithoutDiscountAuditEventsInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutDiscountAuditEventsInput = {
@@ -3221,6 +3355,8 @@ export type BookingUncheckedUpdateWithoutDiscountAuditEventsInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -3236,6 +3372,7 @@ export type BookingUncheckedUpdateWithoutDiscountAuditEventsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutGuestSnapshotInput = {
@@ -3264,6 +3401,8 @@ export type BookingCreateWithoutGuestSnapshotInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -3289,6 +3428,7 @@ export type BookingCreateWithoutGuestSnapshotInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutGuestSnapshotInput = {
@@ -3327,6 +3467,8 @@ export type BookingUncheckedCreateWithoutGuestSnapshotInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -3342,6 +3484,7 @@ export type BookingUncheckedCreateWithoutGuestSnapshotInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutGuestSnapshotInput = {
@@ -3386,6 +3529,8 @@ export type BookingUpdateWithoutGuestSnapshotInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -3411,6 +3556,7 @@ export type BookingUpdateWithoutGuestSnapshotInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutGuestSnapshotInput = {
@@ -3449,6 +3595,8 @@ export type BookingUncheckedUpdateWithoutGuestSnapshotInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -3464,6 +3612,7 @@ export type BookingUncheckedUpdateWithoutGuestSnapshotInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutGuestTokensInput = {
@@ -3492,6 +3641,8 @@ export type BookingCreateWithoutGuestTokensInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -3517,6 +3668,7 @@ export type BookingCreateWithoutGuestTokensInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotCreateNestedOneWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutGuestTokensInput = {
@@ -3555,6 +3707,8 @@ export type BookingUncheckedCreateWithoutGuestTokensInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -3570,6 +3724,7 @@ export type BookingUncheckedCreateWithoutGuestTokensInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotUncheckedCreateNestedOneWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutGuestTokensInput = {
@@ -3614,6 +3769,8 @@ export type BookingUpdateWithoutGuestTokensInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -3639,6 +3796,7 @@ export type BookingUpdateWithoutGuestTokensInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotUpdateOneWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutGuestTokensInput = {
@@ -3677,6 +3835,8 @@ export type BookingUncheckedUpdateWithoutGuestTokensInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -3692,6 +3852,7 @@ export type BookingUncheckedUpdateWithoutGuestTokensInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotUncheckedUpdateOneWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutClaimAuditsInput = {
@@ -3720,6 +3881,8 @@ export type BookingCreateWithoutClaimAuditsInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -3745,6 +3908,7 @@ export type BookingCreateWithoutClaimAuditsInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotCreateNestedOneWithoutBookingInput
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutClaimAuditsInput = {
@@ -3783,6 +3947,8 @@ export type BookingUncheckedCreateWithoutClaimAuditsInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -3798,6 +3964,7 @@ export type BookingUncheckedCreateWithoutClaimAuditsInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotUncheckedCreateNestedOneWithoutBookingInput
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutClaimAuditsInput = {
@@ -3842,6 +4009,8 @@ export type BookingUpdateWithoutClaimAuditsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -3867,6 +4036,7 @@ export type BookingUpdateWithoutClaimAuditsInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotUpdateOneWithoutBookingNestedInput
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutClaimAuditsInput = {
@@ -3905,6 +4075,8 @@ export type BookingUncheckedUpdateWithoutClaimAuditsInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -3920,6 +4092,7 @@ export type BookingUncheckedUpdateWithoutClaimAuditsInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotUncheckedUpdateOneWithoutBookingNestedInput
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutInvoicesInput = {
@@ -3948,6 +4121,8 @@ export type BookingCreateWithoutInvoicesInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -3973,6 +4148,7 @@ export type BookingCreateWithoutInvoicesInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotCreateNestedOneWithoutBookingInput
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutInvoicesInput = {
@@ -4011,6 +4187,8 @@ export type BookingUncheckedCreateWithoutInvoicesInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -4026,6 +4204,7 @@ export type BookingUncheckedCreateWithoutInvoicesInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotUncheckedCreateNestedOneWithoutBookingInput
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutInvoicesInput = {
@@ -4070,6 +4249,8 @@ export type BookingUpdateWithoutInvoicesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -4095,6 +4276,7 @@ export type BookingUpdateWithoutInvoicesInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotUpdateOneWithoutBookingNestedInput
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutInvoicesInput = {
@@ -4133,6 +4315,8 @@ export type BookingUncheckedUpdateWithoutInvoicesInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -4148,6 +4332,7 @@ export type BookingUncheckedUpdateWithoutInvoicesInput = {
   guestSnapshot?: Prisma.GuestBookingSnapshotUncheckedUpdateOneWithoutBookingNestedInput
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutCommissionInput = {
@@ -4176,6 +4361,8 @@ export type BookingCreateWithoutCommissionInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -4201,6 +4388,7 @@ export type BookingCreateWithoutCommissionInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutCommissionInput = {
@@ -4239,6 +4427,8 @@ export type BookingUncheckedCreateWithoutCommissionInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
@@ -4254,6 +4444,7 @@ export type BookingUncheckedCreateWithoutCommissionInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutCommissionInput = {
@@ -4298,6 +4489,8 @@ export type BookingUpdateWithoutCommissionInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -4323,6 +4516,7 @@ export type BookingUpdateWithoutCommissionInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutCommissionInput = {
@@ -4361,8 +4555,251 @@ export type BookingUncheckedUpdateWithoutCommissionInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
+  operatorPaymentAllocations?: Prisma.OperatorPaymentAllocationUncheckedUpdateManyWithoutBookingNestedInput
+  paymentLinks?: Prisma.PaymentLinkUncheckedUpdateManyWithoutBookingNestedInput
+  priceApproval?: Prisma.PriceApprovalUncheckedUpdateOneWithoutBookingNestedInput
+  discountRequests?: Prisma.StaffDiscountRequestUncheckedUpdateManyWithoutBookingNestedInput
+  discountAuditEvents?: Prisma.StaffDiscountAuditEventUncheckedUpdateManyWithoutBookingNestedInput
+  stripeWebhookEvents?: Prisma.StripeWebhookEventUncheckedUpdateManyWithoutBookingNestedInput
+  affiliateAttribution?: Prisma.AffiliateBookingAttributionUncheckedUpdateOneWithoutBookingNestedInput
+  affiliateCommissions?: Prisma.AffiliateCommissionUncheckedUpdateManyWithoutBookingNestedInput
+  guestSnapshot?: Prisma.GuestBookingSnapshotUncheckedUpdateOneWithoutBookingNestedInput
+  guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
+  claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingCreateWithoutMessagesInput = {
+  id?: string
+  bookingNumber?: string | null
+  source?: $Enums.BookingSource
+  packageQuantity?: number
+  departureTime?: string | null
+  pickupLocation?: string | null
+  packagePriceSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pickupSurcharge?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  proposedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  finalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositRequiredAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.BookingStatus
+  requiresApproval?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  paymentStatus?: $Enums.PaymentStatus
+  operatorPaymentStatus?: $Enums.OperatorPaymentStatus
+  fulfillmentStatus?: $Enums.FulfillmentStatus
+  notes?: string | null
+  internalNotes?: string | null
+  isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
+  assignedStaff?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
+  availability?: Prisma.ServiceAvailabilityCreateNestedOneWithoutBookingsInput
+  package?: Prisma.ServicePackageCreateNestedOneWithoutBookingsInput
+  timeSlot?: Prisma.ServiceTimeSlotCreateNestedOneWithoutBookingsInput
+  pickupZone?: Prisma.PickupZoneCreateNestedOneWithoutBookingsInput
+  customer: Prisma.UserCreateNestedOneWithoutCustomerBookingsInput
+  service: Prisma.ServiceCreateNestedOneWithoutBookingsInput
+  operator?: Prisma.OperatorCreateNestedOneWithoutBookingsInput
+  history?: Prisma.BookingHistoryCreateNestedManyWithoutBookingInput
+  commission?: Prisma.CommissionCreateNestedOneWithoutBookingInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
+  operatorPaymentAllocations?: Prisma.OperatorPaymentAllocationCreateNestedManyWithoutBookingInput
+  paymentLinks?: Prisma.PaymentLinkCreateNestedManyWithoutBookingInput
+  priceApproval?: Prisma.PriceApprovalCreateNestedOneWithoutBookingInput
+  discountRequests?: Prisma.StaffDiscountRequestCreateNestedManyWithoutBookingInput
+  discountAuditEvents?: Prisma.StaffDiscountAuditEventCreateNestedManyWithoutBookingInput
+  stripeWebhookEvents?: Prisma.StripeWebhookEventCreateNestedManyWithoutBookingInput
+  affiliateAttribution?: Prisma.AffiliateBookingAttributionCreateNestedOneWithoutBookingInput
+  affiliateCommissions?: Prisma.AffiliateCommissionCreateNestedManyWithoutBookingInput
+  guestSnapshot?: Prisma.GuestBookingSnapshotCreateNestedOneWithoutBookingInput
+  guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
+  claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutMessagesInput = {
+  id?: string
+  bookingNumber?: string | null
+  customerId: string
+  agentId?: string | null
+  createdById?: string | null
+  source?: $Enums.BookingSource
+  serviceId: string
+  operatorId?: string | null
+  availabilityId?: string | null
+  packageId?: string | null
+  packageQuantity?: number
+  timeSlotId?: string | null
+  pickupZoneId?: string | null
+  departureTime?: string | null
+  pickupLocation?: string | null
+  packagePriceSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pickupSurcharge?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  proposedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  finalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositRequiredAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.BookingStatus
+  requiresApproval?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  paymentStatus?: $Enums.PaymentStatus
+  operatorPaymentStatus?: $Enums.OperatorPaymentStatus
+  fulfillmentStatus?: $Enums.FulfillmentStatus
+  notes?: string | null
+  internalNotes?: string | null
+  assignedStaffId?: string | null
+  isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
+  commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
+  operatorPaymentAllocations?: Prisma.OperatorPaymentAllocationUncheckedCreateNestedManyWithoutBookingInput
+  paymentLinks?: Prisma.PaymentLinkUncheckedCreateNestedManyWithoutBookingInput
+  priceApproval?: Prisma.PriceApprovalUncheckedCreateNestedOneWithoutBookingInput
+  discountRequests?: Prisma.StaffDiscountRequestUncheckedCreateNestedManyWithoutBookingInput
+  discountAuditEvents?: Prisma.StaffDiscountAuditEventUncheckedCreateNestedManyWithoutBookingInput
+  stripeWebhookEvents?: Prisma.StripeWebhookEventUncheckedCreateNestedManyWithoutBookingInput
+  affiliateAttribution?: Prisma.AffiliateBookingAttributionUncheckedCreateNestedOneWithoutBookingInput
+  affiliateCommissions?: Prisma.AffiliateCommissionUncheckedCreateNestedManyWithoutBookingInput
+  guestSnapshot?: Prisma.GuestBookingSnapshotUncheckedCreateNestedOneWithoutBookingInput
+  guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
+  claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutMessagesInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutMessagesInput, Prisma.BookingUncheckedCreateWithoutMessagesInput>
+}
+
+export type BookingUpsertWithoutMessagesInput = {
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutMessagesInput, Prisma.BookingUncheckedUpdateWithoutMessagesInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutMessagesInput, Prisma.BookingUncheckedCreateWithoutMessagesInput>
+  where?: Prisma.BookingWhereInput
+}
+
+export type BookingUpdateToOneWithWhereWithoutMessagesInput = {
+  where?: Prisma.BookingWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutMessagesInput, Prisma.BookingUncheckedUpdateWithoutMessagesInput>
+}
+
+export type BookingUpdateWithoutMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumBookingSourceFieldUpdateOperationsInput | $Enums.BookingSource
+  packageQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  departureTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickupLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packagePriceSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pickupSurcharge?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  proposedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  finalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositRequiredAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  operatorPaymentStatus?: Prisma.EnumOperatorPaymentStatusFieldUpdateOperationsInput | $Enums.OperatorPaymentStatus
+  fulfillmentStatus?: Prisma.EnumFulfillmentStatusFieldUpdateOperationsInput | $Enums.FulfillmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
+  assignedStaff?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
+  availability?: Prisma.ServiceAvailabilityUpdateOneWithoutBookingsNestedInput
+  package?: Prisma.ServicePackageUpdateOneWithoutBookingsNestedInput
+  timeSlot?: Prisma.ServiceTimeSlotUpdateOneWithoutBookingsNestedInput
+  pickupZone?: Prisma.PickupZoneUpdateOneWithoutBookingsNestedInput
+  customer?: Prisma.UserUpdateOneRequiredWithoutCustomerBookingsNestedInput
+  service?: Prisma.ServiceUpdateOneRequiredWithoutBookingsNestedInput
+  operator?: Prisma.OperatorUpdateOneWithoutBookingsNestedInput
+  history?: Prisma.BookingHistoryUpdateManyWithoutBookingNestedInput
+  commission?: Prisma.CommissionUpdateOneWithoutBookingNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
+  operatorPaymentAllocations?: Prisma.OperatorPaymentAllocationUpdateManyWithoutBookingNestedInput
+  paymentLinks?: Prisma.PaymentLinkUpdateManyWithoutBookingNestedInput
+  priceApproval?: Prisma.PriceApprovalUpdateOneWithoutBookingNestedInput
+  discountRequests?: Prisma.StaffDiscountRequestUpdateManyWithoutBookingNestedInput
+  discountAuditEvents?: Prisma.StaffDiscountAuditEventUpdateManyWithoutBookingNestedInput
+  stripeWebhookEvents?: Prisma.StripeWebhookEventUpdateManyWithoutBookingNestedInput
+  affiliateAttribution?: Prisma.AffiliateBookingAttributionUpdateOneWithoutBookingNestedInput
+  affiliateCommissions?: Prisma.AffiliateCommissionUpdateManyWithoutBookingNestedInput
+  guestSnapshot?: Prisma.GuestBookingSnapshotUpdateOneWithoutBookingNestedInput
+  guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
+  claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  agentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumBookingSourceFieldUpdateOperationsInput | $Enums.BookingSource
+  serviceId?: Prisma.StringFieldUpdateOperationsInput | string
+  operatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  availabilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packageQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  timeSlotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickupZoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departureTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickupLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packagePriceSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pickupSurcharge?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  proposedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  finalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositRequiredAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  operatorPaymentStatus?: Prisma.EnumOperatorPaymentStatusFieldUpdateOperationsInput | $Enums.OperatorPaymentStatus
+  fulfillmentStatus?: Prisma.EnumFulfillmentStatusFieldUpdateOperationsInput | $Enums.FulfillmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
+  commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
   operatorPaymentAllocations?: Prisma.OperatorPaymentAllocationUncheckedUpdateManyWithoutBookingNestedInput
   paymentLinks?: Prisma.PaymentLinkUncheckedUpdateManyWithoutBookingNestedInput
@@ -4404,6 +4841,8 @@ export type BookingCreateWithoutPaymentsInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -4429,6 +4868,7 @@ export type BookingCreateWithoutPaymentsInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutPaymentsInput = {
@@ -4467,6 +4907,8 @@ export type BookingUncheckedCreateWithoutPaymentsInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -4482,6 +4924,7 @@ export type BookingUncheckedCreateWithoutPaymentsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutPaymentsInput = {
@@ -4526,6 +4969,8 @@ export type BookingUpdateWithoutPaymentsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -4551,6 +4996,7 @@ export type BookingUpdateWithoutPaymentsInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutPaymentsInput = {
@@ -4589,6 +5035,8 @@ export type BookingUncheckedUpdateWithoutPaymentsInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -4604,6 +5052,7 @@ export type BookingUncheckedUpdateWithoutPaymentsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutStripeWebhookEventsInput = {
@@ -4632,6 +5081,8 @@ export type BookingCreateWithoutStripeWebhookEventsInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -4657,6 +5108,7 @@ export type BookingCreateWithoutStripeWebhookEventsInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutStripeWebhookEventsInput = {
@@ -4695,6 +5147,8 @@ export type BookingUncheckedCreateWithoutStripeWebhookEventsInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -4710,6 +5164,7 @@ export type BookingUncheckedCreateWithoutStripeWebhookEventsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutStripeWebhookEventsInput = {
@@ -4754,6 +5209,8 @@ export type BookingUpdateWithoutStripeWebhookEventsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -4779,6 +5236,7 @@ export type BookingUpdateWithoutStripeWebhookEventsInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutStripeWebhookEventsInput = {
@@ -4817,6 +5275,8 @@ export type BookingUncheckedUpdateWithoutStripeWebhookEventsInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -4832,6 +5292,7 @@ export type BookingUncheckedUpdateWithoutStripeWebhookEventsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutPaymentLinksInput = {
@@ -4860,6 +5321,8 @@ export type BookingCreateWithoutPaymentLinksInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -4885,6 +5348,7 @@ export type BookingCreateWithoutPaymentLinksInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutPaymentLinksInput = {
@@ -4923,6 +5387,8 @@ export type BookingUncheckedCreateWithoutPaymentLinksInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -4938,6 +5404,7 @@ export type BookingUncheckedCreateWithoutPaymentLinksInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutPaymentLinksInput = {
@@ -4982,6 +5449,8 @@ export type BookingUpdateWithoutPaymentLinksInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -5007,6 +5476,7 @@ export type BookingUpdateWithoutPaymentLinksInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutPaymentLinksInput = {
@@ -5045,6 +5515,8 @@ export type BookingUncheckedUpdateWithoutPaymentLinksInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -5060,6 +5532,7 @@ export type BookingUncheckedUpdateWithoutPaymentLinksInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutOperatorPaymentAllocationsInput = {
@@ -5088,6 +5561,8 @@ export type BookingCreateWithoutOperatorPaymentAllocationsInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -5113,6 +5588,7 @@ export type BookingCreateWithoutOperatorPaymentAllocationsInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutOperatorPaymentAllocationsInput = {
@@ -5151,6 +5627,8 @@ export type BookingUncheckedCreateWithoutOperatorPaymentAllocationsInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -5166,6 +5644,7 @@ export type BookingUncheckedCreateWithoutOperatorPaymentAllocationsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutOperatorPaymentAllocationsInput = {
@@ -5210,6 +5689,8 @@ export type BookingUpdateWithoutOperatorPaymentAllocationsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -5235,6 +5716,7 @@ export type BookingUpdateWithoutOperatorPaymentAllocationsInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutOperatorPaymentAllocationsInput = {
@@ -5273,6 +5755,8 @@ export type BookingUncheckedUpdateWithoutOperatorPaymentAllocationsInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -5288,6 +5772,7 @@ export type BookingUncheckedUpdateWithoutOperatorPaymentAllocationsInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutOperatorInput = {
@@ -5316,6 +5801,8 @@ export type BookingCreateWithoutOperatorInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -5341,6 +5828,7 @@ export type BookingCreateWithoutOperatorInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutOperatorInput = {
@@ -5378,6 +5866,8 @@ export type BookingUncheckedCreateWithoutOperatorInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -5394,6 +5884,7 @@ export type BookingUncheckedCreateWithoutOperatorInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutOperatorInput = {
@@ -5461,6 +5952,8 @@ export type BookingScalarWhereInput = {
   internalNotes?: Prisma.StringNullableFilter<"Booking"> | string | null
   assignedStaffId?: Prisma.StringNullableFilter<"Booking"> | string | null
   isGuest?: Prisma.BoolFilter<"Booking"> | boolean
+  conversationClosedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
+  conversationClosedById?: Prisma.StringNullableFilter<"Booking"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Booking">
 }
 
@@ -5490,6 +5983,8 @@ export type BookingCreateWithoutServiceInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -5515,6 +6010,7 @@ export type BookingCreateWithoutServiceInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutServiceInput = {
@@ -5552,6 +6048,8 @@ export type BookingUncheckedCreateWithoutServiceInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -5568,6 +6066,7 @@ export type BookingUncheckedCreateWithoutServiceInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutServiceInput = {
@@ -5622,6 +6121,8 @@ export type BookingCreateWithoutAvailabilityInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -5647,6 +6148,7 @@ export type BookingCreateWithoutAvailabilityInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutAvailabilityInput = {
@@ -5684,6 +6186,8 @@ export type BookingUncheckedCreateWithoutAvailabilityInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -5700,6 +6204,7 @@ export type BookingUncheckedCreateWithoutAvailabilityInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutAvailabilityInput = {
@@ -5754,6 +6259,8 @@ export type BookingCreateWithoutPackageInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -5779,6 +6286,7 @@ export type BookingCreateWithoutPackageInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutPackageInput = {
@@ -5816,6 +6324,8 @@ export type BookingUncheckedCreateWithoutPackageInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -5832,6 +6342,7 @@ export type BookingUncheckedCreateWithoutPackageInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutPackageInput = {
@@ -5886,6 +6397,8 @@ export type BookingCreateWithoutTimeSlotInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -5911,6 +6424,7 @@ export type BookingCreateWithoutTimeSlotInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutTimeSlotInput = {
@@ -5948,6 +6462,8 @@ export type BookingUncheckedCreateWithoutTimeSlotInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -5964,6 +6480,7 @@ export type BookingUncheckedCreateWithoutTimeSlotInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutTimeSlotInput = {
@@ -6018,6 +6535,8 @@ export type BookingCreateWithoutPickupZoneInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -6043,6 +6562,7 @@ export type BookingCreateWithoutPickupZoneInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutPickupZoneInput = {
@@ -6080,6 +6600,8 @@ export type BookingUncheckedCreateWithoutPickupZoneInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -6096,6 +6618,7 @@ export type BookingUncheckedCreateWithoutPickupZoneInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutPickupZoneInput = {
@@ -6150,6 +6673,8 @@ export type BookingCreateWithoutAgentInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
   assignedStaff?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
@@ -6175,6 +6700,7 @@ export type BookingCreateWithoutAgentInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutAgentInput = {
@@ -6212,6 +6738,8 @@ export type BookingUncheckedCreateWithoutAgentInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -6228,6 +6756,7 @@ export type BookingUncheckedCreateWithoutAgentInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutAgentInput = {
@@ -6266,6 +6795,8 @@ export type BookingCreateWithoutCreatedByInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   assignedStaff?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
@@ -6291,6 +6822,7 @@ export type BookingCreateWithoutCreatedByInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutCreatedByInput = {
@@ -6328,6 +6860,8 @@ export type BookingUncheckedCreateWithoutCreatedByInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -6344,6 +6878,7 @@ export type BookingUncheckedCreateWithoutCreatedByInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutCreatedByInput = {
@@ -6382,6 +6917,8 @@ export type BookingCreateWithoutAssignedStaffInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -6407,6 +6944,7 @@ export type BookingCreateWithoutAssignedStaffInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutAssignedStaffInput = {
@@ -6444,6 +6982,8 @@ export type BookingUncheckedCreateWithoutAssignedStaffInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -6460,6 +7000,7 @@ export type BookingUncheckedCreateWithoutAssignedStaffInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutAssignedStaffInput = {
@@ -6498,6 +7039,8 @@ export type BookingCreateWithoutCustomerInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserCreateNestedOneWithoutAgentBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
@@ -6523,6 +7066,7 @@ export type BookingCreateWithoutCustomerInput = {
   guestTokens?: Prisma.GuestBookingTokenCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutCustomerInput = {
@@ -6560,6 +7104,8 @@ export type BookingUncheckedCreateWithoutCustomerInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedCreateNestedManyWithoutBookingInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutBookingInput
@@ -6576,6 +7122,7 @@ export type BookingUncheckedCreateWithoutCustomerInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedCreateNestedManyWithoutBookingInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+  messages?: Prisma.BookingMessageUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutCustomerInput = {
@@ -6687,6 +7234,8 @@ export type BookingCreateManyOperatorInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -6716,6 +7265,8 @@ export type BookingUpdateWithoutOperatorInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -6741,6 +7292,7 @@ export type BookingUpdateWithoutOperatorInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutOperatorInput = {
@@ -6778,6 +7330,8 @@ export type BookingUncheckedUpdateWithoutOperatorInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -6794,6 +7348,7 @@ export type BookingUncheckedUpdateWithoutOperatorInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutOperatorInput = {
@@ -6831,6 +7386,8 @@ export type BookingUncheckedUpdateManyWithoutOperatorInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -6869,6 +7426,8 @@ export type BookingCreateManyServiceInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -6898,6 +7457,8 @@ export type BookingUpdateWithoutServiceInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -6923,6 +7484,7 @@ export type BookingUpdateWithoutServiceInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutServiceInput = {
@@ -6960,6 +7522,8 @@ export type BookingUncheckedUpdateWithoutServiceInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -6976,6 +7540,7 @@ export type BookingUncheckedUpdateWithoutServiceInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutServiceInput = {
@@ -7013,6 +7578,8 @@ export type BookingUncheckedUpdateManyWithoutServiceInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7051,6 +7618,8 @@ export type BookingCreateManyAvailabilityInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7080,6 +7649,8 @@ export type BookingUpdateWithoutAvailabilityInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -7105,6 +7676,7 @@ export type BookingUpdateWithoutAvailabilityInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutAvailabilityInput = {
@@ -7142,6 +7714,8 @@ export type BookingUncheckedUpdateWithoutAvailabilityInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -7158,6 +7732,7 @@ export type BookingUncheckedUpdateWithoutAvailabilityInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutAvailabilityInput = {
@@ -7195,6 +7770,8 @@ export type BookingUncheckedUpdateManyWithoutAvailabilityInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7233,6 +7810,8 @@ export type BookingCreateManyPackageInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7262,6 +7841,8 @@ export type BookingUpdateWithoutPackageInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -7287,6 +7868,7 @@ export type BookingUpdateWithoutPackageInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutPackageInput = {
@@ -7324,6 +7906,8 @@ export type BookingUncheckedUpdateWithoutPackageInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -7340,6 +7924,7 @@ export type BookingUncheckedUpdateWithoutPackageInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutPackageInput = {
@@ -7377,6 +7962,8 @@ export type BookingUncheckedUpdateManyWithoutPackageInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7415,6 +8002,8 @@ export type BookingCreateManyTimeSlotInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7444,6 +8033,8 @@ export type BookingUpdateWithoutTimeSlotInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -7469,6 +8060,7 @@ export type BookingUpdateWithoutTimeSlotInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutTimeSlotInput = {
@@ -7506,6 +8098,8 @@ export type BookingUncheckedUpdateWithoutTimeSlotInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -7522,6 +8116,7 @@ export type BookingUncheckedUpdateWithoutTimeSlotInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutTimeSlotInput = {
@@ -7559,6 +8154,8 @@ export type BookingUncheckedUpdateManyWithoutTimeSlotInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7597,6 +8194,8 @@ export type BookingCreateManyPickupZoneInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7626,6 +8225,8 @@ export type BookingUpdateWithoutPickupZoneInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -7651,6 +8252,7 @@ export type BookingUpdateWithoutPickupZoneInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutPickupZoneInput = {
@@ -7688,6 +8290,8 @@ export type BookingUncheckedUpdateWithoutPickupZoneInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -7704,6 +8308,7 @@ export type BookingUncheckedUpdateWithoutPickupZoneInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutPickupZoneInput = {
@@ -7741,6 +8346,8 @@ export type BookingUncheckedUpdateManyWithoutPickupZoneInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7779,6 +8386,8 @@ export type BookingCreateManyAgentInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7817,6 +8426,8 @@ export type BookingCreateManyCreatedByInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7855,6 +8466,8 @@ export type BookingCreateManyAssignedStaffInput = {
   notes?: string | null
   internalNotes?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7893,6 +8506,8 @@ export type BookingCreateManyCustomerInput = {
   internalNotes?: string | null
   assignedStaffId?: string | null
   isGuest?: boolean
+  conversationClosedAt?: Date | string | null
+  conversationClosedById?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -7922,6 +8537,8 @@ export type BookingUpdateWithoutAgentInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
   assignedStaff?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
@@ -7947,6 +8564,7 @@ export type BookingUpdateWithoutAgentInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutAgentInput = {
@@ -7984,6 +8602,8 @@ export type BookingUncheckedUpdateWithoutAgentInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -8000,6 +8620,7 @@ export type BookingUncheckedUpdateWithoutAgentInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutAgentInput = {
@@ -8037,6 +8658,8 @@ export type BookingUncheckedUpdateManyWithoutAgentInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -8066,6 +8689,8 @@ export type BookingUpdateWithoutCreatedByInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   assignedStaff?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
@@ -8091,6 +8716,7 @@ export type BookingUpdateWithoutCreatedByInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutCreatedByInput = {
@@ -8128,6 +8754,8 @@ export type BookingUncheckedUpdateWithoutCreatedByInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -8144,6 +8772,7 @@ export type BookingUncheckedUpdateWithoutCreatedByInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutCreatedByInput = {
@@ -8181,6 +8810,8 @@ export type BookingUncheckedUpdateManyWithoutCreatedByInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -8210,6 +8841,8 @@ export type BookingUpdateWithoutAssignedStaffInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -8235,6 +8868,7 @@ export type BookingUpdateWithoutAssignedStaffInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutAssignedStaffInput = {
@@ -8272,6 +8906,8 @@ export type BookingUncheckedUpdateWithoutAssignedStaffInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -8288,6 +8924,7 @@ export type BookingUncheckedUpdateWithoutAssignedStaffInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutAssignedStaffInput = {
@@ -8325,6 +8962,8 @@ export type BookingUncheckedUpdateManyWithoutAssignedStaffInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -8354,6 +8993,8 @@ export type BookingUpdateWithoutCustomerInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   agent?: Prisma.UserUpdateOneWithoutAgentBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
@@ -8379,6 +9020,7 @@ export type BookingUpdateWithoutCustomerInput = {
   guestTokens?: Prisma.GuestBookingTokenUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutCustomerInput = {
@@ -8416,6 +9058,8 @@ export type BookingUncheckedUpdateWithoutCustomerInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   history?: Prisma.BookingHistoryUncheckedUpdateManyWithoutBookingNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutBookingNestedInput
@@ -8432,6 +9076,7 @@ export type BookingUncheckedUpdateWithoutCustomerInput = {
   guestTokens?: Prisma.GuestBookingTokenUncheckedUpdateManyWithoutBookingNestedInput
   claimAudits?: Prisma.BookingClaimAuditUncheckedUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+  messages?: Prisma.BookingMessageUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutCustomerInput = {
@@ -8469,6 +9114,8 @@ export type BookingUncheckedUpdateManyWithoutCustomerInput = {
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedStaffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  conversationClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversationClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -8489,6 +9136,7 @@ export type BookingCountOutputType = {
   guestTokens: number
   claimAudits: number
   invoices: number
+  messages: number
 }
 
 export type BookingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -8503,6 +9151,7 @@ export type BookingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   guestTokens?: boolean | BookingCountOutputTypeCountGuestTokensArgs
   claimAudits?: boolean | BookingCountOutputTypeCountClaimAuditsArgs
   invoices?: boolean | BookingCountOutputTypeCountInvoicesArgs
+  messages?: boolean | BookingCountOutputTypeCountMessagesArgs
 }
 
 /**
@@ -8592,6 +9241,13 @@ export type BookingCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Type
   where?: Prisma.InvoiceWhereInput
 }
 
+/**
+ * BookingCountOutputType without action
+ */
+export type BookingCountOutputTypeCountMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingMessageWhereInput
+}
+
 
 export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -8629,6 +9285,8 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   internalNotes?: boolean
   assignedStaffId?: boolean
   isGuest?: boolean
+  conversationClosedAt?: boolean
+  conversationClosedById?: boolean
   metadata?: boolean
   agent?: boolean | Prisma.Booking$agentArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
@@ -8655,6 +9313,7 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   guestTokens?: boolean | Prisma.Booking$guestTokensArgs<ExtArgs>
   claimAudits?: boolean | Prisma.Booking$claimAuditsArgs<ExtArgs>
   invoices?: boolean | Prisma.Booking$invoicesArgs<ExtArgs>
+  messages?: boolean | Prisma.Booking$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.BookingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
@@ -8694,6 +9353,8 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   internalNotes?: boolean
   assignedStaffId?: boolean
   isGuest?: boolean
+  conversationClosedAt?: boolean
+  conversationClosedById?: boolean
   metadata?: boolean
   agent?: boolean | Prisma.Booking$agentArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
@@ -8743,6 +9404,8 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   internalNotes?: boolean
   assignedStaffId?: boolean
   isGuest?: boolean
+  conversationClosedAt?: boolean
+  conversationClosedById?: boolean
   metadata?: boolean
   agent?: boolean | Prisma.Booking$agentArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
@@ -8792,10 +9455,12 @@ export type BookingSelectScalar = {
   internalNotes?: boolean
   assignedStaffId?: boolean
   isGuest?: boolean
+  conversationClosedAt?: boolean
+  conversationClosedById?: boolean
   metadata?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingNumber" | "customerId" | "agentId" | "createdById" | "source" | "serviceId" | "operatorId" | "availabilityId" | "packageId" | "packageQuantity" | "timeSlotId" | "pickupZoneId" | "departureTime" | "pickupLocation" | "packagePriceSnapshot" | "netPriceSnapshot" | "pickupSurcharge" | "taxAmount" | "currency" | "basePrice" | "proposedPrice" | "finalPrice" | "depositRequiredAmount" | "status" | "requiresApproval" | "createdAt" | "updatedAt" | "paymentStatus" | "operatorPaymentStatus" | "fulfillmentStatus" | "notes" | "internalNotes" | "assignedStaffId" | "isGuest" | "metadata", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingNumber" | "customerId" | "agentId" | "createdById" | "source" | "serviceId" | "operatorId" | "availabilityId" | "packageId" | "packageQuantity" | "timeSlotId" | "pickupZoneId" | "departureTime" | "pickupLocation" | "packagePriceSnapshot" | "netPriceSnapshot" | "pickupSurcharge" | "taxAmount" | "currency" | "basePrice" | "proposedPrice" | "finalPrice" | "depositRequiredAmount" | "status" | "requiresApproval" | "createdAt" | "updatedAt" | "paymentStatus" | "operatorPaymentStatus" | "fulfillmentStatus" | "notes" | "internalNotes" | "assignedStaffId" | "isGuest" | "conversationClosedAt" | "conversationClosedById" | "metadata", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   agent?: boolean | Prisma.Booking$agentArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
@@ -8822,6 +9487,7 @@ export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   guestTokens?: boolean | Prisma.Booking$guestTokensArgs<ExtArgs>
   claimAudits?: boolean | Prisma.Booking$claimAuditsArgs<ExtArgs>
   invoices?: boolean | Prisma.Booking$invoicesArgs<ExtArgs>
+  messages?: boolean | Prisma.Booking$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.BookingCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BookingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -8877,6 +9543,7 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     guestTokens: Prisma.$GuestBookingTokenPayload<ExtArgs>[]
     claimAudits: Prisma.$BookingClaimAuditPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
+    messages: Prisma.$BookingMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -8917,6 +9584,8 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     internalNotes: string | null
     assignedStaffId: string | null
     isGuest: boolean
+    conversationClosedAt: Date | null
+    conversationClosedById: string | null
     metadata: runtime.JsonValue | null
   }, ExtArgs["result"]["booking"]>
   composites: {}
@@ -9337,6 +10006,7 @@ export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.
   guestTokens<T extends Prisma.Booking$guestTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$guestTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GuestBookingTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   claimAudits<T extends Prisma.Booking$claimAuditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$claimAuditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingClaimAuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Booking$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  messages<T extends Prisma.Booking$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9401,6 +10071,8 @@ export interface BookingFieldRefs {
   readonly internalNotes: Prisma.FieldRef<"Booking", 'String'>
   readonly assignedStaffId: Prisma.FieldRef<"Booking", 'String'>
   readonly isGuest: Prisma.FieldRef<"Booking", 'Boolean'>
+  readonly conversationClosedAt: Prisma.FieldRef<"Booking", 'DateTime'>
+  readonly conversationClosedById: Prisma.FieldRef<"Booking", 'String'>
   readonly metadata: Prisma.FieldRef<"Booking", 'Json'>
 }
     
@@ -10292,6 +10964,30 @@ export type Booking$invoicesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * Booking.messages
+ */
+export type Booking$messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookingMessage
+   */
+  select?: Prisma.BookingMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookingMessage
+   */
+  omit?: Prisma.BookingMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingMessageInclude<ExtArgs> | null
+  where?: Prisma.BookingMessageWhereInput
+  orderBy?: Prisma.BookingMessageOrderByWithRelationInput | Prisma.BookingMessageOrderByWithRelationInput[]
+  cursor?: Prisma.BookingMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookingMessageScalarFieldEnum | Prisma.BookingMessageScalarFieldEnum[]
 }
 
 /**

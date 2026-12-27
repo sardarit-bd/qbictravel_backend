@@ -428,6 +428,7 @@ export const ModelName = {
   CommissionAdjustment: 'CommissionAdjustment',
   Media: 'Media',
   MediaUploadAuth: 'MediaUploadAuth',
+  BookingMessage: 'BookingMessage',
   NotificationSetting: 'NotificationSetting',
   Notification: 'Notification',
   NotificationPreference: 'NotificationPreference',
@@ -467,7 +468,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "affiliate" | "affiliateLink" | "affiliateClick" | "affiliateBookingAttribution" | "affiliateCommission" | "affiliatePayout" | "affiliateSettings" | "affiliateAuditEvent" | "agentProfile" | "passwordResetToken" | "revokedToken" | "session" | "refreshToken" | "emailVerificationToken" | "blogPost" | "pricingRule" | "booking" | "priceApproval" | "bookingHistory" | "staffDiscountRequest" | "staffDiscountAuditEvent" | "guestBookingSnapshot" | "guestBookingToken" | "bookingClaimAudit" | "invoice" | "commissionRule" | "commissionRuleAuditLog" | "commission" | "commissionAdjustment" | "media" | "mediaUploadAuth" | "notificationSetting" | "notification" | "notificationPreference" | "payment" | "stripeWebhookEvent" | "outboxMessage" | "paymentRefund" | "paymentLink" | "operatorPayment" | "operatorPaymentAllocation" | "permission" | "staffPermission" | "operator" | "service" | "serviceAvailability" | "servicePricing" | "servicePackage" | "serviceTimeSlot" | "pickupZone" | "serviceDraftRevision" | "servicePickupZoneAssignment" | "systemSetting" | "settingAuditLog" | "user"
+    modelProps: "affiliate" | "affiliateLink" | "affiliateClick" | "affiliateBookingAttribution" | "affiliateCommission" | "affiliatePayout" | "affiliateSettings" | "affiliateAuditEvent" | "agentProfile" | "passwordResetToken" | "revokedToken" | "session" | "refreshToken" | "emailVerificationToken" | "blogPost" | "pricingRule" | "booking" | "priceApproval" | "bookingHistory" | "staffDiscountRequest" | "staffDiscountAuditEvent" | "guestBookingSnapshot" | "guestBookingToken" | "bookingClaimAudit" | "invoice" | "commissionRule" | "commissionRuleAuditLog" | "commission" | "commissionAdjustment" | "media" | "mediaUploadAuth" | "bookingMessage" | "notificationSetting" | "notification" | "notificationPreference" | "payment" | "stripeWebhookEvent" | "outboxMessage" | "paymentRefund" | "paymentLink" | "operatorPayment" | "operatorPaymentAllocation" | "permission" | "staffPermission" | "operator" | "service" | "serviceAvailability" | "servicePricing" | "servicePackage" | "serviceTimeSlot" | "pickupZone" | "serviceDraftRevision" | "servicePickupZoneAssignment" | "systemSetting" | "settingAuditLog" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2765,6 +2766,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BookingMessage: {
+      payload: Prisma.$BookingMessagePayload<ExtArgs>
+      fields: Prisma.BookingMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BookingMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BookingMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.BookingMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BookingMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload>
+        }
+        findMany: {
+          args: Prisma.BookingMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload>[]
+        }
+        create: {
+          args: Prisma.BookingMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload>
+        }
+        createMany: {
+          args: Prisma.BookingMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BookingMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.BookingMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload>
+        }
+        update: {
+          args: Prisma.BookingMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.BookingMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BookingMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BookingMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.BookingMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.BookingMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBookingMessage>
+        }
+        groupBy: {
+          args: Prisma.BookingMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookingMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BookingMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookingMessageCountAggregateOutputType> | number
+        }
+      }
+    }
     NotificationSetting: {
       payload: Prisma.$NotificationSettingPayload<ExtArgs>
       fields: Prisma.NotificationSettingFieldRefs
@@ -4861,6 +4936,8 @@ export const BookingScalarFieldEnum = {
   internalNotes: 'internalNotes',
   assignedStaffId: 'assignedStaffId',
   isGuest: 'isGuest',
+  conversationClosedAt: 'conversationClosedAt',
+  conversationClosedById: 'conversationClosedById',
   metadata: 'metadata'
 } as const
 
@@ -5104,6 +5181,21 @@ export const MediaUploadAuthScalarFieldEnum = {
 } as const
 
 export type MediaUploadAuthScalarFieldEnum = (typeof MediaUploadAuthScalarFieldEnum)[keyof typeof MediaUploadAuthScalarFieldEnum]
+
+
+export const BookingMessageScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  senderRole: 'senderRole',
+  senderUserId: 'senderUserId',
+  senderName: 'senderName',
+  body: 'body',
+  readByAdminAt: 'readByAdminAt',
+  readByCustomerAt: 'readByCustomerAt',
+  createdAt: 'createdAt'
+} as const
+
+export type BookingMessageScalarFieldEnum = (typeof BookingMessageScalarFieldEnum)[keyof typeof BookingMessageScalarFieldEnum]
 
 
 export const NotificationSettingScalarFieldEnum = {
@@ -5977,6 +6069,20 @@ export type ListEnumCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
+ * Reference to a field of type 'MessageSenderRole'
+ */
+export type EnumMessageSenderRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageSenderRole'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageSenderRole[]'
+ */
+export type ListEnumMessageSenderRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageSenderRole[]'>
+    
+
+
+/**
  * Reference to a field of type 'NotificationEvent'
  */
 export type EnumNotificationEventFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationEvent'>
@@ -6395,6 +6501,7 @@ export type GlobalOmitConfig = {
   commissionAdjustment?: Prisma.CommissionAdjustmentOmit
   media?: Prisma.MediaOmit
   mediaUploadAuth?: Prisma.MediaUploadAuthOmit
+  bookingMessage?: Prisma.BookingMessageOmit
   notificationSetting?: Prisma.NotificationSettingOmit
   notification?: Prisma.NotificationOmit
   notificationPreference?: Prisma.NotificationPreferenceOmit

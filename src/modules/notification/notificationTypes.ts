@@ -49,7 +49,9 @@ export type PersistentNotificationType =
   | "agent.payout_processed"
   // Affiliate
   | "affiliate.commission_generated"
-  | "affiliate.payout_processed";
+  | "affiliate.payout_processed"
+  // Messaging
+  | "message.received";
 
 export interface CreateNotificationInput {
   recipientUserId: string;
