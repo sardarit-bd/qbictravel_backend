@@ -222,6 +222,10 @@ export const updateServiceStatusSchema = yup.object({
   status: serviceStatusSchema,
 });
 
+export const updateServiceFeaturedSchema = yup.object({
+  isFeatured: yup.boolean().required("isFeatured is required"),
+});
+
 export const availabilityUpdateSchema = yup.object({
   date: yup.string().matches(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format").required("Date is required"),
   isAvailable: yup.boolean().required("Availability status is required"),
@@ -267,6 +271,15 @@ export const getAdminServicesQuerySchema = yup.object({
     .optional(),
   type: yup.string().oneOf(["HOTEL", "PACKAGE", "TOUR"] as ServiceType[], "Invalid service type").optional(),
   status: yup.string().oneOf(["DRAFT", "PUBLISHED", "UNPUBLISHED"] as ServiceStatus[], "Invalid service status").optional(),
+  isFeatured: yup
+    .boolean()
+    .transform((val, orig) => {
+      if (orig === "" || orig === undefined) return undefined;
+      if (orig === "true" || orig === true) return true;
+      if (orig === "false" || orig === false) return false;
+      return val;
+    })
+    .optional(),
   search: yup.string().trim().optional(),
   q: yup.string().trim().optional(),
   sortBy: yup.string().oneOf(["name", "createdAt", "updatedAt", "status", "relevance"], "Invalid sort field").optional(),

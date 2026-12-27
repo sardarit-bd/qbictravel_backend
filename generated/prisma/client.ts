@@ -112,6 +112,11 @@ export type RefreshToken = Prisma.RefreshTokenModel
  */
 export type EmailVerificationToken = Prisma.EmailVerificationTokenModel
 /**
+ * Model BlogPost
+ * 
+ */
+export type BlogPost = Prisma.BlogPostModel
+/**
  * Model PricingRule
  * 
  */

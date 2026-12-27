@@ -4,7 +4,7 @@ import { prisma } from "../../../../lib/prisma.js";
 
 vi.mock("../../../../lib/prisma.js", () => {
   const tx = {
-    service: { create: vi.fn() },
+    service: { create: vi.fn(), findUnique: vi.fn() },
     servicePricing: { create: vi.fn() },
     serviceAvailability: { upsert: vi.fn() },
     servicePackage: { create: vi.fn() },
@@ -24,6 +24,7 @@ describe("createServiceRecord — Jet Ski Package Creation Hardening", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    tx.service.findUnique.mockResolvedValue(null);
     tx.service.create.mockResolvedValue({
       id: "svc-jetski-7-islands",
       name: "7 Islands Jet Ski Tour Phuket",

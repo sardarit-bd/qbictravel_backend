@@ -37,9 +37,11 @@ export type ServiceSumAggregateOutputType = {
 export type ServiceMinAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
   description: string | null
   type: $Enums.ServiceType | null
   status: $Enums.ServiceStatus | null
+  isFeatured: boolean | null
   pricingType: $Enums.PricingModelType | null
   providerName: string | null
   providerId: string | null
@@ -55,9 +57,11 @@ export type ServiceMinAggregateOutputType = {
 export type ServiceMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
   description: string | null
   type: $Enums.ServiceType | null
   status: $Enums.ServiceStatus | null
+  isFeatured: boolean | null
   pricingType: $Enums.PricingModelType | null
   providerName: string | null
   providerId: string | null
@@ -73,9 +77,11 @@ export type ServiceMaxAggregateOutputType = {
 export type ServiceCountAggregateOutputType = {
   id: number
   name: number
+  slug: number
   description: number
   type: number
   status: number
+  isFeatured: number
   pricingType: number
   providerName: number
   providerId: number
@@ -102,9 +108,11 @@ export type ServiceSumAggregateInputType = {
 export type ServiceMinAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
   description?: true
   type?: true
   status?: true
+  isFeatured?: true
   pricingType?: true
   providerName?: true
   providerId?: true
@@ -120,9 +128,11 @@ export type ServiceMinAggregateInputType = {
 export type ServiceMaxAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
   description?: true
   type?: true
   status?: true
+  isFeatured?: true
   pricingType?: true
   providerName?: true
   providerId?: true
@@ -138,9 +148,11 @@ export type ServiceMaxAggregateInputType = {
 export type ServiceCountAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
   description?: true
   type?: true
   status?: true
+  isFeatured?: true
   pricingType?: true
   providerName?: true
   providerId?: true
@@ -244,9 +256,11 @@ export type ServiceGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ServiceGroupByOutputType = {
   id: string
   name: string
+  slug: string | null
   description: string | null
   type: $Enums.ServiceType
   status: $Enums.ServiceStatus
+  isFeatured: boolean
   pricingType: $Enums.PricingModelType
   providerName: string | null
   providerId: string | null
@@ -286,9 +300,11 @@ export type ServiceWhereInput = {
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   id?: Prisma.StringFilter<"Service"> | string
   name?: Prisma.StringFilter<"Service"> | string
+  slug?: Prisma.StringNullableFilter<"Service"> | string | null
   description?: Prisma.StringNullableFilter<"Service"> | string | null
   type?: Prisma.EnumServiceTypeFilter<"Service"> | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFilter<"Service"> | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFilter<"Service"> | boolean
   pricingType?: Prisma.EnumPricingModelTypeFilter<"Service"> | $Enums.PricingModelType
   providerName?: Prisma.StringNullableFilter<"Service"> | string | null
   providerId?: Prisma.StringNullableFilter<"Service"> | string | null
@@ -315,9 +331,11 @@ export type ServiceWhereInput = {
 export type ServiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  isFeatured?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrderInput | Prisma.SortOrder
   providerId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -343,6 +361,7 @@ export type ServiceOrderByWithRelationInput = {
 
 export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  slug?: string
   AND?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   OR?: Prisma.ServiceWhereInput[]
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
@@ -350,6 +369,7 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Service"> | string | null
   type?: Prisma.EnumServiceTypeFilter<"Service"> | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFilter<"Service"> | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFilter<"Service"> | boolean
   pricingType?: Prisma.EnumPricingModelTypeFilter<"Service"> | $Enums.PricingModelType
   providerName?: Prisma.StringNullableFilter<"Service"> | string | null
   providerId?: Prisma.StringNullableFilter<"Service"> | string | null
@@ -371,14 +391,16 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   revisions?: Prisma.ServiceDraftRevisionListRelationFilter
   pickupAssignments?: Prisma.ServicePickupZoneAssignmentListRelationFilter
   operator?: Prisma.XOR<Prisma.OperatorNullableScalarRelationFilter, Prisma.OperatorWhereInput> | null
-}, "id">
+}, "id" | "slug">
 
 export type ServiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  isFeatured?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrderInput | Prisma.SortOrder
   providerId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -403,9 +425,11 @@ export type ServiceScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ServiceScalarWhereWithAggregatesInput | Prisma.ServiceScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Service"> | string
   name?: Prisma.StringWithAggregatesFilter<"Service"> | string
+  slug?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   type?: Prisma.EnumServiceTypeWithAggregatesFilter<"Service"> | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusWithAggregatesFilter<"Service"> | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
   pricingType?: Prisma.EnumPricingModelTypeWithAggregatesFilter<"Service"> | $Enums.PricingModelType
   providerName?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   providerId?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
@@ -422,9 +446,11 @@ export type ServiceScalarWhereWithAggregatesInput = {
 export type ServiceCreateInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -450,9 +476,11 @@ export type ServiceCreateInput = {
 export type ServiceUncheckedCreateInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -478,9 +506,11 @@ export type ServiceUncheckedCreateInput = {
 export type ServiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -506,9 +536,11 @@ export type ServiceUpdateInput = {
 export type ServiceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -534,9 +566,11 @@ export type ServiceUncheckedUpdateInput = {
 export type ServiceCreateManyInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -553,9 +587,11 @@ export type ServiceCreateManyInput = {
 export type ServiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -571,9 +607,11 @@ export type ServiceUpdateManyMutationInput = {
 export type ServiceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -610,9 +648,11 @@ export type ServiceOrderByRelationAggregateInput = {
 export type ServiceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  isFeatured?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrder
   providerId?: Prisma.SortOrder
@@ -633,9 +673,11 @@ export type ServiceAvgOrderByAggregateInput = {
 export type ServiceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  isFeatured?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrder
   providerId?: Prisma.SortOrder
@@ -651,9 +693,11 @@ export type ServiceMaxOrderByAggregateInput = {
 export type ServiceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  isFeatured?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   providerName?: Prisma.SortOrder
   providerId?: Prisma.SortOrder
@@ -857,9 +901,11 @@ export type ServiceUpdateOneRequiredWithoutPickupAssignmentsNestedInput = {
 export type ServiceCreateWithoutBookingsInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -884,9 +930,11 @@ export type ServiceCreateWithoutBookingsInput = {
 export type ServiceUncheckedCreateWithoutBookingsInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -927,9 +975,11 @@ export type ServiceUpdateToOneWithWhereWithoutBookingsInput = {
 export type ServiceUpdateWithoutBookingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -954,9 +1004,11 @@ export type ServiceUpdateWithoutBookingsInput = {
 export type ServiceUncheckedUpdateWithoutBookingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -981,9 +1033,11 @@ export type ServiceUncheckedUpdateWithoutBookingsInput = {
 export type ServiceCreateWithoutMediaInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1008,9 +1062,11 @@ export type ServiceCreateWithoutMediaInput = {
 export type ServiceUncheckedCreateWithoutMediaInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1051,9 +1107,11 @@ export type ServiceUpdateToOneWithWhereWithoutMediaInput = {
 export type ServiceUpdateWithoutMediaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1078,9 +1136,11 @@ export type ServiceUpdateWithoutMediaInput = {
 export type ServiceUncheckedUpdateWithoutMediaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1105,9 +1165,11 @@ export type ServiceUncheckedUpdateWithoutMediaInput = {
 export type ServiceCreateWithoutOperatorInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1132,9 +1194,11 @@ export type ServiceCreateWithoutOperatorInput = {
 export type ServiceUncheckedCreateWithoutOperatorInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1188,9 +1252,11 @@ export type ServiceScalarWhereInput = {
   NOT?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
   id?: Prisma.StringFilter<"Service"> | string
   name?: Prisma.StringFilter<"Service"> | string
+  slug?: Prisma.StringNullableFilter<"Service"> | string | null
   description?: Prisma.StringNullableFilter<"Service"> | string | null
   type?: Prisma.EnumServiceTypeFilter<"Service"> | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFilter<"Service"> | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFilter<"Service"> | boolean
   pricingType?: Prisma.EnumPricingModelTypeFilter<"Service"> | $Enums.PricingModelType
   providerName?: Prisma.StringNullableFilter<"Service"> | string | null
   providerId?: Prisma.StringNullableFilter<"Service"> | string | null
@@ -1207,9 +1273,11 @@ export type ServiceScalarWhereInput = {
 export type ServiceCreateWithoutAvailabilityInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1234,9 +1302,11 @@ export type ServiceCreateWithoutAvailabilityInput = {
 export type ServiceUncheckedCreateWithoutAvailabilityInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1277,9 +1347,11 @@ export type ServiceUpdateToOneWithWhereWithoutAvailabilityInput = {
 export type ServiceUpdateWithoutAvailabilityInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1304,9 +1376,11 @@ export type ServiceUpdateWithoutAvailabilityInput = {
 export type ServiceUncheckedUpdateWithoutAvailabilityInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1331,9 +1405,11 @@ export type ServiceUncheckedUpdateWithoutAvailabilityInput = {
 export type ServiceCreateWithoutPricingInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1358,9 +1434,11 @@ export type ServiceCreateWithoutPricingInput = {
 export type ServiceUncheckedCreateWithoutPricingInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1401,9 +1479,11 @@ export type ServiceUpdateToOneWithWhereWithoutPricingInput = {
 export type ServiceUpdateWithoutPricingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1428,9 +1508,11 @@ export type ServiceUpdateWithoutPricingInput = {
 export type ServiceUncheckedUpdateWithoutPricingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1455,9 +1537,11 @@ export type ServiceUncheckedUpdateWithoutPricingInput = {
 export type ServiceCreateWithoutPackagesInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1482,9 +1566,11 @@ export type ServiceCreateWithoutPackagesInput = {
 export type ServiceUncheckedCreateWithoutPackagesInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1525,9 +1611,11 @@ export type ServiceUpdateToOneWithWhereWithoutPackagesInput = {
 export type ServiceUpdateWithoutPackagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1552,9 +1640,11 @@ export type ServiceUpdateWithoutPackagesInput = {
 export type ServiceUncheckedUpdateWithoutPackagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1579,9 +1669,11 @@ export type ServiceUncheckedUpdateWithoutPackagesInput = {
 export type ServiceCreateWithoutTimeSlotsInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1606,9 +1698,11 @@ export type ServiceCreateWithoutTimeSlotsInput = {
 export type ServiceUncheckedCreateWithoutTimeSlotsInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1649,9 +1743,11 @@ export type ServiceUpdateToOneWithWhereWithoutTimeSlotsInput = {
 export type ServiceUpdateWithoutTimeSlotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1676,9 +1772,11 @@ export type ServiceUpdateWithoutTimeSlotsInput = {
 export type ServiceUncheckedUpdateWithoutTimeSlotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1703,9 +1801,11 @@ export type ServiceUncheckedUpdateWithoutTimeSlotsInput = {
 export type ServiceCreateWithoutPickupZonesInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1730,9 +1830,11 @@ export type ServiceCreateWithoutPickupZonesInput = {
 export type ServiceUncheckedCreateWithoutPickupZonesInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1773,9 +1875,11 @@ export type ServiceUpdateToOneWithWhereWithoutPickupZonesInput = {
 export type ServiceUpdateWithoutPickupZonesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1800,9 +1904,11 @@ export type ServiceUpdateWithoutPickupZonesInput = {
 export type ServiceUncheckedUpdateWithoutPickupZonesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1827,9 +1933,11 @@ export type ServiceUncheckedUpdateWithoutPickupZonesInput = {
 export type ServiceCreateWithoutRevisionsInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1854,9 +1962,11 @@ export type ServiceCreateWithoutRevisionsInput = {
 export type ServiceUncheckedCreateWithoutRevisionsInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1897,9 +2007,11 @@ export type ServiceUpdateToOneWithWhereWithoutRevisionsInput = {
 export type ServiceUpdateWithoutRevisionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1924,9 +2036,11 @@ export type ServiceUpdateWithoutRevisionsInput = {
 export type ServiceUncheckedUpdateWithoutRevisionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1951,9 +2065,11 @@ export type ServiceUncheckedUpdateWithoutRevisionsInput = {
 export type ServiceCreateWithoutPickupAssignmentsInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -1978,9 +2094,11 @@ export type ServiceCreateWithoutPickupAssignmentsInput = {
 export type ServiceUncheckedCreateWithoutPickupAssignmentsInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -2021,9 +2139,11 @@ export type ServiceUpdateToOneWithWhereWithoutPickupAssignmentsInput = {
 export type ServiceUpdateWithoutPickupAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2048,9 +2168,11 @@ export type ServiceUpdateWithoutPickupAssignmentsInput = {
 export type ServiceUncheckedUpdateWithoutPickupAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2075,9 +2197,11 @@ export type ServiceUncheckedUpdateWithoutPickupAssignmentsInput = {
 export type ServiceCreateManyOperatorInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
   type: $Enums.ServiceType
   status?: $Enums.ServiceStatus
+  isFeatured?: boolean
   pricingType?: $Enums.PricingModelType
   providerName?: string | null
   providerId?: string | null
@@ -2093,9 +2217,11 @@ export type ServiceCreateManyOperatorInput = {
 export type ServiceUpdateWithoutOperatorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2120,9 +2246,11 @@ export type ServiceUpdateWithoutOperatorInput = {
 export type ServiceUncheckedUpdateWithoutOperatorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2147,9 +2275,11 @@ export type ServiceUncheckedUpdateWithoutOperatorInput = {
 export type ServiceUncheckedUpdateManyWithoutOperatorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType
   status?: Prisma.EnumServiceStatusFieldUpdateOperationsInput | $Enums.ServiceStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pricingType?: Prisma.EnumPricingModelTypeFieldUpdateOperationsInput | $Enums.PricingModelType
   providerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2268,9 +2398,11 @@ export type ServiceCountOutputTypeCountPickupAssignmentsArgs<ExtArgs extends run
 export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  slug?: boolean
   description?: boolean
   type?: boolean
   status?: boolean
+  isFeatured?: boolean
   pricingType?: boolean
   providerName?: boolean
   providerId?: boolean
@@ -2298,9 +2430,11 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  slug?: boolean
   description?: boolean
   type?: boolean
   status?: boolean
+  isFeatured?: boolean
   pricingType?: boolean
   providerName?: boolean
   providerId?: boolean
@@ -2318,9 +2452,11 @@ export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  slug?: boolean
   description?: boolean
   type?: boolean
   status?: boolean
+  isFeatured?: boolean
   pricingType?: boolean
   providerName?: boolean
   providerId?: boolean
@@ -2338,9 +2474,11 @@ export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type ServiceSelectScalar = {
   id?: boolean
   name?: boolean
+  slug?: boolean
   description?: boolean
   type?: boolean
   status?: boolean
+  isFeatured?: boolean
   pricingType?: boolean
   providerName?: boolean
   providerId?: boolean
@@ -2354,7 +2492,7 @@ export type ServiceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "type" | "status" | "pricingType" | "providerName" | "providerId" | "operatorId" | "metadata" | "version" | "archivedAt" | "createdById" | "updatedById" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "type" | "status" | "isFeatured" | "pricingType" | "providerName" | "providerId" | "operatorId" | "metadata" | "version" | "archivedAt" | "createdById" | "updatedById" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bookings?: boolean | Prisma.Service$bookingsArgs<ExtArgs>
   media?: boolean | Prisma.Service$mediaArgs<ExtArgs>
@@ -2392,9 +2530,11 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    slug: string | null
     description: string | null
     type: $Enums.ServiceType
     status: $Enums.ServiceStatus
+    isFeatured: boolean
     pricingType: $Enums.PricingModelType
     providerName: string | null
     providerId: string | null
@@ -2841,9 +2981,11 @@ export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.
 export interface ServiceFieldRefs {
   readonly id: Prisma.FieldRef<"Service", 'String'>
   readonly name: Prisma.FieldRef<"Service", 'String'>
+  readonly slug: Prisma.FieldRef<"Service", 'String'>
   readonly description: Prisma.FieldRef<"Service", 'String'>
   readonly type: Prisma.FieldRef<"Service", 'ServiceType'>
   readonly status: Prisma.FieldRef<"Service", 'ServiceStatus'>
+  readonly isFeatured: Prisma.FieldRef<"Service", 'Boolean'>
   readonly pricingType: Prisma.FieldRef<"Service", 'PricingModelType'>
   readonly providerName: Prisma.FieldRef<"Service", 'String'>
   readonly providerId: Prisma.FieldRef<"Service", 'String'>

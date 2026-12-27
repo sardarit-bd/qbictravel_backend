@@ -1,10 +1,28 @@
 import AppError from "../../shared/utils/AppError.js";
 import type { Request, Response, NextFunction } from "express";
 import sendResponse from "../../shared/utils/response.js";
+import { isAdminRole, stripInternalNetPrice } from "../../shared/utils/netPriceSanitizer.js";
 import * as bookingService from "./bookingService.js";
 import { getAttributionFromRequest } from "../affiliate/affiliateAttribution.js";
 import { affiliateService } from "../affiliate/affiliateService.js";
 import { prisma } from "../../lib/prisma.js";
+
+const sendBookingResponse = (
+  req: Request,
+  res: Response,
+  statusCode: number,
+  success: boolean,
+  message: string,
+  data?: unknown
+): void => {
+  sendResponse(
+    res,
+    statusCode,
+    success,
+    message,
+    stripInternalNetPrice(data, isAdminRole(req.user?.role))
+  );
+};
 
 export const createBooking = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
@@ -32,7 +50,7 @@ export const createBooking = async (req: Request, res: Response, next: NextFunct
     }
 
     const status = booking.status === "AWAITING_APPROVAL" ? 202 : 201;
-    sendResponse(res, status, true, "Booking created successfully", booking);
+    sendBookingResponse(req, res, status, true, "Booking created successfully", booking);
   } catch (error) {
     next(error);
   }
@@ -41,7 +59,7 @@ export const createBooking = async (req: Request, res: Response, next: NextFunct
 export const createStaffBooking = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const booking = await bookingService.createStaffBooking(req.body, req.user!.id);
-    sendResponse(res, 201, true, "Booking created successfully", booking);
+    sendBookingResponse(req, res, 201, true, "Booking created successfully", booking);
   } catch (error) {
     next(error);
   }
@@ -103,7 +121,7 @@ export const createGuestBooking = async (req: Request, res: Response, next: Next
       // Non-blocking: never fail booking creation due to attribution
     }
 
-    sendResponse(res, 201, true, "Guest booking created successfully", result);
+    sendBookingResponse(req, res, 201, true, "Guest booking created successfully", result);
   } catch (error) {
     next(error);
   }
@@ -116,7 +134,7 @@ export const updateBookingPrice = async (req: Request, res: Response, next: Next
       req.body,
       req.user!.id
     );
-    sendResponse(res, 200, true, "Booking price updated successfully", booking);
+    sendBookingResponse(req, res, 200, true, "Booking price updated successfully", booking);
   } catch (error) {
     next(error);
   }
@@ -129,7 +147,7 @@ export const reviewBookingPrice = async (req: Request, res: Response, next: Next
       req.body,
       req.user!.id
     );
-    sendResponse(res, 200, true, "Booking price reviewed successfully", booking);
+    sendBookingResponse(req, res, 200, true, "Booking price reviewed successfully", booking);
   } catch (error) {
     next(error);
   }
@@ -138,7 +156,7 @@ export const reviewBookingPrice = async (req: Request, res: Response, next: Next
 export const listPendingReservations = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const result = await bookingService.listAdminPendingReservations(req.query);
-    sendResponse(res, 200, true, "Pending reservations retrieved successfully", result);
+    sendBookingResponse(req, res, 200, true, "Pending reservations retrieved successfully", result);
   } catch (error) {
     next(error);
   }
@@ -147,7 +165,7 @@ export const listPendingReservations = async (req: Request, res: Response, next:
 export const getPendingReservation = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const booking = await bookingService.getAdminPendingReservation(req.params.bookingId as string);
-    sendResponse(res, 200, true, "Pending reservation retrieved successfully", booking);
+    sendBookingResponse(req, res, 200, true, "Pending reservation retrieved successfully", booking);
   } catch (error) {
     next(error);
   }
@@ -161,7 +179,7 @@ export const reviewPendingReservation = async (req: Request, res: Response, next
       req.user!.id
     );
     const message = req.body.action === "CONFIRM" ? "Booking confirmed successfully" : "Booking rejected successfully";
-    sendResponse(res, 200, true, message, updated);
+    sendBookingResponse(req, res, 200, true, message, updated);
   } catch (error) {
     next(error);
   }
@@ -173,7 +191,7 @@ export const getAdminBookingHistory = async (req: Request, res: Response, next: 
       req.params.bookingId as string,
       req.query
     );
-    sendResponse(res, 200, true, "Booking history retrieved successfully", result);
+    sendBookingResponse(req, res, 200, true, "Booking history retrieved successfully", result);
   } catch (error) {
     next(error);
   }
@@ -186,7 +204,7 @@ export const getStaffBookingHistory = async (req: Request, res: Response, next: 
       req.params.bookingId as string,
       req.query
     );
-    sendResponse(res, 200, true, "Booking history retrieved successfully", result);
+    sendBookingResponse(req, res, 200, true, "Booking history retrieved successfully", result);
   } catch (error) {
     next(error);
   }
@@ -199,7 +217,7 @@ export const getAgentBookingHistory = async (req: Request, res: Response, next: 
       req.params.bookingId as string,
       req.query
     );
-    sendResponse(res, 200, true, "Booking history retrieved successfully", result);
+    sendBookingResponse(req, res, 200, true, "Booking history retrieved successfully", result);
   } catch (error) {
     next(error);
   }
@@ -208,7 +226,7 @@ export const getAgentBookingHistory = async (req: Request, res: Response, next: 
 export const listStaffCustomers = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const result = await bookingService.listStaffCustomers(req.query);
-    sendResponse(res, 200, true, "Staff customers retrieved successfully", result);
+    sendBookingResponse(req, res, 200, true, "Staff customers retrieved successfully", result);
   } catch (error) {
     next(error);
   }
@@ -217,7 +235,7 @@ export const listStaffCustomers = async (req: Request, res: Response, next: Next
 export const listStaffCreatedBookings = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const result = await bookingService.listStaffCreatedBookings(req.user!.id, req.query);
-    sendResponse(res, 200, true, "Staff created bookings retrieved successfully", result);
+    sendBookingResponse(req, res, 200, true, "Staff created bookings retrieved successfully", result);
   } catch (error) {
     next(error);
   }
@@ -238,7 +256,7 @@ export const getPublicGuestBookingAccess = async (req: Request, res: Response, n
     res.setHeader("Expires", "0");
 
     const result = await bookingService.getPublicGuestBookingDetails(rawToken);
-    sendResponse(res, 200, true, "Guest booking itinerary retrieved successfully", result);
+    sendBookingResponse(req, res, 200, true, "Guest booking itinerary retrieved successfully", result);
   } catch (error) {
     next(error);
   }
@@ -252,7 +270,7 @@ export const amendStaffBooking = async (req: Request, res: Response, next: NextF
       req.user!.id,
       req.user!.role
     );
-    sendResponse(res, 200, true, "Booking amended successfully", booking);
+    sendBookingResponse(req, res, 200, true, "Booking amended successfully", booking);
   } catch (error) {
     next(error);
   }
@@ -266,7 +284,7 @@ export const cancelStaffBooking = async (req: Request, res: Response, next: Next
       req.user!.role,
       req.body.reason
     );
-    sendResponse(res, 200, true, "Booking cancelled successfully", booking);
+    sendBookingResponse(req, res, 200, true, "Booking cancelled successfully", booking);
   } catch (error) {
     next(error);
   }
@@ -275,7 +293,7 @@ export const cancelStaffBooking = async (req: Request, res: Response, next: Next
 export const getAdminActivityHistory = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const result = await bookingService.getAdminActivityHistory(req.query as any);
-    sendResponse(res, 200, true, "Activity history retrieved successfully", result);
+    sendBookingResponse(req, res, 200, true, "Activity history retrieved successfully", result);
   } catch (error) {
     next(error);
   }
@@ -284,7 +302,7 @@ export const getAdminActivityHistory = async (req: Request, res: Response, next:
 export const getAdminBookingById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const booking = await bookingService.getAdminBookingById(req.params.bookingId as string);
-    sendResponse(res, 200, true, "Booking details retrieved successfully", booking);
+    sendBookingResponse(req, res, 200, true, "Booking details retrieved successfully", booking);
   } catch (error) {
     next(error);
   }
@@ -293,7 +311,7 @@ export const getAdminBookingById = async (req: Request, res: Response, next: Nex
 export const getStaffBookingById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const booking = await bookingService.getStaffBookingById(req.params.bookingId as string);
-    sendResponse(res, 200, true, "Booking details retrieved successfully", booking);
+    sendBookingResponse(req, res, 200, true, "Booking details retrieved successfully", booking);
   } catch (error) {
     next(error);
   }

@@ -2,6 +2,15 @@ import crypto from "node:crypto";
 import { prisma } from "../../lib/prisma.js";
 import AppError from "../../shared/utils/AppError.js";
 
+export interface CategoryDestinationSummary {
+  id: string;
+  name: string;
+  slug: string;
+  isPublished: boolean;
+  heroImage?: string;
+  description?: string;
+}
+
 export interface TourCategoryRecord {
   id: string;
   slug: string;
@@ -9,10 +18,58 @@ export interface TourCategoryRecord {
   createdAt: string;
   updatedAt: string;
   usageCount?: number;
+  showOnHomepage?: boolean;
+  homepageOrder?: number;
+  homepageTitle?: string;
+  homepageDescription?: string;
+  homepageImage?: string;
+  destinationId?: string | null;
+  destination?: CategoryDestinationSummary | null;
+}
+
+export interface HomepageExperienceSectionContent {
+  eyebrow: string;
+  heading: string;
+  description: string;
+}
+
+export interface PublicHomepageExperienceSection {
+  section: HomepageExperienceSectionContent;
+  categories: PublicHomepageCategoryItem[];
+}
+
+export interface PublicHomepageCategoryItem {
+  id: string;
+  slug: string;
+  name: string;
+  title: string;
+  description: string;
+  image: string;
+  destinationId: string;
+  destinationName: string;
+  destinationSlug: string;
+  href: string;
+}
+
+export interface UpdateTourCategoryHomepageInput {
+  showOnHomepage?: boolean;
+  homepageTitle?: string;
+  homepageDescription?: string;
+  homepageImage?: string;
+  destinationId?: string | null;
 }
 
 const SETTING_CATEGORY = "tour_categories";
 const SETTING_KEY = "tour_categories_registry";
+const DESTINATIONS_SETTING_KEY = "tour_destinations_registry";
+const HOMEPAGE_EXPERIENCE_SECTION_KEY = "homepage_experience_section";
+
+const DEFAULT_HOMEPAGE_EXPERIENCE_SECTION: HomepageExperienceSectionContent = {
+  eyebrow: "EXPLORE BY EXPERIENCE",
+  heading: "Find Your Phuket Experience",
+  description:
+    "From island adventures to private boat trips, explore the experiences available in Phuket.",
+};
 
 const LEGACY_CATEGORY_LABELS: Record<string, string> = {
   "island-tours": "Island Tours",
@@ -65,8 +122,79 @@ function parseRegistryJson(value: string | null | undefined): TourCategoryRecord
   }
 }
 
+async function loadDestinationsMap(): Promise<Map<string, CategoryDestinationSummary>> {
+  const setting = await prisma.systemSetting.findUnique({
+    where: { key: DESTINATIONS_SETTING_KEY },
+  });
+  const map = new Map<string, CategoryDestinationSummary>();
+  if (!setting?.value) return map;
+  try {
+    const parsed = JSON.parse(setting.value);
+    if (!Array.isArray(parsed)) return map;
+    for (const item of parsed) {
+      if (
+        item &&
+        typeof item === "object" &&
+        typeof item.id === "string" &&
+        typeof item.slug === "string" &&
+        typeof item.name === "string"
+      ) {
+        map.set(item.id, {
+          id: item.id,
+          name: item.name,
+          slug: item.slug,
+          isPublished: Boolean(item.isPublished),
+          heroImage: typeof item.heroImage === "string" ? item.heroImage : "",
+          description: typeof item.description === "string" ? item.description : "",
+        });
+      }
+    }
+  } catch {
+    return map;
+  }
+  return map;
+}
+
+function validateHomepageImageUrl(raw: unknown): string {
+  if (raw === undefined || raw === null) return "";
+  if (typeof raw !== "string") {
+    throw new AppError("Homepage image must be a valid URL string", 400);
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  if (trimmed.length > 2048) {
+    throw new AppError("Homepage image URL must be 2048 characters or fewer", 400);
+  }
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new AppError("Homepage image URL must use http, https, or a relative path", 400);
+    }
+    return trimmed;
+  } catch (err) {
+    if (err instanceof AppError) throw err;
+    throw new AppError("Homepage image must be a valid URL or relative path", 400);
+  }
+}
+
+function normalizeHomepageText(raw: unknown, label: string, maxLength: number): string {
+  if (raw === undefined || raw === null) return "";
+  if (typeof raw !== "string") {
+    throw new AppError(`${label} must be a string`, 400);
+  }
+  const trimmed = raw.trim();
+  if (trimmed.length > maxLength) {
+    throw new AppError(`${label} must be ${maxLength} characters or fewer`, 400);
+  }
+  return trimmed;
+}
+
 async function saveRegistry(records: TourCategoryRecord[], actorId?: string): Promise<void> {
-  const serialized = JSON.stringify(records);
+  const sanitized = records.map(({ usageCount: _u, destination: _d, ...rest }) => rest);
+  const serialized = JSON.stringify(sanitized);
   await prisma.systemSetting.upsert({
     where: { key: SETTING_KEY },
     create: {
@@ -153,12 +281,242 @@ export async function listTourCategories(): Promise<TourCategoryRecord[]> {
     }
   }
 
+  const destinationsMap = await loadDestinationsMap();
+
   return records
-    .map((rec) => ({
+    .map((rec, idx) => ({
       ...rec,
+      showOnHomepage: Boolean(rec.showOnHomepage),
+      homepageOrder: typeof rec.homepageOrder === "number" ? rec.homepageOrder : idx,
+      destinationId: rec.destinationId ?? null,
+      destination: rec.destinationId ? destinationsMap.get(rec.destinationId) ?? null : null,
       usageCount: usageBySlug.get(rec.slug) ?? 0,
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function getHomepageExperienceSectionContent(): Promise<HomepageExperienceSectionContent> {
+  const setting = await prisma.systemSetting.findUnique({
+    where: { key: HOMEPAGE_EXPERIENCE_SECTION_KEY },
+  });
+  if (!setting?.value) {
+    return { ...DEFAULT_HOMEPAGE_EXPERIENCE_SECTION };
+  }
+  try {
+    const parsed = JSON.parse(setting.value) as Partial<HomepageExperienceSectionContent>;
+    return {
+      eyebrow:
+        typeof parsed.eyebrow === "string" && parsed.eyebrow.trim()
+          ? parsed.eyebrow.trim()
+          : DEFAULT_HOMEPAGE_EXPERIENCE_SECTION.eyebrow,
+      heading:
+        typeof parsed.heading === "string" && parsed.heading.trim()
+          ? parsed.heading.trim()
+          : DEFAULT_HOMEPAGE_EXPERIENCE_SECTION.heading,
+      description:
+        typeof parsed.description === "string" && parsed.description.trim()
+          ? parsed.description.trim()
+          : DEFAULT_HOMEPAGE_EXPERIENCE_SECTION.description,
+    };
+  } catch {
+    return { ...DEFAULT_HOMEPAGE_EXPERIENCE_SECTION };
+  }
+}
+
+export async function updateHomepageExperienceSectionContent(
+  input: Partial<HomepageExperienceSectionContent>,
+  actorId?: string
+): Promise<HomepageExperienceSectionContent> {
+  const current = await getHomepageExperienceSectionContent();
+  const next: HomepageExperienceSectionContent = {
+    eyebrow:
+      input.eyebrow !== undefined
+        ? normalizeHomepageText(input.eyebrow, "Section eyebrow", 80) ||
+          DEFAULT_HOMEPAGE_EXPERIENCE_SECTION.eyebrow
+        : current.eyebrow,
+    heading:
+      input.heading !== undefined
+        ? normalizeHomepageText(input.heading, "Section heading", 140) ||
+          DEFAULT_HOMEPAGE_EXPERIENCE_SECTION.heading
+        : current.heading,
+    description:
+      input.description !== undefined
+        ? normalizeHomepageText(input.description, "Section description", 400) ||
+          DEFAULT_HOMEPAGE_EXPERIENCE_SECTION.description
+        : current.description,
+  };
+
+  await prisma.systemSetting.upsert({
+    where: { key: HOMEPAGE_EXPERIENCE_SECTION_KEY },
+    create: {
+      category: "homepage",
+      key: HOMEPAGE_EXPERIENCE_SECTION_KEY,
+      value: JSON.stringify(next),
+      description: "Dynamic heading and description for the Homepage Explore by Experience section.",
+      ...(actorId ? { updatedById: actorId } : {}),
+    },
+    update: {
+      value: JSON.stringify(next),
+      ...(actorId ? { updatedById: actorId } : {}),
+    },
+  });
+
+  return next;
+}
+
+export async function reorderHomepageCategories(
+  categoryIds: string[],
+  actorId?: string
+): Promise<TourCategoryRecord[]> {
+  if (!Array.isArray(categoryIds)) {
+    throw new AppError("categoryIds must be an array", 400);
+  }
+  const current = await listTourCategories();
+  const orderMap = new Map<string, number>();
+  categoryIds.forEach((id, index) => {
+    if (typeof id === "string" && id.trim() && !orderMap.has(id.trim())) {
+      orderMap.set(id.trim(), index);
+    }
+  });
+
+  const now = new Date().toISOString();
+  const updated = current.map((cat) => {
+    const nextOrder = orderMap.get(cat.id);
+    if (nextOrder === undefined) return cat;
+    return {
+      ...cat,
+      homepageOrder: nextOrder,
+      updatedAt: now,
+    };
+  });
+
+  await saveRegistry(updated, actorId);
+  return updated;
+}
+
+export async function listPublicHomepageCategories(): Promise<PublicHomepageCategoryItem[]> {
+  const [categories, destinationsMap] = await Promise.all([
+    listTourCategories(),
+    loadDestinationsMap(),
+  ]);
+
+  const sorted = [...categories].sort((a, b) => {
+    const orderA = typeof a.homepageOrder === "number" ? a.homepageOrder : 9999;
+    const orderB = typeof b.homepageOrder === "number" ? b.homepageOrder : 9999;
+    if (orderA !== orderB) return orderA - orderB;
+    return a.name.localeCompare(b.name);
+  });
+
+  const results: PublicHomepageCategoryItem[] = [];
+  for (const cat of sorted) {
+    if (!cat.showOnHomepage) continue;
+    if (!cat.destinationId) continue;
+
+    const dest = destinationsMap.get(cat.destinationId);
+    if (!dest || !dest.isPublished || !dest.slug) continue;
+
+    results.push({
+      id: cat.id,
+      slug: cat.slug,
+      name: cat.name,
+      title: (cat.homepageTitle && cat.homepageTitle.trim()) || cat.name,
+      description:
+        (cat.homepageDescription && cat.homepageDescription.trim()) ||
+        dest.description ||
+        "",
+      image:
+        (cat.homepageImage && cat.homepageImage.trim()) ||
+        dest.heroImage ||
+        "",
+      destinationId: dest.id,
+      destinationName: dest.name,
+      destinationSlug: dest.slug,
+      href: `/tour-destination/${dest.slug}`,
+    });
+  }
+
+  return results;
+}
+
+export async function getPublicHomepageExperienceSection(): Promise<PublicHomepageExperienceSection> {
+  const [section, categories] = await Promise.all([
+    getHomepageExperienceSectionContent(),
+    listPublicHomepageCategories(),
+  ]);
+  return { section, categories };
+}
+
+export async function updateTourCategoryHomepage(
+  categoryId: string,
+  input: UpdateTourCategoryHomepageInput,
+  actorId?: string
+): Promise<TourCategoryRecord> {
+  const current = await listTourCategories();
+  const idx = current.findIndex((c) => c.id === categoryId);
+  if (idx === -1) {
+    throw new AppError("Tour category not found", 404);
+  }
+
+  const existing = current[idx];
+  const destinationsMap = await loadDestinationsMap();
+
+  let nextDestinationId: string | null = existing.destinationId ?? null;
+  if (input.destinationId !== undefined) {
+    if (input.destinationId === null || input.destinationId === "") {
+      nextDestinationId = null;
+    } else if (typeof input.destinationId === "string") {
+      const trimmedDestId = input.destinationId.trim();
+      if (!trimmedDestId) {
+        nextDestinationId = null;
+      } else {
+        if (!destinationsMap.has(trimmedDestId)) {
+          throw new AppError("Selected destination does not exist", 400);
+        }
+        nextDestinationId = trimmedDestId;
+      }
+    } else {
+      throw new AppError("Invalid destinationId", 400);
+    }
+  }
+
+  const nextShowOnHomepage =
+    input.showOnHomepage !== undefined
+      ? Boolean(input.showOnHomepage)
+      : Boolean(existing.showOnHomepage);
+
+  const nextTitle =
+    input.homepageTitle !== undefined
+      ? normalizeHomepageText(input.homepageTitle, "Homepage title", 120)
+      : existing.homepageTitle ?? "";
+
+  const nextDescription =
+    input.homepageDescription !== undefined
+      ? normalizeHomepageText(input.homepageDescription, "Homepage description", 400)
+      : existing.homepageDescription ?? "";
+
+  const nextImage =
+    input.homepageImage !== undefined
+      ? validateHomepageImageUrl(input.homepageImage)
+      : existing.homepageImage ?? "";
+
+  const updated: TourCategoryRecord = {
+    ...existing,
+    showOnHomepage: nextShowOnHomepage,
+    homepageTitle: nextTitle,
+    homepageDescription: nextDescription,
+    homepageImage: nextImage,
+    destinationId: nextDestinationId,
+    updatedAt: new Date().toISOString(),
+  };
+
+  const nextList = [...current];
+  nextList[idx] = updated;
+  await saveRegistry(nextList, actorId);
+
+  return {
+    ...updated,
+    destination: nextDestinationId ? destinationsMap.get(nextDestinationId) ?? null : null,
+  };
 }
 
 export async function createTourCategory(

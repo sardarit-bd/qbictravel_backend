@@ -1,5 +1,10 @@
 import type { Request, Response, NextFunction } from "express";
 import sendResponse from "../../shared/utils/response.js";
+import {
+  isAdminRole,
+  stripInternalNetPrice,
+  stripUnauthorizedNetPriceInput,
+} from "../../shared/utils/netPriceSanitizer.js";
 import * as serviceService from "./serviceService.js";
 import type {
   CreateServiceInput,
@@ -27,6 +32,12 @@ export const getServices = async (req: Request, res: Response, next: NextFunctio
       page: req.query.page ? Number(req.query.page) : undefined,
       limit: req.query.limit ? Number(req.query.limit) : undefined,
       type: req.query.type as any,
+      isFeatured:
+        req.query.isFeatured === "true"
+          ? true
+          : req.query.isFeatured === "false"
+          ? false
+          : undefined,
       search: (req.query.search || req.query.q) as string | undefined,
       categories: categories as any,
       destinations: destinations as any,
@@ -36,7 +47,7 @@ export const getServices = async (req: Request, res: Response, next: NextFunctio
       sortOrder: req.query.sortOrder as any,
     };
     const result = await serviceService.getPublishedServices(query);
-    sendResponse(res, 200, true, "Services retrieved successfully", result);
+    sendResponse(res, 200, true, "Services retrieved successfully", stripInternalNetPrice(result, false));
   } catch (error) {
     next(error);
   }
@@ -46,7 +57,7 @@ export const getService = async (req: Request, res: Response, next: NextFunction
   try {
     const serviceId = req.params.serviceId as string;
     const service = await serviceService.getServiceDetails(serviceId, false);
-    sendResponse(res, 200, true, "Service details retrieved successfully", service);
+    sendResponse(res, 200, true, "Service details retrieved successfully", stripInternalNetPrice(service, false));
   } catch (error) {
     next(error);
   }
@@ -66,7 +77,7 @@ export const getServicePricing = async (req: Request, res: Response, next: NextF
   try {
     const serviceId = req.params.serviceId as string;
     const pricing = await serviceService.getServicePricing(serviceId, false);
-    sendResponse(res, 200, true, "Pricing retrieved successfully", pricing);
+    sendResponse(res, 200, true, "Pricing retrieved successfully", stripInternalNetPrice(pricing, false));
   } catch (error) {
     next(error);
   }
@@ -80,13 +91,27 @@ export const getAdminServices = async (req: Request, res: Response, next: NextFu
       limit: rawQuery.limit !== undefined ? Number(rawQuery.limit) : undefined,
       type: rawQuery.type as any,
       status: rawQuery.status as any,
+      isFeatured:
+        typeof rawQuery.isFeatured === "boolean"
+          ? rawQuery.isFeatured
+          : rawQuery.isFeatured === "true"
+          ? true
+          : rawQuery.isFeatured === "false"
+          ? false
+          : undefined,
       search: (rawQuery.search || rawQuery.q) as string | undefined,
       q: rawQuery.q as string | undefined,
       sortBy: rawQuery.sortBy as any,
       sortOrder: rawQuery.sortOrder as any,
     };
     const result = await serviceService.getAdminServices(query);
-    sendResponse(res, 200, true, "Admin services retrieved successfully", result);
+    sendResponse(
+      res,
+      200,
+      true,
+      "Admin services retrieved successfully",
+      stripInternalNetPrice(result, isAdminRole(req.user?.role))
+    );
   } catch (error) {
     next(error);
   }
@@ -104,9 +129,10 @@ export const bulkUpdateServiceStatus = async (req: Request, res: Response, next:
 
 export const createService = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const data: CreateServiceInput = req.body;
+    const admin = isAdminRole(req.user?.role);
+    const data: CreateServiceInput = stripUnauthorizedNetPriceInput(req.body, admin);
     const service = await serviceService.createNewService(data);
-    sendResponse(res, 201, true, "Service created successfully", service);
+    sendResponse(res, 201, true, "Service created successfully", stripInternalNetPrice(service, admin));
   } catch (error) {
     next(error);
   }
@@ -115,8 +141,9 @@ export const createService = async (req: Request, res: Response, next: NextFunct
 export const getAdminService = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const serviceId = req.params.serviceId as string;
+    const admin = isAdminRole(req.user?.role);
     const service = await serviceService.getServiceDetails(serviceId, true);
-    sendResponse(res, 200, true, "Admin service details retrieved successfully", service);
+    sendResponse(res, 200, true, "Admin service details retrieved successfully", stripInternalNetPrice(service, admin));
   } catch (error) {
     next(error);
   }
@@ -125,9 +152,10 @@ export const getAdminService = async (req: Request, res: Response, next: NextFun
 export const updateService = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const serviceId = req.params.serviceId as string;
-    const data: UpdateServiceInput = req.body;
+    const admin = isAdminRole(req.user?.role);
+    const data: UpdateServiceInput = stripUnauthorizedNetPriceInput(req.body, admin);
     const service = await serviceService.updateExistingService(serviceId, data);
-    sendResponse(res, 200, true, "Service updated successfully", service);
+    sendResponse(res, 200, true, "Service updated successfully", stripInternalNetPrice(service, admin));
   } catch (error) {
     next(error);
   }
@@ -139,6 +167,24 @@ export const updateServiceStatus = async (req: Request, res: Response, next: Nex
     const data: UpdateServiceStatusInput = req.body;
     const service = await serviceService.changeServiceStatus(serviceId, data);
     sendResponse(res, 200, true, "Service status updated successfully", service);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateServiceFeatured = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const serviceId = req.params.serviceId as string;
+    const { isFeatured } = req.body as { isFeatured: boolean };
+    const actorId = (req as any).user?.id as string | undefined;
+    const service = await serviceService.setServiceFeatured(serviceId, isFeatured, actorId);
+    sendResponse(
+      res,
+      200,
+      true,
+      isFeatured ? "Service marked as featured" : "Service removed from featured",
+      service
+    );
   } catch (error) {
     next(error);
   }
@@ -170,8 +216,9 @@ export const updateAdminAvailability = async (req: Request, res: Response, next:
 export const getAdminPricing = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const serviceId = req.params.serviceId as string;
+    const admin = isAdminRole(req.user?.role);
     const pricing = await serviceService.getServicePricing(serviceId, true);
-    sendResponse(res, 200, true, "Admin pricing retrieved successfully", pricing);
+    sendResponse(res, 200, true, "Admin pricing retrieved successfully", stripInternalNetPrice(pricing, admin));
   } catch (error) {
     next(error);
   }
@@ -180,9 +227,10 @@ export const getAdminPricing = async (req: Request, res: Response, next: NextFun
 export const updateAdminPricing = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const serviceId = req.params.serviceId as string;
-    const data: PricingUpdateInput = req.body;
+    const admin = isAdminRole(req.user?.role);
+    const data: PricingUpdateInput = stripUnauthorizedNetPriceInput(req.body, admin);
     const pricing = await serviceService.updateServicePricingManual(serviceId, data);
-    sendResponse(res, 200, true, "Pricing updated successfully", pricing);
+    sendResponse(res, 200, true, "Pricing updated successfully", stripInternalNetPrice(pricing, admin));
   } catch (error) {
     next(error);
   }
@@ -205,9 +253,10 @@ export const deleteAdminService = async (req: Request, res: Response, next: Next
 export const getServicePackages = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const serviceId = req.params.serviceId as string;
-    const isAdmin = req.user?.role === "admin" || req.user?.role === "staff";
-    const packages = await serviceService.getServicePackages(serviceId, isAdmin);
-    sendResponse(res, 200, true, "Service packages retrieved successfully", packages);
+    const admin = isAdminRole(req.user?.role);
+    const isStaffOrAdmin = admin || req.user?.role === "staff";
+    const packages = await serviceService.getServicePackages(serviceId, isStaffOrAdmin);
+    sendResponse(res, 200, true, "Service packages retrieved successfully", stripInternalNetPrice(packages, admin));
   } catch (error) {
     next(error);
   }
@@ -216,8 +265,12 @@ export const getServicePackages = async (req: Request, res: Response, next: Next
 export const createAdminServicePackage = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const serviceId = req.params.serviceId as string;
-    const pkg = await serviceService.createServicePackage(serviceId, req.body);
-    sendResponse(res, 201, true, "Service package created successfully", pkg);
+    const admin = isAdminRole(req.user?.role);
+    const pkg = await serviceService.createServicePackage(
+      serviceId,
+      stripUnauthorizedNetPriceInput(req.body, admin)
+    );
+    sendResponse(res, 201, true, "Service package created successfully", stripInternalNetPrice(pkg, admin));
   } catch (error) {
     next(error);
   }
@@ -226,8 +279,13 @@ export const createAdminServicePackage = async (req: Request, res: Response, nex
 export const updateAdminServicePackage = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { serviceId, packageId } = req.params as { serviceId: string; packageId: string };
-    const pkg = await serviceService.updateServicePackage(serviceId, packageId, req.body);
-    sendResponse(res, 200, true, "Service package updated successfully", pkg);
+    const admin = isAdminRole(req.user?.role);
+    const pkg = await serviceService.updateServicePackage(
+      serviceId,
+      packageId,
+      stripUnauthorizedNetPriceInput(req.body, admin)
+    );
+    sendResponse(res, 200, true, "Service package updated successfully", stripInternalNetPrice(pkg, admin));
   } catch (error) {
     next(error);
   }

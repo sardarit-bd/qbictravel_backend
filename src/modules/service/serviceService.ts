@@ -53,6 +53,18 @@ export const changeServiceStatus = async (id: string, data: UpdateServiceStatusI
   return serviceRepository.updateServiceStatusRecord(id, data);
 };
 
+export const setServiceFeatured = async (
+  id: string,
+  isFeatured: boolean,
+  actorId?: string
+) => {
+  const service = await getServiceDetails(id, true);
+  if (isFeatured && (service as any).archivedAt) {
+    throw new AppError("Archived services cannot be featured", 400);
+  }
+  return serviceRepository.updateServiceFeaturedRecord(id, isFeatured, actorId);
+};
+
 export const getAdminAvailabilityOverview = async (serviceId?: string) => {
   return serviceRepository.findAllAdminAvailability(serviceId);
 };
