@@ -2,6 +2,7 @@ import type { Server as HttpServer } from "node:http";
 import { Server as SocketIOServer, type Socket } from "socket.io";
 import jwt from "jsonwebtoken";
 import env from "../../config/env.js";
+import { getAllowedOrigins } from "../../config/corsOrigins.js";
 import logger from "../../shared/logger/logger.js";
 import {
   findAuthUserById,
@@ -42,24 +43,6 @@ const userRoom = (userId: string) => `user:${userId}`;
 let ioInstance: TypedSocketServer | null = null;
 
 export const getMessageSocketServer = (): TypedSocketServer | null => ioInstance;
-
-const getAllowedOrigins = (): string[] => {
-  const origins = [
-    "http://localhost:3000",
-    "http://192.168.0.105:3000",
-    "https://phukettours.com",
-    "https://www.phukettours.com",
-    "http://72.61.112.137",
-    "https://72.61.112.137",
-    "https://app.whed.sardarit.cloud",
-  ];
-  if (process.env.FRONTEND_URL) {
-    for (const url of process.env.FRONTEND_URL.split(",").map((u) => u.trim()).filter(Boolean)) {
-      if (!origins.includes(url)) origins.push(url);
-    }
-  }
-  return origins;
-};
 
 const parseCookieToken = (cookieHeader?: string): string | null => {
   if (!cookieHeader) return null;

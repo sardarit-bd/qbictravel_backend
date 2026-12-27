@@ -32,9 +32,11 @@ import eventRoutes from "./modules/event/eventRoutes.js";
 import contactRoutes from "./modules/contact/contactRoutes.js";
 import faqRoutes from "./modules/faq/faqRoutes.js";
 import blogRoutes from "./modules/blog/blogRoutes.js";
+import messageRoutes from "./modules/message/messageRoutes.js";
 import { publicAffiliateRouter, affiliatePortalRouter, adminAffiliateRouter, } from "./modules/affiliate/affiliateRoutes.js";
 import { handleStripeWebhook, handlePayPalWebhook, handleOmiseWebhook } from "./modules/payment/paymentController.js";
 import { csrfProtectionMiddleware } from "./shared/middleware/csrfMiddleware.js";
+import { getAllowedOrigins } from "./config/corsOrigins.js";
 const swaggerCustomCss = `
   body {
     background-color: #0000;
@@ -77,26 +79,7 @@ const swaggerCustomCss = `
 const app = express();
 app.set("trust proxy", 1);
 app.use(httpLogger);
-const ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://192.168.0.105:3000",
-    "https://phukettours.com",
-    "https://www.phukettours.com",
-    "http://72.61.112.137",
-    "https://72.61.112.137",
-    "https://app.whed.sardarit.cloud",
-];
-// If FRONTEND_URL is set in environment (e.g., custom deployed frontend or comma-separated list), ensure it is included
-if (process.env.FRONTEND_URL) {
-    const configuredUrls = process.env.FRONTEND_URL.split(",")
-        .map((url) => url.trim())
-        .filter(Boolean);
-    for (const url of configuredUrls) {
-        if (!ALLOWED_ORIGINS.includes(url)) {
-            ALLOWED_ORIGINS.push(url);
-        }
-    }
-}
+const ALLOWED_ORIGINS = getAllowedOrigins();
 // 1. CORS middleware must execute BEFORE all rate limiters and route handlers
 // to ensure every response (including 429 Too Many Requests) includes CORS headers.
 app.use(cors({
@@ -166,6 +149,7 @@ app.use("/api/v1/admin/affiliates", adminAffiliateRouter);
 app.use("/api/v1/contact", contactRoutes);
 app.use("/api/v1", faqRoutes);
 app.use("/api/v1", blogRoutes);
+app.use("/api/v1", messageRoutes);
 app.use("/api/contact", contactRoutes);
 app.use(errorHandler);
 export default app;
