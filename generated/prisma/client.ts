@@ -197,6 +197,11 @@ export type Media = Prisma.MediaModel
  */
 export type MediaUploadAuth = Prisma.MediaUploadAuthModel
 /**
+ * Model BookingMessage
+ * 
+ */
+export type BookingMessage = Prisma.BookingMessageModel
+/**
  * Model NotificationSetting
  * 
  */

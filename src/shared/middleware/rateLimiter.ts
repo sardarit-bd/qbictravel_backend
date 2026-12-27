@@ -72,3 +72,20 @@ export const guestAccessRateLimiter = rateLimit({
     data: null,
   },
 });
+
+/**
+ * Rate limiter for booking message submissions (authenticated and guest).
+ * Allows 30 message submissions per 15-minute window per IP.
+ */
+export const messageSubmissionRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => env.nodeEnv === "test" || req.method === "OPTIONS",
+  message: {
+    success: false,
+    message: "Too many messages sent. Please wait a moment and try again.",
+    data: null,
+  },
+});

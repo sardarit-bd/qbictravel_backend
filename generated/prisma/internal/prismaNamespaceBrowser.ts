@@ -82,6 +82,7 @@ export const ModelName = {
   CommissionAdjustment: 'CommissionAdjustment',
   Media: 'Media',
   MediaUploadAuth: 'MediaUploadAuth',
+  BookingMessage: 'BookingMessage',
   NotificationSetting: 'NotificationSetting',
   Notification: 'Notification',
   NotificationPreference: 'NotificationPreference',
@@ -405,6 +406,8 @@ export const BookingScalarFieldEnum = {
   internalNotes: 'internalNotes',
   assignedStaffId: 'assignedStaffId',
   isGuest: 'isGuest',
+  conversationClosedAt: 'conversationClosedAt',
+  conversationClosedById: 'conversationClosedById',
   metadata: 'metadata'
 } as const
 
@@ -648,6 +651,21 @@ export const MediaUploadAuthScalarFieldEnum = {
 } as const
 
 export type MediaUploadAuthScalarFieldEnum = (typeof MediaUploadAuthScalarFieldEnum)[keyof typeof MediaUploadAuthScalarFieldEnum]
+
+
+export const BookingMessageScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  senderRole: 'senderRole',
+  senderUserId: 'senderUserId',
+  senderName: 'senderName',
+  body: 'body',
+  readByAdminAt: 'readByAdminAt',
+  readByCustomerAt: 'readByCustomerAt',
+  createdAt: 'createdAt'
+} as const
+
+export type BookingMessageScalarFieldEnum = (typeof BookingMessageScalarFieldEnum)[keyof typeof BookingMessageScalarFieldEnum]
 
 
 export const NotificationSettingScalarFieldEnum = {

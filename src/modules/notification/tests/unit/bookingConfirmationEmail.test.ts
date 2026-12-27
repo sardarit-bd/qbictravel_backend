@@ -106,10 +106,17 @@ describe("Customer Booking Confirmation Email Template", () => {
     // Terms & Cancellation Policy
     expect(rendered.html).toContain("Terms &amp; Conditions");
     expect(rendered.html).toContain("Cancellation Policy");
-    expect(rendered.html).toContain("7 days&#39; notice or more: full refund.");
-    expect(rendered.html).toContain("Within 7 days of the tour: 50% refund.");
-    expect(rendered.html).toContain("Within 2 days of the tour: 20% refund.");
-    expect(rendered.html).toContain("Day of tour: no refund.");
+    expect(rendered.html).toContain("By 12:00 (Thailand local time), one day before travel.");
+    expect(rendered.html).toContain("By 15:00 (Thailand local time), one day before travel.");
+    expect(rendered.html).toContain("After 15:00 (Thailand local time), one day before travel: 25% of tour value.");
+    expect(rendered.html).toContain("Medical Cancellation");
+    expect(rendered.html).toContain("50% refund OR one free date change, subject to availability.");
+    expect(rendered.html).toContain("Safety Restrictions");
+    expect(rendered.html).toContain("Pregnant guests");
+    expect(rendered.html).toContain("Infants under 1 year");
+    expect(rendered.html).toContain("Senior guests aged 60+");
+    expect(rendered.html).toContain("Intoxicated guests");
+    expect(rendered.html).toContain("100% charge, no refund, no date change.");
     // No JS or external stylesheets
     expect(rendered.html).not.toMatch(/<script/i);
     expect(rendered.html).not.toMatch(/<link[^>]+stylesheet/i);
@@ -299,5 +306,52 @@ describe("notifyBookingCreated duplicate prevention and reliability", () => {
 
     expect(logger.error).toHaveBeenCalled();
     expect(repo.recordConfirmationEmailSent).not.toHaveBeenCalled();
+  });
+
+  it("aborts safely without sending an incomplete email when full booking lookup fails", async () => {
+    repo.findSetting.mockResolvedValue({ id: "s1", event: "BOOKING_CONFIRMATION", enabled: true } as any);
+    repo.findBookingRecipients.mockResolvedValue(baseBooking() as any);
+    repo.findBookingForConfirmationEmail.mockRejectedValue(new Error("DB timeout"));
+
+    await notificationService.notifyBookingCreated("a1b2c3d4-e5f6-7890-abcd-ef1234567890");
+
+    expect(send).not.toHaveBeenCalled();
+    expect(logger.error).toHaveBeenCalled();
+  });
+
+  it("renders View My Booking CTA when guestAccessUrl is passed and labels unconfirmed pickup windows safely", () => {
+    const booking = baseBooking({
+      isGuest: true,
+      departureTime: null,
+      timeSlot: { name: "Morning Session", departureTime: null },
+      notes: "Travel Date: 2026-12-28 | Guests: 2 Adults",
+      metadata: {
+        hotelName: "Patong Resort",
+        hotelAddress: "123 Beach Rd, Patong",
+        transferSnapshot: {
+          transferMode: "STANDARD_PICKUP",
+          pickupZoneName: "Patong Beach",
+          pickupTime: null,
+        },
+      },
+      pickupZone: {
+        zoneName: "Patong Beach",
+        morningPickupTime: "07:30 - 07:45",
+        afternoonPickupTime: null,
+      },
+    });
+    const data = extractBookingConfirmationData(
+      booking,
+      { name: "Grace Guest", email: "grace@example.com" },
+      { guestAccessUrl: "https://phukettours.com/bookings/guest/secure-token-xyz" },
+    );
+    const rendered = renderBookingConfirmationEmail(data);
+
+    expect(rendered.html).toContain("View My Booking");
+    expect(rendered.html).toContain("https://phukettours.com/bookings/guest/secure-token-xyz");
+    expect(rendered.html).toContain("Estimated Pickup Window (Unconfirmed)");
+    expect(rendered.html).toContain("Morning: 07:30 - 07:45");
+    expect(rendered.html).toContain("Morning Session");
+    expect(rendered.html).toContain("123 Beach Rd, Patong");
   });
 });

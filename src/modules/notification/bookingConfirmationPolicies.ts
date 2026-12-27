@@ -45,38 +45,77 @@ export const BOOKING_TERMS_AND_CONDITIONS: readonly PolicyItem[] = [
 ];
 
 /**
- * Verified Cancellation Policy sourced from Section 2 ("Cancellation") and Section 3 ("Cancellations by Us")
- * of phuket-tours/src/app/terms-and-conditions/page.tsx.
- * Rules, notice periods, and refund percentages are preserved verbatim from the existing policy.
+ * Client-supplied Cancellation Policy (source of truth).
+ * All cut-off times are explicitly stated in Thailand local time (ICT / UTC+7).
  */
 export const DEFAULT_CANCELLATION_POLICY: readonly PolicyItem[] = [
   {
-    text: "If you need to cancel, please contact us as soon as possible.",
+    heading: "Free cancellation",
+    text: "By 12:00 (Thailand local time), one day before travel.",
   },
   {
-    text: "7 days' notice or more: full refund.",
+    heading: "Free date change",
+    text: "By 15:00 (Thailand local time), one day before travel.",
   },
   {
-    text: "Within 7 days of the tour: 50% refund.",
+    heading: "Late date change",
+    text: "After 15:00 (Thailand local time), one day before travel: 25% of tour value.",
   },
   {
-    text: "Within 2 days of the tour: 20% refund.",
+    heading: "Cancellation after cut-off",
+    text: "After 12:00 (Thailand local time), one day before travel: 100% charge, no refund.",
   },
   {
-    text: "Day of tour: no refund.",
-  },
-  {
-    text: "Deposits to secure places on certain tours (such as Jet Skis) are non-refundable.",
-  },
-  {
-    text: "Cancellation due to sickness: we can sometimes change the tour date if you advise us as soon as you become ill; a small charge may apply to cover driver expenses.",
-  },
-  {
-    text: "Refunds are issued through your original payment method. Please allow up to 30 days for credit card refunds to clear. PayPal refunds are minus PayPal fees.",
+    heading: "Same-day cancellation / No-show",
+    text: "100% charge, no refund, no date change.",
   },
   {
     heading: "Cancellations by Us",
     text: "If bad weather or circumstances outside our control require a tour to be cancelled, we will inform you as soon as possible and offer a full refund or an alternative date.",
+  },
+];
+
+/**
+ * Client-supplied Medical Cancellation Policy.
+ */
+export const MEDICAL_CANCELLATION_POLICY: readonly PolicyItem[] = [
+  {
+    text: "50% refund OR one free date change, subject to availability.",
+  },
+  {
+    text: "A valid medical certificate must be submitted within 48 hours.",
+  },
+  {
+    text: "The certificate must clearly state the medical reason preventing travel.",
+  },
+  {
+    text: "Other guests in the same booking remain subject to the standard cancellation policy.",
+  },
+];
+
+/**
+ * Client-supplied Safety Restrictions.
+ */
+export const SAFETY_RESTRICTIONS_POLICY: readonly PolicyItem[] = [
+  {
+    heading: "Pregnant guests",
+    text: "Most tours are unsuitable; guests must check before booking.",
+  },
+  {
+    heading: "Infants under 1 year",
+    text: "Not permitted on applicable tours.",
+  },
+  {
+    heading: "Restricted medical conditions",
+    text: "Guests with serious or restrictive medical conditions (such as heart conditions, severe back or neck problems, recent surgery, epilepsy, or mobility limitations) may not be permitted to participate and must consult us before booking.",
+  },
+  {
+    heading: "Senior guests aged 60+",
+    text: "Please carefully consider your health and physical condition before participating; a safety assessment may apply.",
+  },
+  {
+    heading: "Intoxicated guests",
+    text: "Participation may be refused for safety reasons.",
   },
 ];
 

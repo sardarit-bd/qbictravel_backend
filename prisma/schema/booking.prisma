@@ -48,6 +48,8 @@ model Booking {
   internalNotes        String?
   assignedStaffId      String?
   isGuest              Boolean                      @default(false)
+  conversationClosedAt DateTime?
+  conversationClosedById String?
   metadata             Json?
   agent                User?                        @relation("AgentBookings", fields: [agentId], references: [id])
   createdBy            User?                        @relation("CreatedBookings", fields: [createdById], references: [id])
@@ -74,6 +76,7 @@ model Booking {
   guestTokens          GuestBookingToken[]
   claimAudits          BookingClaimAudit[]
   invoices             Invoice[]
+  messages             BookingMessage[]
 
   @@index([agentId])
   @@index([createdById])

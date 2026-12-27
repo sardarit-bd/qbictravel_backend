@@ -783,6 +783,23 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
+export type EnumMessageSenderRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.MessageSenderRole | Prisma.EnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.MessageSenderRole[] | Prisma.ListEnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MessageSenderRole[] | Prisma.ListEnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMessageSenderRoleFilter<$PrismaModel> | $Enums.MessageSenderRole
+}
+
+export type EnumMessageSenderRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MessageSenderRole | Prisma.EnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.MessageSenderRole[] | Prisma.ListEnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MessageSenderRole[] | Prisma.ListEnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMessageSenderRoleWithAggregatesFilter<$PrismaModel> | $Enums.MessageSenderRole
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMessageSenderRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMessageSenderRoleFilter<$PrismaModel>
+}
+
 export type EnumNotificationEventFilter<$PrismaModel = never> = {
   equals?: $Enums.NotificationEvent | Prisma.EnumNotificationEventFieldRefInput<$PrismaModel>
   in?: $Enums.NotificationEvent[] | Prisma.ListEnumNotificationEventFieldRefInput<$PrismaModel>
@@ -1781,6 +1798,23 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumMessageSenderRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.MessageSenderRole | Prisma.EnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.MessageSenderRole[] | Prisma.ListEnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MessageSenderRole[] | Prisma.ListEnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMessageSenderRoleFilter<$PrismaModel> | $Enums.MessageSenderRole
+}
+
+export type NestedEnumMessageSenderRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MessageSenderRole | Prisma.EnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.MessageSenderRole[] | Prisma.ListEnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MessageSenderRole[] | Prisma.ListEnumMessageSenderRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMessageSenderRoleWithAggregatesFilter<$PrismaModel> | $Enums.MessageSenderRole
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMessageSenderRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMessageSenderRoleFilter<$PrismaModel>
 }
 
 export type NestedEnumNotificationEventFilter<$PrismaModel = never> = {

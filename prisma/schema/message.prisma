@@ -1,0 +1,27 @@
+enum MessageSenderRole {
+  ADMIN
+  STAFF
+  CUSTOMER
+  GUEST
+}
+
+model BookingMessage {
+  id               String            @id @default(uuid())
+  bookingId        String
+  senderRole       MessageSenderRole
+  senderUserId     String?
+  senderName       String
+  body             String            @db.Text
+  readByAdminAt    DateTime?
+  readByCustomerAt DateTime?
+  createdAt        DateTime          @default(now())
+
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  senderUser User?   @relation("BookingMessageSender", fields: [senderUserId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId, createdAt])
+  @@index([bookingId, readByAdminAt])
+  @@index([bookingId, readByCustomerAt])
+  @@index([senderUserId])
+  @@index([createdAt])
+}

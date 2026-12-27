@@ -221,6 +221,16 @@ export const CommissionStatus = {
 export type CommissionStatus = (typeof CommissionStatus)[keyof typeof CommissionStatus]
 
 
+export const MessageSenderRole = {
+  ADMIN: 'ADMIN',
+  STAFF: 'STAFF',
+  CUSTOMER: 'CUSTOMER',
+  GUEST: 'GUEST'
+} as const
+
+export type MessageSenderRole = (typeof MessageSenderRole)[keyof typeof MessageSenderRole]
+
+
 export const NotificationEvent = {
   BOOKING_CONFIRMATION: 'BOOKING_CONFIRMATION',
   BOOKING_STATUS_CHANGE: 'BOOKING_STATUS_CHANGE',
