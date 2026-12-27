@@ -1,8 +1,10 @@
 import "dotenv/config";
+import http from "node:http";
 
 import env from "./config/env.js";
 import app from "./app.js";
 import logger from "./shared/logger/logger.js";
+import { initMessageSocketServer } from "./modules/message/messageSocketServer.js";
 
 import "./config/database/database.registry.js";
 import { createDatabase } from "./config/database/database.factory.js";
@@ -18,7 +20,10 @@ async function startServer() {
       "Database connected successfully",
     );
 
-    app.listen(env.port, () => {
+    const httpServer = http.createServer(app);
+    initMessageSocketServer(httpServer);
+
+    httpServer.listen(env.port, () => {
       logger.info(`Server running on port ${env.port}`);
     });
   } catch (error) {

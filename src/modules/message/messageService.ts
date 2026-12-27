@@ -3,6 +3,13 @@ import { hashToken } from "../payment/tokenUtils.js";
 import { checkStaffPermission } from "../permission/permissionRepository.js";
 import { dispatchNotification } from "../notification/notificationService.js";
 import * as messageRepository from "./messageRepository.js";
+import {
+  emitConversationClosed,
+  emitConversationReopened,
+  emitMessageNew,
+  emitMessageRead,
+  emitUnreadCountUpdate,
+} from "./messageSocketServer.js";
 import type {
   ListConversationsQuery,
   ListMessagesQuery,
@@ -363,7 +370,11 @@ export const sendBookingMessage = async (
     bodyPreview: body,
   });
 
-  return mapSanitizedMessage(created, viewerIsAdminOrStaff);
+  const sanitized = mapSanitizedMessage(created, viewerIsAdminOrStaff);
+  emitMessageNew(booking.id, sanitized, booking.customerId, booking.isGuest);
+  void emitUnreadCountUpdate(booking.id, booking.customerId, booking.isGuest);
+
+  return sanitized;
 };
 
 export const markBookingMessagesRead = async (
@@ -378,9 +389,21 @@ export const markBookingMessagesRead = async (
   await assertActorCanAccessBooking(booking, actor);
 
   const now = new Date();
-  const updatedCount = isAdminOrStaffRole(actor.role)
+  const viewerIsAdminOrStaff = isAdminOrStaffRole(actor.role);
+  const updatedCount = viewerIsAdminOrStaff
     ? await messageRepository.markMessagesReadByAdmin(booking.id, now)
     : await messageRepository.markMessagesReadByCustomer(booking.id, now);
+
+  if (updatedCount > 0) {
+    emitMessageRead(
+      booking.id,
+      viewerIsAdminOrStaff ? "ADMIN" : "CUSTOMER",
+      updatedCount,
+      booking.customerId,
+      booking.isGuest,
+    );
+    void emitUnreadCountUpdate(booking.id, booking.customerId, booking.isGuest);
+  }
 
   return { updatedCount };
 };
@@ -451,7 +474,11 @@ export const sendGuestBookingMessage = async (
     bodyPreview: body,
   });
 
-  return mapSanitizedMessage(created, false);
+  const sanitized = mapSanitizedMessage(created, false);
+  emitMessageNew(booking.id, sanitized, booking.customerId, booking.isGuest);
+  void emitUnreadCountUpdate(booking.id, booking.customerId, booking.isGuest);
+
+  return sanitized;
 };
 
 export const markGuestBookingMessagesRead = async (rawToken: string) => {
@@ -460,6 +487,10 @@ export const markGuestBookingMessagesRead = async (rawToken: string) => {
     booking.id,
     new Date(),
   );
+  if (updatedCount > 0) {
+    emitMessageRead(booking.id, "CUSTOMER", updatedCount, booking.customerId, booking.isGuest);
+    void emitUnreadCountUpdate(booking.id, booking.customerId, booking.isGuest);
+  }
   return { updatedCount };
 };
 
@@ -474,6 +505,7 @@ export const closeConversation = async (bookingId: string, actor: MessageActor) 
   }
 
   const updated = await messageRepository.closeBookingConversation(booking.id, actor.id);
+  emitConversationClosed(updated.id, updated.bookingNumber, updated.customerId, updated.isGuest);
   return {
     bookingId: updated.id,
     bookingNumber: updated.bookingNumber,
@@ -492,6 +524,7 @@ export const reopenConversation = async (bookingId: string, actor: MessageActor)
   }
 
   const updated = await messageRepository.reopenBookingConversation(booking.id);
+  emitConversationReopened(updated.id, updated.bookingNumber, updated.customerId, updated.isGuest);
   return {
     bookingId: updated.id,
     bookingNumber: updated.bookingNumber,
