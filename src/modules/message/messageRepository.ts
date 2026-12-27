@@ -19,6 +19,7 @@ const SAFE_BOOKING_SELECT = {
     select: {
       id: true,
       name: true,
+      avatarUrl: true,
     },
   },
   guestSnapshot: {
@@ -37,6 +38,11 @@ const SAFE_MESSAGE_SELECT = {
   readByAdminAt: true,
   readByCustomerAt: true,
   createdAt: true,
+  senderUser: {
+    select: {
+      avatarUrl: true,
+    },
+  },
 } as const;
 
 export const findBookingForMessaging = async (bookingId: string) => {

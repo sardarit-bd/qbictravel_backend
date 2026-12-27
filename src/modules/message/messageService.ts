@@ -104,6 +104,7 @@ const mapSanitizedMessage = (
     readByAdminAt: Date | null;
     readByCustomerAt: Date | null;
     createdAt: Date;
+    senderUser?: { avatarUrl: string | null } | null;
   },
   viewerIsAdminOrStaff: boolean,
 ): SanitizedBookingMessage => {
@@ -115,6 +116,7 @@ const mapSanitizedMessage = (
     bookingId: msg.bookingId,
     senderRole: msg.senderRole as MessageSenderRoleValue,
     senderName: msg.senderName,
+    senderAvatarUrl: msg.senderUser?.avatarUrl ?? null,
     body: msg.body,
     isReadByAdmin,
     isReadByCustomer,
@@ -233,6 +235,7 @@ export const listConversations = async (
       serviceName: b.service.name,
       bookingStatus: b.status,
       customerName: resolveCustomerDisplayName(b),
+      customerAvatarUrl: b.isGuest ? null : (b.customer?.avatarUrl ?? null),
       isGuest: b.isGuest,
       isClosed: Boolean(b.conversationClosedAt),
       unreadCount: b._count.messages,
@@ -302,6 +305,7 @@ export const getBookingMessages = async (
       serviceName: booking.service.name,
       status: booking.status,
       customerName: resolveCustomerDisplayName(booking),
+      customerAvatarUrl: booking.isGuest ? null : (booking.customer?.avatarUrl ?? null),
       isGuest: booking.isGuest,
       isClosed: Boolean(booking.conversationClosedAt),
     },
@@ -401,6 +405,7 @@ export const getGuestBookingMessages = async (
       serviceName: booking.service.name,
       status: booking.status,
       customerName: resolveCustomerDisplayName(booking),
+      customerAvatarUrl: booking.isGuest ? null : (booking.customer?.avatarUrl ?? null),
       isGuest: booking.isGuest,
       isClosed: Boolean(booking.conversationClosedAt),
     },

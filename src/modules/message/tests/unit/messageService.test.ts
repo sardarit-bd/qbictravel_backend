@@ -62,6 +62,7 @@ const sampleMessage = {
   readByAdminAt: null as Date | null,
   readByCustomerAt: new Date("2026-12-27T10:00:00Z"),
   createdAt: new Date("2026-12-27T10:00:00Z"),
+  senderUser: { avatarUrl: null as string | null },
 };
 
 describe("messageService unit tests", () => {

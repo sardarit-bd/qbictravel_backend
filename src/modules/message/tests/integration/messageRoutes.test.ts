@@ -62,6 +62,7 @@ const baseMessage = {
   readByAdminAt: null as Date | null,
   readByCustomerAt: new Date("2026-12-27T10:00:00Z"),
   createdAt: new Date("2026-12-27T10:00:00Z"),
+  senderUser: { avatarUrl: null as string | null },
 };
 
 describe("Message API integration tests", () => {
@@ -123,6 +124,7 @@ describe("Message API integration tests", () => {
       readByAdminAt: data.readByAdminAt,
       readByCustomerAt: data.readByCustomerAt,
       createdAt: new Date(),
+      senderUser: { avatarUrl: null },
     }));
     vi.mocked(messageRepository.findActiveAdminAndStaffRecipientIds).mockResolvedValue(["admin-1"]);
 

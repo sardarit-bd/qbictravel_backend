@@ -31,6 +31,7 @@ export interface SanitizedBookingMessage {
   bookingId: string;
   senderRole: MessageSenderRoleValue;
   senderName: string;
+  senderAvatarUrl: string | null;
   body: string;
   isReadByAdmin: boolean;
   isReadByCustomer: boolean;
@@ -44,6 +45,7 @@ export interface SanitizedConversationSummary {
   serviceName: string;
   bookingStatus: string;
   customerName: string;
+  customerAvatarUrl: string | null;
   isGuest: boolean;
   isClosed: boolean;
   unreadCount: number;
@@ -63,6 +65,7 @@ export interface SanitizedConversationDetail {
     serviceName: string;
     status: string;
     customerName: string;
+    customerAvatarUrl: string | null;
     isGuest: boolean;
     isClosed: boolean;
   };
