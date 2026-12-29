@@ -199,6 +199,7 @@ export const findPublishedServices = async (
   }
 
   // Load centralized Tour Categories registry for authoritative label & ID resolution
+  await ensureMissingServiceSlugs();
   const categoryRegistry = await listTourCategories();
   const registryById = new Map<string, TourCategoryRecord>();
   const registryBySlug = new Map<string, TourCategoryRecord>();
@@ -582,9 +583,59 @@ const resolveMergedPickupZones = (result: any, includeUnpublished: boolean) => {
   );
 };
 
+let slugBackfillDone = false;
+let slugBackfillInFlight: Promise<void> | null = null;
+
+/**
+ * Lazily and idempotently backfills missing `Service.slug` values once per process.
+ * Ensures existing Production services created before the nullable `slug` column
+ * migration automatically receive unique SEO slugs without requiring a manual DB script.
+ */
+export const ensureMissingServiceSlugs = async (): Promise<void> => {
+  if (slugBackfillDone) return;
+  if (slugBackfillInFlight) return slugBackfillInFlight;
+
+  slugBackfillInFlight = (async () => {
+    try {
+      const missing = await db.service.findMany({
+        where: { slug: null },
+        select: { id: true, name: true },
+        orderBy: { createdAt: "asc" },
+      });
+
+      for (const row of missing) {
+        const slug = await generateUniqueServiceSlug(row.name, async (candidate) => {
+          const existing = await db.service.findFirst({
+            where: { slug: candidate },
+            select: { id: true },
+          });
+          return Boolean(existing);
+        });
+        await db.service.update({
+          where: { id: row.id },
+          data: { slug },
+        });
+      }
+      slugBackfillDone = true;
+    } catch (err) {
+      if (isMissingSlugColumnError(err)) {
+        // Column not yet migrated in this environment; skip gracefully
+        return;
+      }
+      // Do not permanently mark done on transient DB error
+    } finally {
+      slugBackfillInFlight = null;
+    }
+  })();
+
+  return slugBackfillInFlight;
+};
+
 export const findServiceById = async (idOrSlug: string, includeUnpublished = false): Promise<ServiceDetail | null> => {
   const cleanParam = String(idOrSlug || "").trim();
   if (!cleanParam) return null;
+
+  await ensureMissingServiceSlugs();
 
   const where: any = isUuid(cleanParam)
     ? { id: cleanParam }
