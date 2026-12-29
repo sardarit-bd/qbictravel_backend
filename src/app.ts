@@ -33,6 +33,7 @@ import contactRoutes from "./modules/contact/contactRoutes.js";
 import faqRoutes from "./modules/faq/faqRoutes.js";
 import blogRoutes from "./modules/blog/blogRoutes.js";
 import messageRoutes from "./modules/message/messageRoutes.js";
+import travelServiceRoutes from "./modules/travelService/travelServiceRoutes.js";
 import {
   publicAffiliateRouter,
   affiliatePortalRouter,
@@ -185,6 +186,7 @@ app.use("/api/v1/contact", contactRoutes);
 app.use("/api/v1", faqRoutes);
 app.use("/api/v1", blogRoutes);
 app.use("/api/v1", messageRoutes);
+app.use("/api/v1", travelServiceRoutes);
 app.use("/api/contact", contactRoutes);
 app.use(errorHandler);
 
