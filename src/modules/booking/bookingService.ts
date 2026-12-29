@@ -43,6 +43,48 @@ import {
   isCatamaranConfig,
   type CatamaranPricingSnapshot,
 } from "../pricing/catamaranPricing.js";
+
+/**
+ * Computes total operator net cost for per-person bookings:
+ *   Total Net Cost = (Adults × Adult Net Cost) + (Children × Child Net Cost)
+ *
+ * Missing-cost rule:
+ * - Preserves distinction between unset (null/undefined) and configured zero (0).
+ * - If adults > 0 and adultNetPrice is missing, returns null (do not save inaccurate snapshot).
+ * - If children > 0 and childNetPrice is missing, returns null (do not substitute adultNetPrice or 0).
+ */
+export function computePerPersonNetPriceSnapshot(params: {
+  adults: number;
+  children: number;
+  adultNetPrice?: number | null;
+  childNetPrice?: number | null;
+}): number | null {
+  const adults = Math.max(0, Number(params.adults ?? 0));
+  const children = Math.max(0, Number(params.children ?? 0));
+  const adultNet =
+    params.adultNetPrice !== undefined && params.adultNetPrice !== null && Number.isFinite(Number(params.adultNetPrice))
+      ? Number(params.adultNetPrice)
+      : null;
+  const childNet =
+    params.childNetPrice !== undefined && params.childNetPrice !== null && Number.isFinite(Number(params.childNetPrice))
+      ? Number(params.childNetPrice)
+      : null;
+
+  if (adults === 0 && children === 0) {
+    return adultNet != null ? Math.round(adultNet * 100) / 100 : null;
+  }
+
+  if (adults > 0 && adultNet === null) {
+    return null;
+  }
+
+  if (children > 0 && childNet === null) {
+    return null;
+  }
+
+  const total = adults * (adultNet ?? 0) + children * (childNet ?? 0);
+  return Math.round(total * 100) / 100;
+}
 import {
   calculateJetskiInsurance,
   extractJetskiInsuranceConfig,
@@ -757,29 +799,38 @@ export const evaluateBookingPricing = async (
           name?: string;
           netPriceAdult?: number | null;
           netPriceChild?: number | null;
+          adultNetPrice?: number | null;
+          childNetPrice?: number | null;
         }>)
       : [];
     const matchedSireyProgram =
       sireyPrograms.find((p) => p.id === input.packageId || p.name === sireySnapshot.programName) ??
       sireyPrograms[0];
-    const hasProgramNetCost =
-      matchedSireyProgram != null &&
-      (matchedSireyProgram.netPriceAdult != null || matchedSireyProgram.netPriceChild != null);
+    const sireyAdultNet =
+      matchedSireyProgram != null
+        ? (matchedSireyProgram.netPriceAdult ?? matchedSireyProgram.adultNetPrice ?? null)
+        : null;
+    const sireyChildNet =
+      matchedSireyProgram != null
+        ? (matchedSireyProgram.netPriceChild ?? matchedSireyProgram.childNetPrice ?? null)
+        : null;
+    const hasProgramNetCost = sireyAdultNet != null || sireyChildNet != null;
     const sireyAdults = Math.max(0, Number(input.adults ?? 0));
     const sireyChildren = Math.max(0, Number(input.children ?? 0));
-    const sireyNetPriceSnapshot = hasProgramNetCost
-      ? Math.round(
-          (Number(matchedSireyProgram?.netPriceAdult ?? 0) * sireyAdults +
-            Number(matchedSireyProgram?.netPriceChild ?? 0) * sireyChildren) *
-            100
-        ) / 100
-      : activePricing && (activePricing as { netPrice?: unknown }).netPrice != null
-        ? Math.round(
-            Number((activePricing as { netPrice?: unknown }).netPrice) *
-              Math.max(1, sireyAdults + sireyChildren) *
-              100
-          ) / 100
+    const fallbackAdultNet =
+      activePricing && (activePricing as { netPrice?: unknown }).netPrice != null
+        ? Number((activePricing as { netPrice?: unknown }).netPrice)
         : null;
+    const fallbackChildNet =
+      activePricing && (activePricing as { netPriceChild?: unknown }).netPriceChild != null
+        ? Number((activePricing as { netPriceChild?: unknown }).netPriceChild)
+        : null;
+    const sireyNetPriceSnapshot = computePerPersonNetPriceSnapshot({
+      adults: sireyAdults,
+      children: sireyChildren,
+      adultNetPrice: hasProgramNetCost ? sireyAdultNet : fallbackAdultNet,
+      childNetPrice: hasProgramNetCost ? sireyChildNet : fallbackChildNet,
+    });
 
     return {
       currency: sireySnapshot.currency,
@@ -994,18 +1045,22 @@ export const evaluateBookingPricing = async (
         meetingPoint: null,
       };
 
-    const tourPkgGuests = Math.max(
-      1,
-      Number(input.adults ?? 0) + Number(input.children ?? 0)
-    );
-    const tourPkgNetPriceSnapshot =
+    const tourPkgAdults = Math.max(0, Number(input.adults ?? 0));
+    const tourPkgChildren = Math.max(0, Number(input.children ?? 0));
+    const tourPkgAdultNet =
       activePricing && (activePricing as { netPrice?: unknown }).netPrice != null
-        ? Math.round(
-            Number((activePricing as { netPrice?: unknown }).netPrice) *
-              tourPkgGuests *
-              100
-          ) / 100
+        ? Number((activePricing as { netPrice?: unknown }).netPrice)
         : null;
+    const tourPkgChildNet =
+      activePricing && (activePricing as { netPriceChild?: unknown }).netPriceChild != null
+        ? Number((activePricing as { netPriceChild?: unknown }).netPriceChild)
+        : null;
+    const tourPkgNetPriceSnapshot = computePerPersonNetPriceSnapshot({
+      adults: tourPkgAdults,
+      children: tourPkgChildren,
+      adultNetPrice: tourPkgAdultNet,
+      childNetPrice: tourPkgChildNet,
+    });
 
     return {
       currency: enrichedSnapshot.currency,
@@ -1214,6 +1269,10 @@ export const evaluateBookingPricing = async (
 
     const packagePrice = Number(pkg.sellingPrice);
     const netPrice = pkg.netPrice != null ? Number(pkg.netPrice) : null;
+    const netPriceChild =
+      (pkg as { netPriceChild?: unknown }).netPriceChild != null
+        ? Number((pkg as { netPriceChild?: unknown }).netPriceChild)
+        : null;
     const currency = pkg.currency || "THB";
 
     // If this is a PER_PERSON package tour (such as Sirey Elephants Program 1 or Program 2)
@@ -1221,25 +1280,41 @@ export const evaluateBookingPricing = async (
       input.adults !== undefined || input.children !== undefined || input.infants !== undefined;
 
     let computedBasePrice = Math.round(packagePrice * packageQuantity * 100) / 100;
-    const computedNetPrice =
+    let computedNetPrice =
       netPrice != null ? Math.round(netPrice * packageQuantity * 100) / 100 : null;
 
     if (service.pricingType === "PER_PERSON" && hasGuestCounts) {
       const metadata = (service as any).metadata as Record<string, any> | null;
       const programs = Array.isArray(metadata?.programs) ? metadata!.programs : [];
       const progMeta = programs.find((p: any) => p.id === pkg.id || p.name === pkg.name);
+      const childPriceMap = (metadata?.packageChildPrices || {}) as Record<string, number>;
 
       const adultRate = Number(pkg.sellingPrice);
-      let childRate = progMeta && typeof progMeta.childPrice === "number" ? Number(progMeta.childPrice) : adultRate;
-      if (!progMeta && /program 2|bathe/i.test(pkg.name)) {
-        childRate = 2500;
-      } else if (!progMeta && /program 1|feed/i.test(pkg.name)) {
-        childRate = 900;
+      let childRate =
+        progMeta && typeof progMeta.childPrice === "number"
+          ? Number(progMeta.childPrice)
+          : typeof childPriceMap[pkg.id] === "number"
+            ? Number(childPriceMap[pkg.id])
+            : typeof childPriceMap[pkg.name] === "number"
+              ? Number(childPriceMap[pkg.name])
+              : adultRate;
+      if (!progMeta && typeof childPriceMap[pkg.id] !== "number" && typeof childPriceMap[pkg.name] !== "number") {
+        if (/program 2|bathe/i.test(pkg.name)) {
+          childRate = 2500;
+        } else if (/program 1|feed/i.test(pkg.name)) {
+          childRate = 900;
+        }
       }
       const infantRate = 0;
 
       computedBasePrice =
         Math.round((adults * adultRate + children * childRate + infants * infantRate) * 100) / 100;
+      computedNetPrice = computePerPersonNetPriceSnapshot({
+        adults,
+        children,
+        adultNetPrice: netPrice,
+        childNetPrice: netPriceChild,
+      });
     } else if (pkgConfig?.pricingMode && pkgConfig.pricingMode !== "PER_VEHICLE") {
       // Admin-configured flexible pricing modes for vehicle packages (ATV / Buggy / etc.)
       const mode = pkgConfig.pricingMode;
@@ -1263,6 +1338,12 @@ export const evaluateBookingPricing = async (
         computedBasePrice = Math.round(totalPassengers * passengerRate * 100) / 100;
       } else if (mode === "ADULT_CHILD") {
         computedBasePrice = Math.round((adults * riderRate + children * childRate) * 100) / 100;
+        computedNetPrice = computePerPersonNetPriceSnapshot({
+          adults,
+          children,
+          adultNetPrice: netPrice,
+          childNetPrice: netPriceChild,
+        });
       } else if (mode === "RIDER_PASSENGER_CHILD") {
         const riders =
           input.riders !== undefined
@@ -1274,6 +1355,12 @@ export const evaluateBookingPricing = async (
             : Math.max(0, adults - riders);
         computedBasePrice =
           Math.round((riders * riderRate + passengers * passengerRate + children * childRate) * 100) / 100;
+        computedNetPrice = computePerPersonNetPriceSnapshot({
+          adults: riders + passengers,
+          children,
+          adultNetPrice: netPrice,
+          childNetPrice: netPriceChild,
+        });
       }
     }
 
@@ -1307,7 +1394,7 @@ export const evaluateBookingPricing = async (
       finalPrice,
       packagePriceSnapshot: packagePrice,
       jetskiInsuranceSnapshot,
-      netPriceSnapshot: service.pricingType === "PER_PERSON" ? netPrice : computedNetPrice,
+      netPriceSnapshot: computedNetPrice,
       pickupSurcharge,
       payableOnDayTransferCharge,
       taxAmount,
@@ -1379,12 +1466,31 @@ export const evaluateBookingPricing = async (
   const taxAmount = taxRate > 0 ? Math.round(((subtotal * taxRate) / 100) * 100) / 100 : 0;
   const finalPrice = Math.round((subtotal + taxAmount) * 100) / 100;
 
+  const activeAdultNetPrice =
+    (activePricing as { netPrice?: unknown }).netPrice != null
+      ? Number((activePricing as { netPrice?: unknown }).netPrice)
+      : null;
+  const activeChildNetPrice =
+    (activePricing as { netPriceChild?: unknown }).netPriceChild != null
+      ? Number((activePricing as { netPriceChild?: unknown }).netPriceChild)
+      : null;
+  const standardNetPriceSnapshot = hasGuestCounts
+    ? computePerPersonNetPriceSnapshot({
+        adults,
+        children,
+        adultNetPrice: activeAdultNetPrice,
+        childNetPrice: activeChildNetPrice,
+      })
+    : activeAdultNetPrice != null
+      ? Math.round(activeAdultNetPrice * 100) / 100
+      : null;
+
   return {
     currency,
     basePrice: subtotal,
     finalPrice,
     packagePriceSnapshot: null,
-    netPriceSnapshot: null,
+    netPriceSnapshot: standardNetPriceSnapshot,
     pickupSurcharge,
     payableOnDayTransferCharge,
     taxAmount,

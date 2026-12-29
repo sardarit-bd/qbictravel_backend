@@ -10,6 +10,8 @@ export interface ServicePricingSummary {
   currency: string;
   basePrice: number;
   discountedPrice: number | null;
+  netPrice?: number | null; // Omitted or masked in customer responses
+  netPriceChild?: number | null; // Omitted or masked in customer responses
   taxRate: number;
   validFrom: Date | null;
   validTo: Date | null;
@@ -61,6 +63,7 @@ export interface ServicePricingRecord {
   basePrice: number;
   discountedPrice: number | null;
   netPrice?: number | null; // Omitted or masked in customer responses
+  netPriceChild?: number | null; // Omitted or masked in customer responses
   taxRate: number;
   validFrom: Date | null;
   validTo: Date | null;
@@ -78,6 +81,7 @@ export interface ServicePackageRecord {
   maxWeightKg?: number | null;
   sellingPrice: number;
   netPrice?: number | null; // Omitted or masked in customer responses
+  netPriceChild?: number | null; // Omitted or masked in customer responses
   currency: string;
   isActive: boolean;
   sortOrder: number;
@@ -154,7 +158,8 @@ export interface CreateServiceInput {
     maxCapacity: number;
     maxWeightKg?: number | null;
     sellingPrice: number;
-    netPrice?: number;
+    netPrice?: number | null;
+    netPriceChild?: number | null;
     currency?: string;
     isActive?: boolean;
     sortOrder?: number;
@@ -207,7 +212,8 @@ export interface UpdateServiceInput {
     maxCapacity: number;
     maxWeightKg?: number | null;
     sellingPrice: number;
-    netPrice?: number;
+    netPrice?: number | null;
+    netPriceChild?: number | null;
     currency?: string;
     isActive?: boolean;
     sortOrder?: number;
@@ -248,7 +254,8 @@ export interface CreateServicePackageInput {
   maxCapacity: number;
   maxWeightKg?: number | null;
   sellingPrice: number;
-  netPrice?: number;
+  netPrice?: number | null;
+  netPriceChild?: number | null;
   currency?: string;
   isActive?: boolean;
   sortOrder?: number;
@@ -263,7 +270,8 @@ export interface UpdateServicePackageInput {
   maxCapacity?: number;
   maxWeightKg?: number | null;
   sellingPrice?: number;
-  netPrice?: number;
+  netPrice?: number | null;
+  netPriceChild?: number | null;
   currency?: string;
   isActive?: boolean;
   sortOrder?: number;
@@ -336,6 +344,8 @@ export interface PricingUpdateInput {
   currency?: string;
   basePrice?: number;
   discountedPrice?: number | null;
+  netPrice?: number | null;
+  netPriceChild?: number | null;
   taxRate?: number;
   validFrom?: string;
   validTo?: string;

@@ -32,6 +32,7 @@ export type ServicePackageAvgAggregateOutputType = {
   maxCapacity: number | null
   sellingPrice: runtime.Decimal | null
   netPrice: runtime.Decimal | null
+  netPriceChild: runtime.Decimal | null
   sortOrder: number | null
 }
 
@@ -41,6 +42,7 @@ export type ServicePackageSumAggregateOutputType = {
   maxCapacity: number | null
   sellingPrice: runtime.Decimal | null
   netPrice: runtime.Decimal | null
+  netPriceChild: runtime.Decimal | null
   sortOrder: number | null
 }
 
@@ -55,6 +57,7 @@ export type ServicePackageMinAggregateOutputType = {
   maxCapacity: number | null
   sellingPrice: runtime.Decimal | null
   netPrice: runtime.Decimal | null
+  netPriceChild: runtime.Decimal | null
   currency: string | null
   isActive: boolean | null
   sortOrder: number | null
@@ -73,6 +76,7 @@ export type ServicePackageMaxAggregateOutputType = {
   maxCapacity: number | null
   sellingPrice: runtime.Decimal | null
   netPrice: runtime.Decimal | null
+  netPriceChild: runtime.Decimal | null
   currency: string | null
   isActive: boolean | null
   sortOrder: number | null
@@ -91,6 +95,7 @@ export type ServicePackageCountAggregateOutputType = {
   maxCapacity: number
   sellingPrice: number
   netPrice: number
+  netPriceChild: number
   currency: number
   isActive: number
   sortOrder: number
@@ -106,6 +111,7 @@ export type ServicePackageAvgAggregateInputType = {
   maxCapacity?: true
   sellingPrice?: true
   netPrice?: true
+  netPriceChild?: true
   sortOrder?: true
 }
 
@@ -115,6 +121,7 @@ export type ServicePackageSumAggregateInputType = {
   maxCapacity?: true
   sellingPrice?: true
   netPrice?: true
+  netPriceChild?: true
   sortOrder?: true
 }
 
@@ -129,6 +136,7 @@ export type ServicePackageMinAggregateInputType = {
   maxCapacity?: true
   sellingPrice?: true
   netPrice?: true
+  netPriceChild?: true
   currency?: true
   isActive?: true
   sortOrder?: true
@@ -147,6 +155,7 @@ export type ServicePackageMaxAggregateInputType = {
   maxCapacity?: true
   sellingPrice?: true
   netPrice?: true
+  netPriceChild?: true
   currency?: true
   isActive?: true
   sortOrder?: true
@@ -165,6 +174,7 @@ export type ServicePackageCountAggregateInputType = {
   maxCapacity?: true
   sellingPrice?: true
   netPrice?: true
+  netPriceChild?: true
   currency?: true
   isActive?: true
   sortOrder?: true
@@ -270,6 +280,7 @@ export type ServicePackageGroupByOutputType = {
   maxCapacity: number
   sellingPrice: runtime.Decimal
   netPrice: runtime.Decimal | null
+  netPriceChild: runtime.Decimal | null
   currency: string
   isActive: boolean
   sortOrder: number
@@ -311,6 +322,7 @@ export type ServicePackageWhereInput = {
   maxCapacity?: Prisma.IntFilter<"ServicePackage"> | number
   sellingPrice?: Prisma.DecimalFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.DecimalNullableFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.DecimalNullableFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFilter<"ServicePackage"> | string
   isActive?: Prisma.BoolFilter<"ServicePackage"> | boolean
   sortOrder?: Prisma.IntFilter<"ServicePackage"> | number
@@ -331,6 +343,7 @@ export type ServicePackageOrderByWithRelationInput = {
   maxCapacity?: Prisma.SortOrder
   sellingPrice?: Prisma.SortOrder
   netPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  netPriceChild?: Prisma.SortOrderInput | Prisma.SortOrder
   currency?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -354,6 +367,7 @@ export type ServicePackageWhereUniqueInput = Prisma.AtLeast<{
   maxCapacity?: Prisma.IntFilter<"ServicePackage"> | number
   sellingPrice?: Prisma.DecimalFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.DecimalNullableFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.DecimalNullableFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFilter<"ServicePackage"> | string
   isActive?: Prisma.BoolFilter<"ServicePackage"> | boolean
   sortOrder?: Prisma.IntFilter<"ServicePackage"> | number
@@ -374,6 +388,7 @@ export type ServicePackageOrderByWithAggregationInput = {
   maxCapacity?: Prisma.SortOrder
   sellingPrice?: Prisma.SortOrder
   netPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  netPriceChild?: Prisma.SortOrderInput | Prisma.SortOrder
   currency?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -400,6 +415,7 @@ export type ServicePackageScalarWhereWithAggregatesInput = {
   maxCapacity?: Prisma.IntWithAggregatesFilter<"ServicePackage"> | number
   sellingPrice?: Prisma.DecimalWithAggregatesFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.DecimalNullableWithAggregatesFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.DecimalNullableWithAggregatesFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringWithAggregatesFilter<"ServicePackage"> | string
   isActive?: Prisma.BoolWithAggregatesFilter<"ServicePackage"> | boolean
   sortOrder?: Prisma.IntWithAggregatesFilter<"ServicePackage"> | number
@@ -417,6 +433,7 @@ export type ServicePackageCreateInput = {
   maxCapacity?: number
   sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
   isActive?: boolean
   sortOrder?: number
@@ -437,6 +454,7 @@ export type ServicePackageUncheckedCreateInput = {
   maxCapacity?: number
   sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
   isActive?: boolean
   sortOrder?: number
@@ -455,6 +473,7 @@ export type ServicePackageUpdateInput = {
   maxCapacity?: Prisma.IntFieldUpdateOperationsInput | number
   sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -475,6 +494,7 @@ export type ServicePackageUncheckedUpdateInput = {
   maxCapacity?: Prisma.IntFieldUpdateOperationsInput | number
   sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -494,6 +514,7 @@ export type ServicePackageCreateManyInput = {
   maxCapacity?: number
   sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
   isActive?: boolean
   sortOrder?: number
@@ -511,6 +532,7 @@ export type ServicePackageUpdateManyMutationInput = {
   maxCapacity?: Prisma.IntFieldUpdateOperationsInput | number
   sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -529,6 +551,7 @@ export type ServicePackageUncheckedUpdateManyInput = {
   maxCapacity?: Prisma.IntFieldUpdateOperationsInput | number
   sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -562,6 +585,7 @@ export type ServicePackageCountOrderByAggregateInput = {
   maxCapacity?: Prisma.SortOrder
   sellingPrice?: Prisma.SortOrder
   netPrice?: Prisma.SortOrder
+  netPriceChild?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -575,6 +599,7 @@ export type ServicePackageAvgOrderByAggregateInput = {
   maxCapacity?: Prisma.SortOrder
   sellingPrice?: Prisma.SortOrder
   netPrice?: Prisma.SortOrder
+  netPriceChild?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
 
@@ -589,6 +614,7 @@ export type ServicePackageMaxOrderByAggregateInput = {
   maxCapacity?: Prisma.SortOrder
   sellingPrice?: Prisma.SortOrder
   netPrice?: Prisma.SortOrder
+  netPriceChild?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -607,6 +633,7 @@ export type ServicePackageMinOrderByAggregateInput = {
   maxCapacity?: Prisma.SortOrder
   sellingPrice?: Prisma.SortOrder
   netPrice?: Prisma.SortOrder
+  netPriceChild?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -620,6 +647,7 @@ export type ServicePackageSumOrderByAggregateInput = {
   maxCapacity?: Prisma.SortOrder
   sellingPrice?: Prisma.SortOrder
   netPrice?: Prisma.SortOrder
+  netPriceChild?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
 
@@ -691,6 +719,7 @@ export type ServicePackageCreateWithoutBookingsInput = {
   maxCapacity?: number
   sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
   isActive?: boolean
   sortOrder?: number
@@ -710,6 +739,7 @@ export type ServicePackageUncheckedCreateWithoutBookingsInput = {
   maxCapacity?: number
   sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
   isActive?: boolean
   sortOrder?: number
@@ -743,6 +773,7 @@ export type ServicePackageUpdateWithoutBookingsInput = {
   maxCapacity?: Prisma.IntFieldUpdateOperationsInput | number
   sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -762,6 +793,7 @@ export type ServicePackageUncheckedUpdateWithoutBookingsInput = {
   maxCapacity?: Prisma.IntFieldUpdateOperationsInput | number
   sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -779,6 +811,7 @@ export type ServicePackageCreateWithoutServiceInput = {
   maxCapacity?: number
   sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
   isActive?: boolean
   sortOrder?: number
@@ -797,6 +830,7 @@ export type ServicePackageUncheckedCreateWithoutServiceInput = {
   maxCapacity?: number
   sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
   isActive?: boolean
   sortOrder?: number
@@ -845,6 +879,7 @@ export type ServicePackageScalarWhereInput = {
   maxCapacity?: Prisma.IntFilter<"ServicePackage"> | number
   sellingPrice?: Prisma.DecimalFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.DecimalNullableFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.DecimalNullableFilter<"ServicePackage"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFilter<"ServicePackage"> | string
   isActive?: Prisma.BoolFilter<"ServicePackage"> | boolean
   sortOrder?: Prisma.IntFilter<"ServicePackage"> | number
@@ -862,6 +897,7 @@ export type ServicePackageCreateManyServiceInput = {
   maxCapacity?: number
   sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
   isActive?: boolean
   sortOrder?: number
@@ -879,6 +915,7 @@ export type ServicePackageUpdateWithoutServiceInput = {
   maxCapacity?: Prisma.IntFieldUpdateOperationsInput | number
   sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -897,6 +934,7 @@ export type ServicePackageUncheckedUpdateWithoutServiceInput = {
   maxCapacity?: Prisma.IntFieldUpdateOperationsInput | number
   sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -915,6 +953,7 @@ export type ServicePackageUncheckedUpdateManyWithoutServiceInput = {
   maxCapacity?: Prisma.IntFieldUpdateOperationsInput | number
   sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  netPriceChild?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -964,6 +1003,7 @@ export type ServicePackageSelect<ExtArgs extends runtime.Types.Extensions.Intern
   maxCapacity?: boolean
   sellingPrice?: boolean
   netPrice?: boolean
+  netPriceChild?: boolean
   currency?: boolean
   isActive?: boolean
   sortOrder?: boolean
@@ -985,6 +1025,7 @@ export type ServicePackageSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   maxCapacity?: boolean
   sellingPrice?: boolean
   netPrice?: boolean
+  netPriceChild?: boolean
   currency?: boolean
   isActive?: boolean
   sortOrder?: boolean
@@ -1004,6 +1045,7 @@ export type ServicePackageSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   maxCapacity?: boolean
   sellingPrice?: boolean
   netPrice?: boolean
+  netPriceChild?: boolean
   currency?: boolean
   isActive?: boolean
   sortOrder?: boolean
@@ -1023,6 +1065,7 @@ export type ServicePackageSelectScalar = {
   maxCapacity?: boolean
   sellingPrice?: boolean
   netPrice?: boolean
+  netPriceChild?: boolean
   currency?: boolean
   isActive?: boolean
   sortOrder?: boolean
@@ -1030,7 +1073,7 @@ export type ServicePackageSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ServicePackageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serviceId" | "name" | "description" | "durationMinutes" | "boatSize" | "minPax" | "maxCapacity" | "sellingPrice" | "netPrice" | "currency" | "isActive" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["servicePackage"]>
+export type ServicePackageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serviceId" | "name" | "description" | "durationMinutes" | "boatSize" | "minPax" | "maxCapacity" | "sellingPrice" | "netPrice" | "netPriceChild" | "currency" | "isActive" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["servicePackage"]>
 export type ServicePackageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
   bookings?: boolean | Prisma.ServicePackage$bookingsArgs<ExtArgs>
@@ -1060,6 +1103,7 @@ export type $ServicePackagePayload<ExtArgs extends runtime.Types.Extensions.Inte
     maxCapacity: number
     sellingPrice: runtime.Decimal
     netPrice: runtime.Decimal | null
+    netPriceChild: runtime.Decimal | null
     currency: string
     isActive: boolean
     sortOrder: number
@@ -1500,6 +1544,7 @@ export interface ServicePackageFieldRefs {
   readonly maxCapacity: Prisma.FieldRef<"ServicePackage", 'Int'>
   readonly sellingPrice: Prisma.FieldRef<"ServicePackage", 'Decimal'>
   readonly netPrice: Prisma.FieldRef<"ServicePackage", 'Decimal'>
+  readonly netPriceChild: Prisma.FieldRef<"ServicePackage", 'Decimal'>
   readonly currency: Prisma.FieldRef<"ServicePackage", 'String'>
   readonly isActive: Prisma.FieldRef<"ServicePackage", 'Boolean'>
   readonly sortOrder: Prisma.FieldRef<"ServicePackage", 'Int'>

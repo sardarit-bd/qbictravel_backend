@@ -3,6 +3,8 @@ const INTERNAL_NET_PRICE_KEYS = new Set([
   "netPriceSnapshot",
   "netPriceAdult",
   "netPriceChild",
+  "adultNetPrice",
+  "childNetPrice",
   "netSellingPrice",
 ]);
 

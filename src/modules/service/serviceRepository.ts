@@ -72,6 +72,14 @@ const mapPricingRecord = (record: any, includeNetPrice = false): ServicePricingR
   ...(includeNetPrice && record.netPrice != null
     ? { netPrice: typeof record.netPrice === "number" ? record.netPrice : record.netPrice.toNumber() }
     : {}),
+  ...(includeNetPrice && record.netPriceChild != null
+    ? {
+        netPriceChild:
+          typeof record.netPriceChild === "number"
+            ? record.netPriceChild
+            : record.netPriceChild.toNumber(),
+      }
+    : {}),
   taxRate: record.taxRate.toNumber(),
   validFrom: record.validFrom,
   validTo: record.validTo,
@@ -464,6 +472,9 @@ const mapPackageRecord = (
       : {}),
     sellingPrice: record.sellingPrice ? record.sellingPrice.toNumber() : 0,
     ...(isAdmin && record.netPrice != null ? { netPrice: record.netPrice.toNumber() } : {}),
+    ...(isAdmin && record.netPriceChild != null
+      ? { netPriceChild: record.netPriceChild.toNumber() }
+      : {}),
     currency: record.currency,
     isActive: record.isActive,
     sortOrder: record.sortOrder,
@@ -697,7 +708,7 @@ export const findServiceById = async (idOrSlug: string, includeUnpublished = fal
   // Map the nested pricing array to convert Decimal to number
   return {
     ...result,
-    pricing: result.pricing.map((p: any) => mapPricingRecord(p, false)),
+    pricing: result.pricing.map((p: any) => mapPricingRecord(p, includeUnpublished)),
     packages,
     timeSlots,
     pickupZones,
@@ -720,6 +731,14 @@ export const computePricingSummary = (
       : null,
     ...(includeNetPrice && latest.netPrice != null
       ? { netPrice: typeof latest.netPrice === "number" ? latest.netPrice : latest.netPrice.toNumber() }
+      : {}),
+    ...(includeNetPrice && latest.netPriceChild != null
+      ? {
+          netPriceChild:
+            typeof latest.netPriceChild === "number"
+              ? latest.netPriceChild
+              : latest.netPriceChild.toNumber(),
+        }
       : {}),
     taxRate: typeof latest.taxRate === "number" ? latest.taxRate : latest.taxRate.toNumber(),
     validFrom: latest.validFrom,
@@ -954,6 +973,7 @@ export const findAdminServices = async (
             basePrice: true,
             discountedPrice: true,
             netPrice: true,
+            netPriceChild: true,
             taxRate: true,
             validFrom: true,
             validTo: true,
@@ -1096,6 +1116,9 @@ export const createServiceRecord = async (data: CreateServiceInput): Promise<Ser
           basePrice: toSafeNumber(pricing.basePrice, 0),
           discountedPrice: toSafeNullableNumber(pricing.discountedPrice),
           netPrice: toSafeNullableNumber((pricing as { netPrice?: number | null }).netPrice),
+          netPriceChild: toSafeNullableNumber(
+            (pricing as { netPriceChild?: number | null }).netPriceChild
+          ),
           taxRate: toSafeNumber(pricing.taxRate, 0),
           validFrom: pricing.validFrom ? new Date(pricing.validFrom) : null,
           validTo: pricing.validTo ? new Date(pricing.validTo) : null,
@@ -1145,6 +1168,7 @@ export const createServiceRecord = async (data: CreateServiceInput): Promise<Ser
             maxCapacity: Math.max(1, toSafeInt(pkg.maxCapacity, 2)),
             sellingPrice: toSafeNumber(pkg.sellingPrice, 0),
             netPrice: toSafeNullableNumber(pkg.netPrice),
+            netPriceChild: toSafeNullableNumber(pkg.netPriceChild),
             currency: pkg.currency || "THB",
             isActive: pkg.isActive ?? true,
             sortOrder: toSafeInt(pkg.sortOrder, i),
@@ -1274,6 +1298,7 @@ export const updateServiceRecord = async (
     if (pricing) {
       const existingPricing = await tx.servicePricing.findFirst({ where: { serviceId: id } });
       const pricingNetPrice = (pricing as { netPrice?: number | null }).netPrice;
+      const pricingNetPriceChild = (pricing as { netPriceChild?: number | null }).netPriceChild;
       if (existingPricing) {
         await tx.servicePricing.update({
           where: { id: existingPricing.id },
@@ -1282,6 +1307,9 @@ export const updateServiceRecord = async (
             basePrice: pricing.basePrice,
             discountedPrice: pricing.discountedPrice,
             ...(pricingNetPrice !== undefined ? { netPrice: toSafeNullableNumber(pricingNetPrice) } : {}),
+            ...(pricingNetPriceChild !== undefined
+              ? { netPriceChild: toSafeNullableNumber(pricingNetPriceChild) }
+              : {}),
             taxRate: pricing.taxRate,
             validFrom: pricing.validFrom ? new Date(pricing.validFrom) : undefined,
             validTo: pricing.validTo ? new Date(pricing.validTo) : undefined,
@@ -1295,6 +1323,7 @@ export const updateServiceRecord = async (
             basePrice: pricing.basePrice ?? 0,
             discountedPrice: pricing.discountedPrice ?? null,
             netPrice: toSafeNullableNumber(pricingNetPrice),
+            netPriceChild: toSafeNullableNumber(pricingNetPriceChild),
             taxRate: pricing.taxRate ?? 0,
             validFrom: pricing.validFrom ? new Date(pricing.validFrom) : null,
             validTo: pricing.validTo ? new Date(pricing.validTo) : null,
@@ -1352,6 +1381,9 @@ export const updateServiceRecord = async (
           maxCapacity: Math.max(1, toSafeInt(pkg.maxCapacity, 2)),
           sellingPrice: toSafeNumber(pkg.sellingPrice, 0),
           netPrice: toSafeNullableNumber(pkg.netPrice),
+          ...(pkg.netPriceChild !== undefined
+            ? { netPriceChild: toSafeNullableNumber(pkg.netPriceChild) }
+            : {}),
           currency: pkg.currency || "THB",
           isActive: pkg.isActive ?? true,
           sortOrder: toSafeInt(pkg.sortOrder, i),
@@ -1610,6 +1642,7 @@ export const upsertServicePricing = async (
   });
 
   const pricingNetPrice = (data as { netPrice?: number | null }).netPrice;
+  const pricingNetPriceChild = (data as { netPriceChild?: number | null }).netPriceChild;
   if (existing) {
     const updated = await db.servicePricing.update({
       where: { id: existing.id },
@@ -1618,12 +1651,15 @@ export const upsertServicePricing = async (
         basePrice: data.basePrice !== undefined ? data.basePrice : undefined,
         discountedPrice: data.discountedPrice,
         ...(pricingNetPrice !== undefined ? { netPrice: toSafeNullableNumber(pricingNetPrice) } : {}),
+        ...(pricingNetPriceChild !== undefined
+          ? { netPriceChild: toSafeNullableNumber(pricingNetPriceChild) }
+          : {}),
         taxRate: data.taxRate !== undefined ? data.taxRate : undefined,
         validFrom: data.validFrom ? new Date(data.validFrom) : undefined,
         validTo: data.validTo ? new Date(data.validTo) : undefined,
       },
     });
-    return mapPricingRecord(updated);
+    return mapPricingRecord(updated, true);
   }
 
   const created = await db.servicePricing.create({
@@ -1633,12 +1669,13 @@ export const upsertServicePricing = async (
       basePrice: data.basePrice || 0,
       discountedPrice: data.discountedPrice || null,
       netPrice: toSafeNullableNumber(pricingNetPrice),
+      netPriceChild: toSafeNullableNumber(pricingNetPriceChild),
       taxRate: data.taxRate || 0,
       validFrom: data.validFrom ? new Date(data.validFrom) : null,
       validTo: data.validTo ? new Date(data.validTo) : null,
     },
   });
-  return mapPricingRecord(created);
+  return mapPricingRecord(created, true);
 };
 
 export const findServicePricing = async (serviceId: string): Promise<ServicePricingRecord[]> => {
@@ -1730,6 +1767,7 @@ export const createPackageRecord = async (serviceId: string, data: any) => {
       maxCapacity: data.maxCapacity,
       sellingPrice: data.sellingPrice,
       netPrice: data.netPrice != null ? data.netPrice : null,
+      netPriceChild: data.netPriceChild != null ? data.netPriceChild : null,
       currency: data.currency || "THB",
       isActive: data.isActive ?? true,
       sortOrder: data.sortOrder ?? 0,
