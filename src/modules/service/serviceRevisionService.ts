@@ -130,6 +130,10 @@ export const getOrCreateActiveRevision = async (serviceId: string, actorId?: str
             service.pricing[0].netPrice != null
               ? Number(service.pricing[0].netPrice)
               : null,
+          netPriceChild:
+            service.pricing[0].netPriceChild != null
+              ? Number(service.pricing[0].netPriceChild)
+              : null,
           taxRate: Number(service.pricing[0].taxRate),
         }
       : undefined,
@@ -155,6 +159,7 @@ export const getOrCreateActiveRevision = async (serviceId: string, actorId?: str
         ...(Number.isFinite(weightVal) && weightVal > 0 ? { maxWeightKg: weightVal } : {}),
         sellingPrice: Number(p.sellingPrice),
         netPrice: p.netPrice != null ? Number(p.netPrice) : null,
+        netPriceChild: p.netPriceChild != null ? Number(p.netPriceChild) : null,
         currency: p.currency,
         isActive: p.isActive,
         sortOrder: p.sortOrder,

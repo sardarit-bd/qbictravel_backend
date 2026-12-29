@@ -932,6 +932,7 @@ export const ServicePricingScalarFieldEnum = {
   basePrice: 'basePrice',
   discountedPrice: 'discountedPrice',
   netPrice: 'netPrice',
+  netPriceChild: 'netPriceChild',
   taxRate: 'taxRate',
   validFrom: 'validFrom',
   validTo: 'validTo'
@@ -951,6 +952,7 @@ export const ServicePackageScalarFieldEnum = {
   maxCapacity: 'maxCapacity',
   sellingPrice: 'sellingPrice',
   netPrice: 'netPrice',
+  netPriceChild: 'netPriceChild',
   currency: 'currency',
   isActive: 'isActive',
   sortOrder: 'sortOrder',
