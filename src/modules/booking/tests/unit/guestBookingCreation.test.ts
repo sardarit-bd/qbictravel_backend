@@ -83,8 +83,8 @@ describe("Guest Booking Creation Unit Tests", () => {
         basePrice: 120,
         currency: "USD",
         discountedPrice: null,
-        validFrom: new Date("2026-01-01"),
-        validTo: new Date("2026-12-31"),
+        validFrom: new Date(Date.now() - 24 * 60 * 60 * 1000),
+        validTo: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
       },
     ],
   };

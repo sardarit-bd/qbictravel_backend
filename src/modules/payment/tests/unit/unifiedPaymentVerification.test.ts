@@ -124,6 +124,10 @@ describe("Unified Payment Verification & Outbox Unit Tests", () => {
 
       vi.spyOn(notificationRepository, "findSetting").mockResolvedValue({ enabled: true } as any);
       vi.spyOn(notificationRepository, "findBookingRecipients").mockResolvedValue(mockBooking as any);
+      vi.spyOn(notificationRepository, "getPreferences").mockResolvedValue({
+        bookingEmail: true,
+        paymentEmail: true,
+      } as any);
       const sendEmailSpy = vi.spyOn(mailer, "sendEmail").mockResolvedValue(undefined as any);
 
       await notificationService.notifyPaymentDecision("b-auth-1", "CONFIRMED");
