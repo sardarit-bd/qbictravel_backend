@@ -283,6 +283,10 @@ describe("Phase 5: PDF Invoice & Payment Receipt Unit Tests", () => {
 
       vi.spyOn(notificationRepository, "findSetting").mockResolvedValue({ enabled: true } as any);
       vi.spyOn(notificationRepository, "findBookingRecipients").mockResolvedValue(mockBooking as any);
+      vi.spyOn(notificationRepository, "getPreferences").mockResolvedValue({
+        bookingEmail: true,
+        paymentEmail: true,
+      } as any);
 
       const fakeReceiptBuffer = Buffer.from("%PDF-1.4\nfake content\n%%EOF");
       vi.spyOn(invoiceService, "getOrCreatePaymentReceipt").mockResolvedValue({
@@ -326,6 +330,10 @@ describe("Phase 5: PDF Invoice & Payment Receipt Unit Tests", () => {
 
       vi.spyOn(notificationRepository, "findSetting").mockResolvedValue({ enabled: true } as any);
       vi.spyOn(notificationRepository, "findBookingRecipients").mockResolvedValue(mockBooking as any);
+      vi.spyOn(notificationRepository, "getPreferences").mockResolvedValue({
+        bookingEmail: true,
+        paymentEmail: true,
+      } as any);
       vi.spyOn(invoiceService, "getOrCreatePaymentReceipt").mockRejectedValue(new Error("PDF Engine Error"));
       const sendEmailSpy = vi.spyOn(mailer, "sendEmail").mockResolvedValue(undefined as any);
 
